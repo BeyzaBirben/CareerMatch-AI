@@ -45,9 +45,10 @@ UI smoke testi, Streamlit AppTest ile başlangıç sayfasını çalıştırır.
 
 ## Paketler
 
-Temel kurulum Streamlit, pydantic-settings ve httpx içerir. Geliştirme araçları
-`dev` grubundadır. Sonraki görevler için `pdf`, `ml` ve `storage` ek
-bağımlılık grupları tanımlıdır; Görev 01 için kurulmaları gerekmez.
+Temel kurulum Streamlit, Pydantic, pydantic-settings, httpx, PyMuPDF,
+python-docx ve lxml içerir. Geliştirme araçları `dev` grubundadır.
+`pdf` extra adı uyumluluk için korunur; parser paketleri artık temel kuruluma dahildir.
+Sonraki görevler için `ml` ve `storage` grupları isteğe bağlıdır.
 Paket kurulumu tek başına embedding modeli indirmez.
 
 ## Dosya yapısı
@@ -98,3 +99,13 @@ Sentetik testler gerçek veri bulgusu değildir.
 
 Gerçek veriyi indirmek için opsiyonel `data` grubu tanımlıdır; ağsız testler bunu
 gerektirmez. Varsayılan inceleme belgesi indirmeyi engeller. Bu aşama model eğitmez.
+
+## Görev 04 — PDF/DOCX CV okuma
+
+`careermatch.parsing.parse_resume` belgeyi bellekte normalize metne dönüştürür.
+Boyut, dosya türü, PDF sayfa ve DOCX ZIP/XML kaynak sınırları uygulanır.
+`create_candidate_profile` metni ve uyarıları mevcut CandidateProfile'e aktarır;
+beceri, deneyim veya rol tahmin etmez. UI bağlantısı ve OCR henüz eklenmemiştir.
+
+Mevcut sanal ortamı güncellemek için `python -m pip install -e ".[dev]"` kullanın.
+API ve güvenlik sınırları: [docs/CV_PARSING.md](docs/CV_PARSING.md).

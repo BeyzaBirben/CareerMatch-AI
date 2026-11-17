@@ -40,3 +40,13 @@ güvenli serileştirme kurallarını paylaşır. Sözleşmeler datasetten bağı
 CV'nin varsayılan dışa aktarımı metadata ile sınırlıdır; tam iç kullanım açık
 serialization context'i gerektirir. Ayrıntılar: [DATA_CONTRACTS.md](DATA_CONTRACTS.md).
 Parser, sağlayıcı HTTP kodu ve sıralama algoritması henüz eklenmemiştir.
+
+## Görev 04 — Bellekte CV okuma
+
+`src/careermatch/parsing/` dosya/ZIP/XML doğrulaması, kaynak sınırları,
+PDF sayfa/blok okuma, DOCX paragraf/tablo sırası ve metin normalizasyonunu ayırır.
+`parse_resume` ParsedResume döndürür; `create_candidate_profile` mevcut veri
+sözleşmesini değiştirmeden metni ve uyarıları bellekte aktarır.
+CV metni varsayılan temsil/JSON'da gizlenir; dosya ve ham metin loglanmaz.
+OCR, çıkarım modelleri ve UI bağlantısı bu aşamada yoktur.
+Ayrıntılar: [CV_PARSING.md](CV_PARSING.md).
