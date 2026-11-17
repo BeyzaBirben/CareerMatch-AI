@@ -1,0 +1,310 @@
+{
+  "version": "1.0.0",
+  "label_policy": "positive_explicit_canonical_skill_ids_only",
+  "note": "Fully synthetic, authored by the same implementer; held_out is a frozen stress subset, not an independent blind generalization benchmark.",
+  "cases": [
+    {
+      "id": "dev_en_backend",
+      "split": "development",
+      "text": "I developed backend APIs using Python, FastAPI and PostgreSQL.",
+      "expected": [
+        "python",
+        "fastapi",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "dev_tr_backend",
+      "split": "development",
+      "text": "Python ve FastAPI kullanarak REST API geliştirdim. PostgreSQL veritabanı ve Docker ile çalıştım.",
+      "expected": [
+        "python",
+        "fastapi",
+        "rest_api",
+        "postgresql",
+        "docker"
+      ]
+    },
+    {
+      "id": "dev_aliases",
+      "split": "development",
+      "text": "Skills: JS, NodeJS, ReactJS, Postgres, Sklearn",
+      "expected": [
+        "javascript",
+        "nodejs",
+        "react",
+        "postgresql",
+        "scikit_learn"
+      ]
+    },
+    {
+      "id": "dev_distinct",
+      "split": "development",
+      "text": "Technical Skills: C, C++, C#, .NET, ASP.NET, React Native",
+      "expected": [
+        "c",
+        "cpp",
+        "csharp",
+        "dotnet",
+        "aspnet",
+        "react_native"
+      ]
+    },
+    {
+      "id": "dev_java",
+      "split": "development",
+      "text": "JavaScript and Java development",
+      "expected": [
+        "javascript",
+        "java"
+      ]
+    },
+    {
+      "id": "dev_go_verb",
+      "split": "development",
+      "text": "We go to work and react calmly.",
+      "expected": []
+    },
+    {
+      "id": "dev_go_tech",
+      "split": "development",
+      "text": "Skills: Go, Docker",
+      "expected": [
+        "go",
+        "docker"
+      ]
+    },
+    {
+      "id": "dev_r_letter",
+      "split": "development",
+      "text": "The letter R is part of this exercise.",
+      "expected": []
+    },
+    {
+      "id": "dev_react_tech",
+      "split": "development",
+      "text": "Built frontend components using React.",
+      "expected": [
+        "react"
+      ]
+    },
+    {
+      "id": "dev_neg_en",
+      "split": "development",
+      "text": "I have no experience with Docker or Kubernetes.",
+      "expected": []
+    },
+    {
+      "id": "dev_neg_tr",
+      "split": "development",
+      "text": "Docker deneyimim yok. Python bilmiyorum.",
+      "expected": []
+    },
+    {
+      "id": "dev_learning_en",
+      "split": "development",
+      "text": "I am currently learning Kubernetes.",
+      "expected": []
+    },
+    {
+      "id": "dev_interest_en",
+      "split": "development",
+      "text": "I am interested in learning Rust.",
+      "expected": []
+    },
+    {
+      "id": "dev_learning_tr",
+      "split": "development",
+      "text": "Kubernetes öğreniyorum. Rust öğrenmek istiyorum.",
+      "expected": []
+    },
+    {
+      "id": "dev_contrast",
+      "split": "development",
+      "text": "No Docker experience, but I used Python.",
+      "expected": [
+        "python"
+      ]
+    },
+    {
+      "id": "dev_tr_concepts",
+      "split": "development",
+      "text": "Makine Öğrenmesi, Doğal Dil İşleme, Bilgisayarlı Görü",
+      "expected": [
+        "machine_learning",
+        "nlp",
+        "computer_vision"
+      ]
+    },
+    {
+      "id": "dev_repeat",
+      "split": "development",
+      "text": "Python, PYTHON and Python.",
+      "expected": [
+        "python"
+      ]
+    },
+    {
+      "id": "dev_substrings",
+      "split": "development",
+      "text": "JavaScript SQLAlchemy GitHub Node.js",
+      "expected": [
+        "javascript",
+        "github",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "dev_compound",
+      "split": "development",
+      "text": "GitHub Actions and Microsoft SQL Server",
+      "expected": [
+        "github_actions",
+        "sql_server"
+      ]
+    },
+    {
+      "id": "dev_none",
+      "split": "development",
+      "text": "Fictional profile with communication experience.",
+      "expected": []
+    },
+    {
+      "id": "held_en_cloud",
+      "split": "held_out",
+      "text": "Deployed services with AWS, Terraform and Kubernetes.",
+      "expected": [
+        "aws",
+        "terraform",
+        "kubernetes"
+      ]
+    },
+    {
+      "id": "held_tr_tools",
+      "split": "held_out",
+      "text": "Teknik Beceriler\nGit, Linux, PostgreSQL ve Redis",
+      "expected": [
+        "git",
+        "linux",
+        "postgresql",
+        "redis"
+      ]
+    },
+    {
+      "id": "held_short_languages",
+      "split": "held_out",
+      "text": "I am comfortable with R.",
+      "expected": [
+        "r"
+      ]
+    },
+    {
+      "id": "held_react_noun",
+      "split": "held_out",
+      "text": "React was the core of my portfolio.",
+      "expected": [
+        "react"
+      ]
+    },
+    {
+      "id": "held_ordinary",
+      "split": "held_out",
+      "text": "Please go to the office and react to feedback.",
+      "expected": []
+    },
+    {
+      "id": "held_neg_followed_positive",
+      "split": "held_out",
+      "text": "Kubernetes bilmiyorum; Docker ile çalıştım.",
+      "expected": [
+        "docker"
+      ]
+    },
+    {
+      "id": "held_learning_mixed",
+      "split": "held_out",
+      "text": "I used Python and now I am studying PyTorch.",
+      "expected": [
+        "python"
+      ]
+    },
+    {
+      "id": "held_punctuation",
+      "split": "held_out",
+      "text": "Skills: C++17 / C# / .NET / Node JS",
+      "expected": [
+        "cpp",
+        "csharp",
+        "dotnet",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "held_turkish_concepts",
+      "split": "held_out",
+      "text": "Veri Analizi ve Birim Testleri projeleri geliştirdim.",
+      "expected": [
+        "data_analysis",
+        "unit_testing"
+      ]
+    },
+    {
+      "id": "held_optional_job",
+      "split": "held_out",
+      "text": "Docker is not required; Python is required.",
+      "expected": [
+        "python"
+      ]
+    },
+    {
+      "id": "held_unsupported",
+      "split": "held_out",
+      "text": "This system does not support TensorFlow.",
+      "expected": []
+    },
+    {
+      "id": "held_languages",
+      "split": "held_out",
+      "text": "Developed Kotlin and Swift applications.",
+      "expected": [
+        "kotlin",
+        "swift"
+      ]
+    },
+    {
+      "id": "held_data",
+      "split": "held_out",
+      "text": "Technical Skills: Pandas, NumPy, Apache Spark, XGBoost",
+      "expected": [
+        "pandas",
+        "numpy",
+        "spark",
+        "xgboost"
+      ]
+    },
+    {
+      "id": "held_unlisted_alias",
+      "split": "held_out",
+      "text": "Used PostgreSQL through the psql client.",
+      "expected": [
+        "postgresql"
+      ]
+    },
+    {
+      "id": "held_github",
+      "split": "held_out",
+      "text": "Configured GitHub Actions and GitLab CI/CD pipelines.",
+      "expected": [
+        "github_actions",
+        "gitlab_ci"
+      ]
+    },
+    {
+      "id": "held_ambiguous",
+      "split": "held_out",
+      "text": "Maybe Docker could help in a future project.",
+      "expected": []
+    }
+  ],
+  "synthetic_only": true
+}
