@@ -1,0 +1,1092 @@
+{
+  "version": "1.0.0",
+  "taxonomy_version": "1.0.0",
+  "roles": [
+    {
+      "id": "backend_developer",
+      "title": "Backend Developer",
+      "title_tr": "Backend Geliştirici",
+      "category": "backend",
+      "title_variants": [
+        "Backend Engineer",
+        "Backend Software Developer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "fastapi",
+            "django",
+            "flask",
+            "spring_boot",
+            "aspnet",
+            "nodejs",
+            "expressjs"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "python",
+            "java",
+            "javascript",
+            "typescript",
+            "csharp",
+            "go",
+            "rust",
+            "kotlin"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "postgresql",
+        "docker",
+        "rest_api",
+        "git"
+      ],
+      "related_roles": [
+        "dotnet_developer",
+        "full_stack_developer",
+        "java_developer",
+        "python_developer",
+        "software_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "frontend_developer",
+      "title": "Frontend Developer",
+      "title_tr": "Frontend Geliştirici",
+      "category": "frontend",
+      "title_variants": [
+        "Frontend Engineer",
+        "Front End Developer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "react",
+            "angular",
+            "vue",
+            "nextjs"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "javascript",
+            "typescript",
+            "html",
+            "css"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "git",
+        "unit_testing",
+        "tailwind"
+      ],
+      "related_roles": [
+        "full_stack_developer",
+        "web_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "full_stack_developer",
+      "title": "Full Stack Developer",
+      "title_tr": "Full Stack Geliştirici",
+      "category": "fullstack",
+      "title_variants": [
+        "Fullstack Developer",
+        "Full Stack Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "react",
+            "angular",
+            "vue"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "fastapi",
+            "django",
+            "nodejs",
+            "expressjs",
+            "spring_boot",
+            "aspnet"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "sql",
+        "postgresql",
+        "docker",
+        "git"
+      ],
+      "related_roles": [
+        "backend_developer",
+        "frontend_developer",
+        "web_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "python_developer",
+      "title": "Python Developer",
+      "title_tr": "Python Geliştirici",
+      "category": "backend",
+      "title_variants": [
+        "Python Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "python"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "fastapi",
+        "django",
+        "flask",
+        "postgresql",
+        "docker",
+        "git"
+      ],
+      "related_roles": [
+        "backend_developer",
+        "software_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "java_developer",
+      "title": "Java Developer",
+      "title_tr": "Java Geliştirici",
+      "category": "backend",
+      "title_variants": [
+        "Java Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "java"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "spring",
+        "spring_boot",
+        "sql",
+        "junit",
+        "git"
+      ],
+      "related_roles": [
+        "backend_developer",
+        "software_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "dotnet_developer",
+      "title": ".NET Developer",
+      "title_tr": ".NET Geliştirici",
+      "category": "backend",
+      "title_variants": [
+        "Dotnet Developer",
+        "C# Developer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "csharp"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "dotnet",
+            "aspnet"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "sql_server",
+        "rest_api",
+        "docker",
+        "git"
+      ],
+      "related_roles": [
+        "backend_developer",
+        "software_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "software_engineer",
+      "title": "Software Engineer",
+      "title_tr": "Yazılım Mühendisi",
+      "category": "general",
+      "title_variants": [
+        "Software Developer",
+        "Yazılım Geliştirici"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "python",
+            "java",
+            "javascript",
+            "typescript",
+            "csharp",
+            "cpp",
+            "go",
+            "rust"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "git",
+            "unit_testing",
+            "oop",
+            "design_patterns",
+            "rest_api"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "docker",
+        "sql",
+        "agile",
+        "scrum"
+      ],
+      "related_roles": [
+        "backend_developer",
+        "dotnet_developer",
+        "java_developer",
+        "python_developer",
+        "qa_automation_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "web_developer",
+      "title": "Web Developer",
+      "title_tr": "Web Geliştirici",
+      "category": "frontend",
+      "title_variants": [
+        "Web Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "html",
+            "css",
+            "javascript"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "react",
+            "vue",
+            "angular",
+            "django",
+            "nodejs",
+            "php",
+            "flask"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "sql",
+        "git",
+        "rest_api"
+      ],
+      "related_roles": [
+        "frontend_developer",
+        "full_stack_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "mobile_developer",
+      "title": "Mobile Developer",
+      "title_tr": "Mobil Geliştirici",
+      "category": "mobile",
+      "title_variants": [
+        "Mobile Engineer",
+        "Mobil Uygulama Geliştirici"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "flutter",
+            "react_native",
+            "android",
+            "ios"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "dart",
+            "kotlin",
+            "swift",
+            "javascript",
+            "typescript"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "git",
+        "rest_api",
+        "unit_testing"
+      ],
+      "related_roles": [
+        "android_developer",
+        "flutter_developer",
+        "ios_developer",
+        "react_native_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "android_developer",
+      "title": "Android Developer",
+      "title_tr": "Android Geliştirici",
+      "category": "mobile",
+      "title_variants": [
+        "Android Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "android"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "kotlin",
+            "java"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "git",
+        "rest_api",
+        "unit_testing"
+      ],
+      "related_roles": [
+        "mobile_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ios_developer",
+      "title": "iOS Developer",
+      "title_tr": "iOS Geliştirici",
+      "category": "mobile",
+      "title_variants": [
+        "iOS Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "ios"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "swift"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "git",
+        "rest_api",
+        "unit_testing"
+      ],
+      "related_roles": [
+        "mobile_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "flutter_developer",
+      "title": "Flutter Developer",
+      "title_tr": "Flutter Geliştirici",
+      "category": "mobile",
+      "title_variants": [
+        "Flutter Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "flutter"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "dart"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "rest_api",
+        "git",
+        "unit_testing"
+      ],
+      "related_roles": [
+        "mobile_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "react_native_developer",
+      "title": "React Native Developer",
+      "title_tr": "React Native Geliştirici",
+      "category": "mobile",
+      "title_variants": [
+        "React Native Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "react_native"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "javascript",
+            "typescript"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "rest_api",
+        "git",
+        "unit_testing"
+      ],
+      "related_roles": [
+        "mobile_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "data_analyst",
+      "title": "Data Analyst",
+      "title_tr": "Veri Analisti",
+      "category": "data",
+      "title_variants": [
+        "Data Analytics Specialist"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "data_analysis",
+            "sql"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "pandas",
+            "numpy",
+            "matplotlib",
+            "seaborn",
+            "python",
+            "r"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "jupyter",
+        "git",
+        "postgresql"
+      ],
+      "related_roles": [
+        "data_scientist",
+        "database_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "data_scientist",
+      "title": "Data Scientist",
+      "title_tr": "Veri Bilimci",
+      "category": "data",
+      "title_variants": [
+        "Data Science Specialist"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "python",
+            "r"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "machine_learning",
+            "scikit_learn"
+          ]
+        },
+        {
+          "id": "core_3",
+          "skill_ids": [
+            "pandas",
+            "numpy",
+            "data_analysis"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "jupyter",
+        "xgboost",
+        "sql",
+        "matplotlib"
+      ],
+      "related_roles": [
+        "data_analyst",
+        "machine_learning_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "machine_learning_engineer",
+      "title": "Machine Learning Engineer",
+      "title_tr": "Makine Öğrenmesi Mühendisi",
+      "category": "ai",
+      "title_variants": [
+        "ML Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "machine_learning",
+            "scikit_learn"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "pytorch",
+            "tensorflow",
+            "xgboost"
+          ]
+        },
+        {
+          "id": "core_3",
+          "skill_ids": [
+            "python"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "docker",
+        "numpy",
+        "pandas",
+        "git"
+      ],
+      "related_roles": [
+        "ai_engineer",
+        "computer_vision_engineer",
+        "data_scientist",
+        "nlp_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "ai_engineer",
+      "title": "AI Engineer",
+      "title_tr": "Yapay Zekâ Mühendisi",
+      "category": "ai",
+      "title_variants": [
+        "Artificial Intelligence Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "deep_learning"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "pytorch",
+            "tensorflow"
+          ]
+        },
+        {
+          "id": "core_3",
+          "skill_ids": [
+            "python"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "machine_learning",
+        "docker",
+        "numpy",
+        "git"
+      ],
+      "related_roles": [
+        "computer_vision_engineer",
+        "machine_learning_engineer",
+        "nlp_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "nlp_engineer",
+      "title": "NLP Engineer",
+      "title_tr": "Doğal Dil İşleme Mühendisi",
+      "category": "ai",
+      "title_variants": [
+        "Natural Language Processing Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "nlp"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "python"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "pytorch",
+        "tensorflow",
+        "scikit_learn",
+        "deep_learning"
+      ],
+      "related_roles": [
+        "ai_engineer",
+        "machine_learning_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "computer_vision_engineer",
+      "title": "Computer Vision Engineer",
+      "title_tr": "Bilgisayarlı Görü Mühendisi",
+      "category": "ai",
+      "title_variants": [
+        "CV Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "computer_vision",
+            "opencv"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "python"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "pytorch",
+        "tensorflow",
+        "mediapipe",
+        "deep_learning"
+      ],
+      "related_roles": [
+        "ai_engineer",
+        "machine_learning_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "data_engineer",
+      "title": "Data Engineer",
+      "title_tr": "Veri Mühendisi",
+      "category": "data",
+      "title_variants": [
+        "Data Engineering Specialist"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "python",
+            "scala"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "spark",
+            "hadoop",
+            "kafka"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "sql",
+        "postgresql",
+        "docker",
+        "aws"
+      ],
+      "related_roles": [
+        "cloud_engineer",
+        "database_developer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "devops_engineer",
+      "title": "DevOps Engineer",
+      "title_tr": "DevOps Mühendisi",
+      "category": "infrastructure",
+      "title_variants": [
+        "DevOps Specialist"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "linux"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "docker",
+            "kubernetes"
+          ]
+        },
+        {
+          "id": "core_3",
+          "skill_ids": [
+            "cicd",
+            "github_actions",
+            "gitlab_ci",
+            "jenkins"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "terraform",
+        "ansible",
+        "aws",
+        "bash",
+        "git"
+      ],
+      "related_roles": [
+        "cloud_engineer",
+        "systems_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "cloud_engineer",
+      "title": "Cloud Engineer",
+      "title_tr": "Bulut Mühendisi",
+      "category": "infrastructure",
+      "title_variants": [
+        "Cloud Infrastructure Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "aws",
+            "azure",
+            "google_cloud"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "terraform",
+            "docker",
+            "kubernetes"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "linux",
+        "ansible",
+        "cicd",
+        "python"
+      ],
+      "related_roles": [
+        "data_engineer",
+        "devops_engineer",
+        "systems_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "systems_engineer",
+      "title": "Systems Engineer",
+      "title_tr": "Sistem Mühendisi",
+      "category": "infrastructure",
+      "title_variants": [
+        "System Engineer",
+        "Linux Systems Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "linux"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "bash",
+            "ansible"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "docker",
+        "prometheus",
+        "grafana",
+        "python"
+      ],
+      "related_roles": [
+        "cloud_engineer",
+        "devops_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "qa_automation_engineer",
+      "title": "QA Automation Engineer",
+      "title_tr": "Test Otomasyon Mühendisi",
+      "category": "quality",
+      "title_variants": [
+        "Test Automation Engineer",
+        "QA Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "unit_testing"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "pytest",
+            "junit"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "python",
+        "java",
+        "cicd",
+        "git"
+      ],
+      "related_roles": [
+        "software_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "id": "database_developer",
+      "title": "Database Developer",
+      "title_tr": "Veritabanı Geliştirici",
+      "category": "database",
+      "title_variants": [
+        "SQL Developer",
+        "Database Engineer"
+      ],
+      "core_groups": [
+        {
+          "id": "core_1",
+          "skill_ids": [
+            "sql"
+          ]
+        },
+        {
+          "id": "core_2",
+          "skill_ids": [
+            "postgresql",
+            "mysql",
+            "sql_server",
+            "sqlite",
+            "oracle_database"
+          ]
+        }
+      ],
+      "supporting_skills": [
+        "python",
+        "data_analysis",
+        "git"
+      ],
+      "related_roles": [
+        "data_analyst",
+        "data_engineer"
+      ],
+      "equivalent_to": null,
+      "explanation_codes": [
+        "ALL_CORE_GROUPS_OBSERVED",
+        "SKILL_OVERLAP_NOT_QUALIFICATION"
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}
