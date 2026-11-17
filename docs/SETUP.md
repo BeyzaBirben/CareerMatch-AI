@@ -1,0 +1,65 @@
+# Görev 01 — Proje kurulumu
+
+Tarih: 17 Kasım 2026. Dal: `chore/project-setup`.
+Mevcut dal başlangıçta `main` ile aynı commit üzerindeydi.
+
+## Yapılanlar
+
+Python 3.11 paket yapısı, Streamlit başlangıç sayfası, ortam ayarları,
+bağımlılık grupları, pytest, Ruff ve GitHub Actions CI hazırlandı.
+Kaynak koduna yorum satırı eklenmedi.
+
+## Değişen dosyalar
+
+`app.py`, `pyproject.toml`, `.python-version`, `.env.example`, `.gitignore`,
+`.gitattributes`, `.streamlit/config.toml`, `README.md`, `src/careermatch/`,
+`tests/`, `configs/`, `scripts/README.md`, `data/`, `docs/`,
+`.github/workflows/ci.yml`.
+
+## Doğrulama
+
+Yerel ortam: Python 3.11.9, Windows, Streamlit 1.67.0, pytest 9.2.0, Ruff 0.17.5.
+
+Kurulum: `py -3.11 -m venv .venv` ve `python -m pip install -e ".[dev]"` başarıyla çalıştırıldı.
+
+Komut: `python -m pytest -q`; çıkış kodu: 0.
+
+```text
+.......                                                                  [100%]
+7 passed in 2.02s
+```
+
+Komut: `python -m ruff check .`; çıkış kodu: 0.
+
+```text
+All checks passed!
+```
+
+Komut: `python -m pip check`; çıkış kodu: 0.
+
+```text
+No broken requirements found.
+```
+
+Sunucu kontrolü: Streamlit health endpoint HTTP 200 (ok), root page HTTP 200.
+
+9 Python dosyasında AST ve token kontrolü yapıldı; yorum satırı bulunmadı. İki TOML dosyası ayrıştırıldı. Git dışlama kuralları ve `git diff --check` başarılı. `.env.example` paylaşılabilir durumda.
+
+Tarayıcıda elle etkileşim kontrolü yapılmadı. AppTest başlangıç sayfasını API anahtarı olmadan çalıştırdı; HTTP kontrolü ayrıca gerçek yerel sunucuyu başlatıp durdurdu.
+
+Resmî referanslar: [Streamlit AppTest](https://docs.streamlit.io/develop/api-reference/app-testing/st.testing.v1.apptest), [setup-python](https://github.com/actions/setup-python/tree/v7), [checkout](https://github.com/actions/checkout/tree/v7).
+
+## Açık işler
+
+GitHub üzerindeki CI bu oturumda çalıştırılmadı. CV parsing, dataset denetimi,
+sağlayıcılar ve sıralama henüz uygulanmadı. Ham veri, gerçek CV, model ve API
+anahtarı kullanılmadı. Bağımlılıklar sürüm aralıklarıyla tanımlıdır; lock dosyası yoktur.
+
+## İnceleme bilgileri
+
+Önerilen PR başlığı: `chore: set up Python project, Streamlit and CI`.
+
+Önerilen commit: `chore: bootstrap CareerMatch AI project`.
+
+Bu çalışma commit, push veya merge yapmaz. Sonraki bağımlı adım Görev 02:
+veri seti denetimi ve lisans kontrolüdür; ayrıca talep edilmeden başlatılmaz.
