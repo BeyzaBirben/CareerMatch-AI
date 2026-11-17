@@ -1,0 +1,1906 @@
+{
+  "version": "1.0.0",
+  "skill_headings": [
+    "Skills",
+    "Technical Skills",
+    "Technologies",
+    "Tools",
+    "Teknik Yetenekler",
+    "Teknik Beceriler",
+    "Kullanılan Teknolojiler",
+    "Yetenekler",
+    "Beceriler"
+  ],
+  "section_headings": [
+    "Projects",
+    "Experience",
+    "Education",
+    "Summary",
+    "Interests",
+    "Projeler",
+    "Deneyim",
+    "Eğitim",
+    "Özet",
+    "İlgi Alanları"
+  ],
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "programming_language",
+      "aliases": [
+        "Python",
+        "Python3",
+        "Python 3"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "programming_language",
+      "aliases": [
+        "Java"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "programming_language",
+      "aliases": [
+        "Javascript",
+        "JS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "programming_language",
+      "aliases": [
+        "TypeScript",
+        "TS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "programming_language",
+      "aliases": [
+        "C",
+        "C language",
+        "C dili"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "C"
+      ],
+      "case_sensitive_aliases": [
+        "C"
+      ],
+      "context_terms": [
+        "programming",
+        "language",
+        "embedded",
+        "compiler",
+        "programlama",
+        "dili",
+        "gömülü"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": [
+        "letter",
+        "grade",
+        "vitamin",
+        "symbol",
+        "column",
+        "drive"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "programming_language",
+      "aliases": [
+        "C++",
+        "CPP",
+        "C++11",
+        "C++14",
+        "C++17",
+        "C++20",
+        "C++23"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "programming_language",
+      "aliases": [
+        "C#",
+        "CSharp",
+        "C Sharp"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "c"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "programming_language",
+      "aliases": [
+        "Go",
+        "Golang",
+        "Go language",
+        "Go dili"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Go"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "programming",
+        "language",
+        "backend",
+        "microservices",
+        "goroutine",
+        "programlama",
+        "dili"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [
+        "to",
+        "home",
+        "away",
+        "back",
+        "ahead",
+        "out"
+      ],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "programming_language",
+      "aliases": [
+        "Rust",
+        "Rust language",
+        "Rust dili"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Rust"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "programming",
+        "language",
+        "systems",
+        "compiler",
+        "programlama",
+        "dili"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "category": "programming_language",
+      "aliases": [
+        "R",
+        "R language",
+        "R dili"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "R"
+      ],
+      "case_sensitive_aliases": [
+        "R"
+      ],
+      "context_terms": [
+        "programming",
+        "language",
+        "statistics",
+        "statistical",
+        "rstudio",
+        "programlama",
+        "dili",
+        "istatistik"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": [
+        "letter",
+        "grade",
+        "vitamin",
+        "symbol",
+        "column",
+        "drive"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "programming_language",
+      "aliases": [
+        "Kotlin"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "programming_language",
+      "aliases": [
+        "Swift",
+        "Swift language"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Swift"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "programming",
+        "language",
+        "ios",
+        "xcode",
+        "programlama",
+        "dili"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "programming_language",
+      "aliases": [
+        "PHP"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "programming_language",
+      "aliases": [
+        "Ruby",
+        "Ruby language"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Ruby"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "programming",
+        "language",
+        "rails",
+        "programlama",
+        "dili"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "category": "programming_language",
+      "aliases": [
+        "Scala"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "programming_language",
+      "aliases": [
+        "Dart"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "category": "programming_language",
+      "aliases": [
+        "Bash",
+        "Bash scripting"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "category": "programming_language",
+      "aliases": [
+        "PowerShell"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "web_development",
+      "aliases": [
+        "HTML",
+        "HTML5"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "category": "web_development",
+      "aliases": [
+        "CSS",
+        "CSS3"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "web_development",
+      "aliases": [
+        "React",
+        "ReactJS",
+        "React JS",
+        "React.js"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "React"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "frontend",
+        "framework",
+        "components",
+        "component",
+        "hooks",
+        "jsx",
+        "web",
+        "arayüz"
+      ],
+      "suppresses": [
+        "javascript"
+      ],
+      "nontechnical_followers": [
+        "to",
+        "quickly",
+        "calmly",
+        "appropriately"
+      ],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "category": "web_development",
+      "aliases": [
+        "Angular",
+        "Angular framework"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Angular"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "frontend",
+        "framework",
+        "typescript",
+        "components",
+        "web"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "vue",
+      "name": "Vue.js",
+      "category": "web_development",
+      "aliases": [
+        "Vue.js",
+        "VueJS",
+        "Vue JS",
+        "Vue"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "javascript"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "web_development",
+      "aliases": [
+        "Node.js",
+        "NodeJS",
+        "Node JS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "javascript"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "expressjs",
+      "name": "Express.js",
+      "category": "web_development",
+      "aliases": [
+        "Express.js",
+        "ExpressJS",
+        "Express JS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "javascript"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "category": "web_development",
+      "aliases": [
+        "Django"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "category": "web_development",
+      "aliases": [
+        "Flask",
+        "Flask framework"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Flask"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "python",
+        "framework",
+        "backend",
+        "web",
+        "api"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "web_development",
+      "aliases": [
+        "FastAPI",
+        "Fast API"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "aspnet",
+      "name": "ASP.NET",
+      "category": "web_development",
+      "aliases": [
+        "ASP.NET",
+        "ASP.NET Core",
+        "ASP NET"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "dotnet"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET",
+      "category": "web_development",
+      "aliases": [
+        ".NET",
+        ".NET Core",
+        "dotnet"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "web_development",
+      "aliases": [
+        "Next.js",
+        "NextJS",
+        "Next JS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "javascript"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "category": "web_development",
+      "aliases": [
+        "Spring",
+        "Spring Framework"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Spring"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "java",
+        "framework",
+        "backend",
+        "boot"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "spring_boot",
+      "name": "Spring Boot",
+      "category": "web_development",
+      "aliases": [
+        "Spring Boot"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "spring"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "web_development",
+      "aliases": [
+        "Tailwind CSS",
+        "Tailwind"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "css"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "category": "web_development",
+      "aliases": [
+        "Bootstrap",
+        "Bootstrap CSS"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Bootstrap"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "css",
+        "frontend",
+        "framework",
+        "web"
+      ],
+      "suppresses": [
+        "css"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "database",
+      "aliases": [
+        "SQL"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database",
+      "aliases": [
+        "PostgreSQL",
+        "Postgres"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "database",
+      "aliases": [
+        "MySQL"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "database",
+      "aliases": [
+        "SQLite",
+        "SQLite3"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "database",
+      "aliases": [
+        "MongoDB",
+        "Mongo DB"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "database",
+      "aliases": [
+        "Redis"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "sql_server",
+      "name": "Microsoft SQL Server",
+      "category": "database",
+      "aliases": [
+        "Microsoft SQL Server",
+        "SQL Server",
+        "MSSQL",
+        "MS SQL Server"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "sql"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "oracle_database",
+      "name": "Oracle Database",
+      "category": "database",
+      "aliases": [
+        "Oracle Database",
+        "Oracle DB"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "category": "database",
+      "aliases": [
+        "Elasticsearch",
+        "Elastic Search"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "cassandra",
+      "name": "Apache Cassandra",
+      "category": "database",
+      "aliases": [
+        "Apache Cassandra",
+        "Cassandra"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "dynamodb",
+      "name": "Amazon DynamoDB",
+      "category": "database",
+      "aliases": [
+        "Amazon DynamoDB",
+        "DynamoDB"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "machine_learning",
+      "name": "Machine Learning",
+      "category": "data_science",
+      "aliases": [
+        "Machine Learning",
+        "ML"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Makine Öğrenmesi",
+            "Makine Öğrenimi"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "deep_learning",
+      "name": "Deep Learning",
+      "category": "data_science",
+      "aliases": [
+        "Deep Learning",
+        "DL"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Derin Öğrenme"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "scikit_learn",
+      "name": "Scikit-learn",
+      "category": "data_science",
+      "aliases": [
+        "Scikit-learn",
+        "Sklearn",
+        "Scikit learn"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "category": "data_science",
+      "aliases": [
+        "TensorFlow",
+        "Tensor Flow"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "category": "data_science",
+      "aliases": [
+        "Keras"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "data_science",
+      "aliases": [
+        "PyTorch",
+        "Py Torch"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "pandas",
+      "name": "Pandas",
+      "category": "data_science",
+      "aliases": [
+        "Pandas"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Pandas"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "python",
+        "dataframe",
+        "data",
+        "analysis",
+        "veri",
+        "analizi"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "data_science",
+      "aliases": [
+        "NumPy"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "category": "data_science",
+      "aliases": [
+        "XGBoost"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "nlp",
+      "name": "NLP",
+      "category": "data_science",
+      "aliases": [
+        "NLP",
+        "Natural Language Processing"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Doğal Dil İşleme"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "computer_vision",
+      "name": "Computer Vision",
+      "category": "data_science",
+      "aliases": [
+        "Computer Vision"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Bilgisayarlı Görü",
+            "Bilgisayarla Görme"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "data_science",
+      "aliases": [
+        "SciPy"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "category": "data_science",
+      "aliases": [
+        "Matplotlib"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "seaborn",
+      "name": "Seaborn",
+      "category": "data_science",
+      "aliases": [
+        "Seaborn"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "spark",
+      "name": "Apache Spark",
+      "category": "data_science",
+      "aliases": [
+        "Apache Spark",
+        "Spark",
+        "PySpark"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Spark"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "apache",
+        "data",
+        "processing",
+        "cluster",
+        "veri"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "hadoop",
+      "name": "Apache Hadoop",
+      "category": "data_science",
+      "aliases": [
+        "Apache Hadoop",
+        "Hadoop"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "jupyter",
+      "name": "Jupyter",
+      "category": "data_science",
+      "aliases": [
+        "Jupyter",
+        "Jupyter Notebook"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "data_analysis",
+      "name": "Data Analysis",
+      "category": "data_science",
+      "aliases": [
+        "Data Analysis"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Veri Analizi"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "devops_cloud",
+      "aliases": [
+        "Docker"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "devops_cloud",
+      "aliases": [
+        "Kubernetes",
+        "K8s"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "devops_cloud",
+      "aliases": [
+        "Git"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "devops_cloud",
+      "aliases": [
+        "GitHub"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "github_actions",
+      "name": "GitHub Actions",
+      "category": "devops_cloud",
+      "aliases": [
+        "GitHub Actions"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "github"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "gitlab_ci",
+      "name": "GitLab CI",
+      "category": "devops_cloud",
+      "aliases": [
+        "GitLab CI",
+        "GitLab CI/CD"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "cicd"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "devops_cloud",
+      "aliases": [
+        "Linux"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "devops_cloud",
+      "aliases": [
+        "AWS",
+        "Amazon Web Services"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "devops_cloud",
+      "aliases": [
+        "Microsoft Azure",
+        "Azure"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "google_cloud",
+      "name": "Google Cloud",
+      "category": "devops_cloud",
+      "aliases": [
+        "Google Cloud",
+        "Google Cloud Platform",
+        "GCP"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "category": "devops_cloud",
+      "aliases": [
+        "Terraform"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "category": "devops_cloud",
+      "aliases": [
+        "Ansible"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "category": "devops_cloud",
+      "aliases": [
+        "Jenkins"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "cicd",
+      "name": "CI/CD",
+      "category": "devops_cloud",
+      "aliases": [
+        "CI/CD",
+        "CI CD",
+        "Continuous Integration",
+        "Continuous Delivery"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "category": "devops_cloud",
+      "aliases": [
+        "Nginx"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "category": "devops_cloud",
+      "aliases": [
+        "Prometheus"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "category": "devops_cloud",
+      "aliases": [
+        "Grafana"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "rest_api",
+      "name": "REST API",
+      "category": "software_engineering",
+      "aliases": [
+        "REST API",
+        "REST APIs",
+        "RESTful API",
+        "RESTful APIs"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "category": "software_engineering",
+      "aliases": [
+        "GraphQL"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "microservices",
+      "name": "Microservices",
+      "category": "software_engineering",
+      "aliases": [
+        "Microservices",
+        "Microservice architecture"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Mikroservis",
+            "Mikroservisler"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "unit_testing",
+      "name": "Unit Testing",
+      "category": "software_engineering",
+      "aliases": [
+        "Unit Testing",
+        "Unit Tests",
+        "Unit Test"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Birim Testi",
+            "Birim Testleri"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "pytest",
+      "name": "Pytest",
+      "category": "software_engineering",
+      "aliases": [
+        "Pytest"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "junit",
+      "name": "JUnit",
+      "category": "software_engineering",
+      "aliases": [
+        "JUnit"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "message_queues",
+      "name": "Message Queues",
+      "category": "software_engineering",
+      "aliases": [
+        "Message Queues",
+        "Message Queue"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Mesaj Kuyrukları"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "software_engineering",
+      "aliases": [
+        "Apache Kafka",
+        "Kafka"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "category": "software_engineering",
+      "aliases": [
+        "RabbitMQ",
+        "Rabbit MQ"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "grpc",
+      "name": "gRPC",
+      "category": "software_engineering",
+      "aliases": [
+        "gRPC"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "oop",
+      "name": "Object-Oriented Programming",
+      "category": "software_engineering",
+      "aliases": [
+        "Object-Oriented Programming",
+        "OOP",
+        "Object Oriented Programming"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Nesne Yönelimli Programlama"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "design_patterns",
+      "name": "Design Patterns",
+      "category": "software_engineering",
+      "aliases": [
+        "Design Patterns"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Tasarım Desenleri"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "agile",
+      "name": "Agile",
+      "category": "software_engineering",
+      "aliases": [
+        "Agile",
+        "Agile development"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [
+        "Agile"
+      ],
+      "case_sensitive_aliases": [],
+      "context_terms": [
+        "software",
+        "development",
+        "scrum",
+        "methodology",
+        "yazılım"
+      ],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "scrum",
+      "name": "Scrum",
+      "category": "software_engineering",
+      "aliases": [
+        "Scrum"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "mobile_vision",
+      "aliases": [
+        "Flutter"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "react_native",
+      "name": "React Native",
+      "category": "mobile_vision",
+      "aliases": [
+        "React Native"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [
+        "react"
+      ],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "android",
+      "name": "Android Development",
+      "category": "mobile_vision",
+      "aliases": [
+        "Android Development",
+        "Android"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "Android Geliştirme"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "ios",
+      "name": "iOS Development",
+      "category": "mobile_vision",
+      "aliases": [
+        "iOS Development",
+        "iOS"
+      ],
+      "language_variants": [
+        {
+          "language": "tr",
+          "aliases": [
+            "iOS Geliştirme"
+          ]
+        }
+      ],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "category": "mobile_vision",
+      "aliases": [
+        "OpenCV",
+        "Open CV"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    },
+    {
+      "id": "mediapipe",
+      "name": "MediaPipe",
+      "category": "mobile_vision",
+      "aliases": [
+        "MediaPipe",
+        "Media Pipe"
+      ],
+      "language_variants": [],
+      "restricted_aliases": [],
+      "case_sensitive_aliases": [],
+      "context_terms": [],
+      "suppresses": [],
+      "nontechnical_followers": [],
+      "nontechnical_terms": []
+    }
+  ]
+}

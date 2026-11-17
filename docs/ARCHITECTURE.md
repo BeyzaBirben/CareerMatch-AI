@@ -50,3 +50,14 @@ sözleşmesini değiştirmeden metni ve uyarıları bellekte aktarır.
 CV metni varsayılan temsil/JSON'da gizlenir; dosya ve ham metin loglanmaz.
 OCR, çıkarım modelleri ve UI bağlantısı bu aşamada yoktur.
 Ayrıntılar: [CV_PARSING.md](CV_PARSING.md).
+
+## Görev 05 — Açıklanabilir beceri çıkarımı
+
+`src/careermatch/skills/` sürümlü taksonomi, literal eşleşme, EN/TR bağlam
+kuralları, exact Unicode EvidenceSpan ve doğrulanmış profil zenginleştirmeyi ayırır.
+`configs/skills_taxonomy.json` alias ve belirsizlik kurallarının kaynağıdır.
+SkillExtractor yalnızca olumlu açık ifadeleri detected_skills'e alır; kullanıcı
+confirmed_skills listesi otomatik değiştirilmez. Kanıtlar orijinal clean_text'e
+bağlıdır. İlan metninden required/preferred sınıflaması henüz yapılmaz.
+`scripts/evaluate_skills.py` yalnızca sentetik değerlendirme yapar.
+Ayrıntılar: [SKILL_EXTRACTION.md](SKILL_EXTRACTION.md).
