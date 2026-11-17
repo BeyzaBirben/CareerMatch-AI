@@ -84,3 +84,17 @@ paylaşım izni doğrulanmış örnekler içindir.
 
 Veri seti lisansı ve sağlayıcı koşulları henüz doğrulanmamıştır. Bu kurulumda veri
 seti indirilmez, canlı sağlayıcı çağrılmaz ve eşleşme skoru üretilmez.
+
+## Görev 02 — Dataset denetimi
+
+Ayrı CSV yükleme, toplu kalite denetimi, sınırlı embedding incelemesi ve opsiyonel
+indirme CLI'si eklendi. Tam veri lisansı/kökeni çözümlenmediği için indirme yapılmadı.
+Sentetik testler gerçek veri bulgusu değildir.
+
+- [Denetim raporu](docs/DATASET_AUDIT.md)
+- [Lisans incelemesi](docs/DATASET_LICENSE_REVIEW.md)
+- [Kullanım politikası](docs/DATASET_USAGE_POLICY.md)
+- [Komutlar ve yeniden üretim](docs/DATASET_AUDIT_COMMANDS.md)
+
+Gerçek veriyi indirmek için opsiyonel `data` grubu tanımlıdır; ağsız testler bunu
+gerektirmez. Varsayılan inceleme belgesi indirmeyi engeller. Bu aşama model eğitmez.

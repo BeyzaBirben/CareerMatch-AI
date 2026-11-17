@@ -1,0 +1,15 @@
+{
+  "repository": "nonameee12233/job-resume-matching",
+  "status": "unresolved",
+  "source_revision": "6186dded39f983b96a1a2eb4d1ecf365a90a46f9",
+  "verified_on": "2026-11-17",
+  "intended_use": "local_educational_experimentation",
+  "reviewed_by": "",
+  "license_and_provenance_verified": false,
+  "privacy_review_approved": false,
+  "evidence_urls": [
+    "https://huggingface.co/datasets/nonameee12233/job-resume-matching/blob/main/README.md",
+    "https://huggingface.co/datasets/nonameee12233/job-resume-matching/tree/main"
+  ],
+  "reason": "MIT metadata conflicts with a license placeholder; upstream permissions and anonymization are unverified."
+}

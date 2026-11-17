@@ -1,0 +1,5 @@
+"candidate_id","source_row","target_position","resume_text","clean_skills_json","years_experience","inferred_category","embedding"
+"candidate_001","0","Synthetic developer","PRIVATE_SYNTHETIC_MARKER Python profile contact fixture@example.invalid","[""Python"", ""SQL""]","2","INFORMATION-TECHNOLOGY","[0.1, 0.2, 0.3]"
+"candidate_001","1","Synthetic duplicate","PRIVATE_SYNTHETIC_MARKER Python profile contact fixture@example.invalid","[""Python""]","-1","FINANCE","[NaN, 0, 1]"
+"candidate_002","2","Synthetic analyst","Synthetic analytics profile","not-a-list","invalid","PRIVATE_SYNTHETIC_CATEGORY","not-a-vector"
+"candidate_003","3","","","[]","NaN","","[0.1, 0.2]"
