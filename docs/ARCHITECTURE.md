@@ -30,3 +30,13 @@ kontrollerini arayüzden bağımsız yürütür. `loader.py`, `audit.py`,
 
 Gerçek indirme çözümlenmiş izin/gizlilik kaydı ve sabit commit gerektirir.
 Model, sağlayıcı, uygulama veya CI işlevi bu görevde değiştirilmemiştir.
+
+## Görev 03 — Ortak veri sözleşmeleri
+
+`src/careermatch/schemas.py` CandidateProfile, CanonicalJob, RankedJob,
+SearchFilters, ProviderStatus ve ortak enum'ların public import arayüzüdür.
+`contracts/` altındaki modüller doğrulama, UTC dönüşümü, kalıcı iş kimliği ve
+güvenli serileştirme kurallarını paylaşır. Sözleşmeler datasetten bağımsızdır.
+CV'nin varsayılan dışa aktarımı metadata ile sınırlıdır; tam iç kullanım açık
+serialization context'i gerektirir. Ayrıntılar: [DATA_CONTRACTS.md](DATA_CONTRACTS.md).
+Parser, sağlayıcı HTTP kodu ve sıralama algoritması henüz eklenmemiştir.
