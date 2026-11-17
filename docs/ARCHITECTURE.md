@@ -61,3 +61,15 @@ confirmed_skills listesi otomatik değiştirilmez. Kanıtlar orijinal clean_text
 bağlıdır. İlan metninden required/preferred sınıflaması henüz yapılmaz.
 `scripts/evaluate_skills.py` yalnızca sentetik değerlendirme yapar.
 Ayrıntılar: [SKILL_EXTRACTION.md](SKILL_EXTRACTION.md).
+
+## Görev 06 — Aday arama profili ve sorgu planlama
+
+`src/careermatch/planning/` mevcut CandidateProfile ve SearchFilters sözleşmelerini
+kullanarak CV metni içermeyen CandidateSearchProfile ve JobSearchPlan oluşturur.
+`configs/job_roles.json` 25 teknik rolün sürümlü çekirdek/destek gruplarını içerir.
+Tespit, kullanıcı onayı, rol önerisi ve rol seçimi ayrı tutulur; rol onayı yoksa
+sorgu oluşturulmaz. Sorgular katalog başlıkları ve onaylı becerilerle sınırlıdır.
+Dışa aktarım sınırı UUID ve CV içeriğini taşımaz; sağlayıcı HTTP işlemi yapmaz.
+QueryPlanner önceki beceri sonuçlarını yeniden kullanır. UI, TF-IDF, embedding,
+sıralama ve sağlayıcı adaptörleri bu görevin dışında kalır.
+Ayrıntılar: [CANDIDATE_QUERY_PLANNING.md](CANDIDATE_QUERY_PLANNING.md).
