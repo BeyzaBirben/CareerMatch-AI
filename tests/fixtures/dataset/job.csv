@@ -1,0 +1,4 @@
+"job_id","job_title","category","job_description","clean_skills_json","years_required","embedding"
+"001","Synthetic Python job","INFORMATION-TECHNOLOGY","Synthetic Python SQL developer position duties testing reports analysis teamwork training delivery quality support planning maintenance systems tools deployment monitoring documentation review research","[""Python"", ""SQL""]","3","[0.1, 0.2, 0.3]"
+"002","Synthetic analyst job","FINANCE","Synthetic Python SQL developer position duties testing reports analysis teamwork training delivery quality support planning maintenance systems tools deployment monitoring documentation review analytics","[""SQL"", 3]","2","[0.2, 0.3, 0.4]"
+"003","","","  Synthetic Python SQL developer position duties testing reports analysis teamwork training delivery quality support planning maintenance systems tools deployment monitoring documentation review research  ","","",""

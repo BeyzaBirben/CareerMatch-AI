@@ -32,3 +32,15 @@ artifacts/
 Thumbs.db
 .vscode/
 .idea/
+cv.csv
+job.csv
+matches.csv
+!tests/fixtures/dataset/*.csv
+*.npy
+*.npz
+*.arrow
+*.parquet
+.cache/huggingface/
+.hf_token
+hf_token*
+data/reports/

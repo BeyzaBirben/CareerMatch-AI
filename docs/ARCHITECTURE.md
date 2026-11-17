@@ -20,3 +20,13 @@ Canlı, önbellek, demo ve tarihsel veri etiketleri sonraki görevlerde ayrı tu
 
 Gerçek CV, API anahtarı, ham/işlenmiş veri ve model dosyaları Git dışında tutulur.
 Kurulum sırasında API isteği yapılmaz, veri seti veya model indirilmez.
+
+## Görev 02 — Veri inceleme katmanı
+
+`src/careermatch/data/` üç CSV'yi ayrı okur; kalite, gizlilik ve sınırlı embedding
+kontrollerini arayüzden bağımsız yürütür. `loader.py`, `audit.py`,
+`embeddings.py`, `privacy.py`, `reporting.py` ve `acquire.py` sorumlulukları ayırır.
+`scripts/inspect_dataset.py` ve `scripts/download_dataset.py` ince CLI girişleridir.
+
+Gerçek indirme çözümlenmiş izin/gizlilik kaydı ve sabit commit gerektirir.
+Model, sağlayıcı, uygulama veya CI işlevi bu görevde değiştirilmemiştir.

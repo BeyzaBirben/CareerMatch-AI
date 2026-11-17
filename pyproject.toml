@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+data = ["huggingface-hub>=0.27,<3"]
 dev = [
     "pytest>=8,<10",
     "ruff>=0.9,<1",
@@ -39,7 +40,7 @@ addopts = "-ra"
 [tool.ruff]
 target-version = "py311"
 line-length = 100
-extend-exclude = ["data", "artifacts"]
+extend-exclude = ["data/**", "artifacts/**"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
