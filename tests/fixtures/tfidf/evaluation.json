@@ -1,0 +1,274 @@
+{
+  "synthetic_only": true,
+  "split": "test",
+  "cases": [
+    {
+      "id": "english_backend",
+      "language_pair": "en_en",
+      "scenario": "strong_partial",
+      "candidate_text": "Experienced in Python backend development REST APIs FastAPI and PostgreSQL.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Backend software engineer",
+          "description": "Build Python services using FastAPI and PostgreSQL databases."
+        },
+        {
+          "id": "partial",
+          "title": "Python reporting analyst",
+          "description": "Python reporting with SQL and data analysis."
+        },
+        {
+          "id": "unrelated",
+          "title": "Graphic artist",
+          "description": "Illustration and typography for visual campaigns."
+        }
+      ],
+      "relevance": {
+        "strong": 3,
+        "partial": 1,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "turkish_backend",
+      "language_pair": "tr_tr",
+      "scenario": "strong_partial",
+      "candidate_text": "Python ve FastAPI ile backend servisleri geliştirdim. PostgreSQL ve Docker kullandım.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Backend geliştirici",
+          "description": "Python FastAPI REST API PostgreSQL deneyimi ile servis geliştirme."
+        },
+        {
+          "id": "partial",
+          "title": "Veri analisti",
+          "description": "Python ile raporlama ve veri analizi yapacak uzman."
+        },
+        {
+          "id": "unrelated",
+          "title": "Görsel tasarımcı",
+          "description": "Tipografi ve çizim konusunda deneyimli ekip arkadaşı."
+        }
+      ],
+      "relevance": {
+        "strong": 3,
+        "partial": 1,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "english_frontend",
+      "language_pair": "en_en",
+      "scenario": "frontend",
+      "candidate_text": "React TypeScript HTML CSS web interfaces frontend development.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Frontend engineer",
+          "description": "Create React interfaces using TypeScript HTML and CSS."
+        },
+        {
+          "id": "partial",
+          "title": "Mobile application developer",
+          "description": "Build React Native applications with TypeScript."
+        },
+        {
+          "id": "unrelated",
+          "title": "Database administrator",
+          "description": "Oracle database backup and recovery management."
+        }
+      ],
+      "relevance": {
+        "strong": 3,
+        "partial": 1,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "turkish_data",
+      "language_pair": "tr_tr",
+      "scenario": "data",
+      "candidate_text": "Python Pandas SQL veri analizi istatistik ve raporlama deneyimi.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Veri analisti",
+          "description": "Pandas Python SQL ile istatistik raporlama ve analiz."
+        },
+        {
+          "id": "partial",
+          "title": "Veritabanı geliştirici",
+          "description": "SQL PostgreSQL veritabanı yönetimi ve geliştirme."
+        },
+        {
+          "id": "unrelated",
+          "title": "Mobil geliştirici",
+          "description": "Swift iOS uygulama geliştirme ve arayüz tasarımı."
+        }
+      ],
+      "relevance": {
+        "strong": 3,
+        "partial": 1,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "cross_language_no_shared",
+      "language_pair": "en_tr",
+      "scenario": "cross_language",
+      "candidate_text": "Distributed payment systems scalable services infrastructure engineering.",
+      "jobs": [
+        {
+          "id": "z_relevant",
+          "title": "Ödeme altyapısı mühendisi",
+          "description": "Dağıtık ödeme sistemleri ölçeklenebilir servisler altyapı mühendisliği."
+        },
+        {
+          "id": "a_distractor",
+          "title": "Distributed art services",
+          "description": "Distributed visual art services for payment illustrations."
+        },
+        {
+          "id": "b_unrelated",
+          "title": "Retail assistant",
+          "description": "Retail sales and customer service."
+        }
+      ],
+      "relevance": {
+        "z_relevant": 3,
+        "a_distractor": 0,
+        "b_unrelated": 0
+      }
+    },
+    {
+      "id": "cross_language_shared_technology",
+      "language_pair": "tr_en",
+      "scenario": "cross_language",
+      "candidate_text": "Python FastAPI PostgreSQL ile servis geliştirdim.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Backend developer",
+          "description": "Python FastAPI PostgreSQL API software services."
+        },
+        {
+          "id": "partial",
+          "title": "Data analyst",
+          "description": "Python statistics reporting and data analysis."
+        },
+        {
+          "id": "unrelated",
+          "title": "Mobile developer",
+          "description": "Flutter Dart Android mobile application."
+        }
+      ],
+      "relevance": {
+        "strong": 3,
+        "partial": 1,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "missing_description",
+      "language_pair": "en_en",
+      "scenario": "title_only",
+      "candidate_text": "Python developer backend software and FastAPI services.",
+      "jobs": [
+        {
+          "id": "strong",
+          "title": "Python Developer",
+          "description": ""
+        },
+        {
+          "id": "unrelated",
+          "title": "C++ Embedded Engineer",
+          "description": "C++ memory and hardware programming."
+        }
+      ],
+      "relevance": {
+        "strong": 2,
+        "unrelated": 0
+      }
+    },
+    {
+      "id": "unseen_terms",
+      "language_pair": "en_en",
+      "scenario": "unseen_terms",
+      "candidate_text": "QuasarVector FluxCompiler",
+      "jobs": [
+        {
+          "id": "z_relevant",
+          "title": "QuasarVector FluxCompiler",
+          "description": "QuasarVector FluxCompiler integration."
+        },
+        {
+          "id": "a_unrelated",
+          "title": "Retail assistant",
+          "description": "Retail customer operations."
+        }
+      ],
+      "relevance": {
+        "z_relevant": 3,
+        "a_unrelated": 0
+      }
+    },
+    {
+      "id": "zero_overlap",
+      "language_pair": "en_en",
+      "scenario": "zero_overlap",
+      "candidate_text": "qzxvplm",
+      "jobs": [
+        {
+          "id": "first",
+          "title": "Java engineer",
+          "description": "Spring Boot enterprise development."
+        },
+        {
+          "id": "second",
+          "title": "Graphic artist",
+          "description": "Typography and illustration."
+        }
+      ],
+      "relevance": {
+        "first": 0,
+        "second": 0
+      }
+    },
+    {
+      "id": "multiple_relevant",
+      "language_pair": "en_en",
+      "scenario": "multiple_relevant",
+      "candidate_text": "Linux Docker Kubernetes AWS Terraform Python infrastructure deployment.",
+      "jobs": [
+        {
+          "id": "devops",
+          "title": "DevOps engineer",
+          "description": "Linux Docker Kubernetes Terraform automation and deployment."
+        },
+        {
+          "id": "cloud",
+          "title": "Cloud engineer",
+          "description": "AWS Terraform infrastructure Linux containers."
+        },
+        {
+          "id": "systems",
+          "title": "Systems engineer",
+          "description": "Linux Python systems administration and scripting."
+        },
+        {
+          "id": "unrelated",
+          "title": "Java developer",
+          "description": "Java Spring MySQL software development."
+        }
+      ],
+      "relevance": {
+        "devops": 3,
+        "cloud": 3,
+        "systems": 1,
+        "unrelated": 0
+      }
+    }
+  ]
+}
