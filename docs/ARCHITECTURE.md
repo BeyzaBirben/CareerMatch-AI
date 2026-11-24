@@ -84,3 +84,18 @@ fixture'ları ayrıdır. `scripts/evaluate_tfidf.py` retrieval metriklerini çev
 raporlar. `baseline` extra ve CI kurulumu hafif scikit-learn bağımlılıklarını sağlar.
 Artifact ve raporlar Git dışında kalır; mevcut lisans korumaları korunur.
 Ayrıntılar: [TFIDF_BASELINE.md](TFIDF_BASELINE.md).
+
+## Görev 08 — Yerel çok dilli semantik retrieval
+
+`matching/embeddings/` incelenmiş multilingual E5 Small revision'ını yalnızca
+açık acquisition komutuyla edinir; inference yerel safetensors ve CPU ile yürür.
+E5 query/passage prefix'leri, gerçek tokenizer ile bounded chunking, normalize
+chunk mean, reusable dense ilan index'i ve bellekte ilan-only LRU ayrıdır.
+SemanticMatch ham kosinüsü ve affine normalized skoru ayrı tutar; beceri veya
+yeterlilik iddiası üretmez. Mevcut evaluation hattı ortak sonuç protokolüne
+genişletildi; Task 07 fixture ve metrikleri korunarak gerçek model karşılaştırıldı.
+Zorunlu testler fake backend ile offline; gerçek smoke ve kalite CLI'leri açıktır.
+Standart CI model indirmez; elle başlatılan ayrı workflow gerçek doğrulama içindir.
+Ayrıntılar: [SEMANTIC_EMBEDDINGS.md](SEMANTIC_EMBEDDINGS.md),
+[EMBEDDING_MODEL_REVIEW.md](EMBEDDING_MODEL_REVIEW.md),
+[MODEL_COMPARISON.md](MODEL_COMPARISON.md).
