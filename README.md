@@ -17,7 +17,7 @@ Python 3.11 kurulu olmalıdır. Depo kökünde Windows PowerShell ile:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline]"
 Copy-Item .env.example .env
 ```
 
@@ -107,5 +107,22 @@ Boyut, dosya türü, PDF sayfa ve DOCX ZIP/XML kaynak sınırları uygulanır.
 `create_candidate_profile` metni ve uyarıları mevcut CandidateProfile'e aktarır;
 beceri, deneyim veya rol tahmin etmez. UI bağlantısı ve OCR henüz eklenmemiştir.
 
-Mevcut sanal ortamı güncellemek için `python -m pip install -e ".[dev]"` kullanın.
+Mevcut sanal ortamı güncellemek için `python -m pip install -e ".[dev,baseline]"` kullanın.
 API ve güvenlik sınırları: [docs/CV_PARSING.md](docs/CV_PARSING.md).
+
+## Görev 07 — TF-IDF eşleştirme
+
+`careermatch.matching` mevcut CandidateProfile ve CanonicalJob sözleşmeleriyle
+eğitim-only TF-IDF/kosinüs sıralaması sağlar. EN/TR metin, teknik terimler,
+Top-K, kontrollü sözcüksel açıklama ve isteğe bağlı JSON artifact desteği vardır.
+`baseline` extra NumPy, SciPy ve scikit-learn içerir; `ml` grubunu kurmak gerekmez.
+UI ve canlı sağlayıcı bağlantısı bu katmana henüz bağlanmamıştır.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_tfidf.py
+```
+
+Komut yalnızca ayrı sentetik eğitim/test fixture'larını kullanır ve Git dışında
+değerlendirme raporu üretir. Mevcut raporu ezmez; tekrar için yeni --output seçin.
+Tasarım, gerçek metrikler, ölçülen sınırlar ve kullanım:
+[docs/TFIDF_BASELINE.md](docs/TFIDF_BASELINE.md).

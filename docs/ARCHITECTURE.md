@@ -73,3 +73,14 @@ Dışa aktarım sınırı UUID ve CV içeriğini taşımaz; sağlayıcı HTTP i�
 QueryPlanner önceki beceri sonuçlarını yeniden kullanır. UI, TF-IDF, embedding,
 sıralama ve sağlayıcı adaptörleri bu görevin dışında kalır.
 Ayrıntılar: [CANDIDATE_QUERY_PLANNING.md](CANDIDATE_QUERY_PLANNING.md).
+
+## Görev 07 — TF-IDF lexical baseline
+
+`src/careermatch/matching/` eğitim-only TF-IDF sözlüğü, ortak teknik tokenizer,
+sparse ilan index'i, kosinüs sıralaması, kontrollü lexical açıklamalar ve JSON
+artifact doğrulamasını ayırır. CandidateProfile metni ile CanonicalJob başlık/açıklaması
+kullanılır; beceri veya semantik skor üretilmez. Eğitim corpus'u ile test
+fixture'ları ayrıdır. `scripts/evaluate_tfidf.py` retrieval metriklerini çevrimdışı
+raporlar. `baseline` extra ve CI kurulumu hafif scikit-learn bağımlılıklarını sağlar.
+Artifact ve raporlar Git dışında kalır; mevcut lisans korumaları korunur.
+Ayrıntılar: [TFIDF_BASELINE.md](TFIDF_BASELINE.md).

@@ -1,0 +1,30 @@
+{
+  "synthetic_only": true,
+  "split": "train",
+  "documents": [
+    "Python backend services with FastAPI Django Flask REST API PostgreSQL Docker testing",
+    "Java Spring Boot backend enterprise services MySQL database development",
+    "C++ systems programming C embedded software memory performance",
+    "C# .NET ASP.NET SQL Server enterprise web engineering",
+    "Node.js Express JavaScript backend API MongoDB development",
+    "React.js React TypeScript JavaScript HTML CSS frontend web interfaces",
+    "React Native mobile applications TypeScript JavaScript Android iOS",
+    "Flutter Dart mobile application development",
+    "Python Pandas NumPy SQL statistics analysis visualization reporting",
+    "Machine learning Scikit-learn Python data science classification regression",
+    "PyTorch TensorFlow computer vision NLP deep learning models",
+    "Data engineering Apache Spark Kafka SQL Python pipelines",
+    "Docker Kubernetes Linux Terraform AWS cloud deployment infrastructure",
+    "Git CI/CD pytest software testing automation",
+    "Graphic design illustration typography painting visual art",
+    "Retail customer service sales hospitality restaurant operations",
+    "Python FastAPI ile backend servisleri ve PostgreSQL veritabanı geliştirme",
+    "React TypeScript HTML CSS ile frontend kullanıcı arayüzü geliştirme",
+    "Python Pandas SQL ile veri analizi istatistik ve raporlama",
+    "Linux Docker Kubernetes AWS Terraform bulut altyapısı yönetimi",
+    "Dağıtık ödeme sistemleri ölçeklenebilir servisler altyapı mühendisliği",
+    "Distributed payment systems scalable services infrastructure engineering",
+    "İş geliştirme ışık tasarımı bilişim araştırma",
+    ".NET C# ASP.NET kurumsal yazılım ve C++ gömülü sistem geliştirme"
+  ]
+}
