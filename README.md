@@ -126,3 +126,25 @@ Komut yalnızca ayrı sentetik eğitim/test fixture'larını kullanır ve Git d�
 değerlendirme raporu üretir. Mevcut raporu ezmez; tekrar için yeni --output seçin.
 Tasarım, gerçek metrikler, ölçülen sınırlar ve kullanım:
 [docs/TFIDF_BASELINE.md](docs/TFIDF_BASELINE.md).
+
+## Görev 08 — Yerel semantik eşleştirme
+
+`careermatch.matching.embeddings` frozen multilingual E5 Small ile EN/TR
+query/passage retrieval sağlar. Model kullanıcı CV'sini dış servise göndermez.
+Normal import, UI veya testler model indirmez; kurulum ve edinme açık adımlardır.
+Hafif TF-IDF kurulumu korunur. Semantik CPU kurulumu için:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline,embeddings]"
+.\.venv\Scripts\python.exe scripts/download_embedding_model.py
+.\.venv\Scripts\python.exe scripts/smoke_embedding_model.py
+.\.venv\Scripts\python.exe scripts/evaluate_embeddings.py
+```
+
+Model ve raporlar Git dışında tutulur. Mevcut raporlar ezilmez; yeniden çalıştırma
+için yeni --output adı verin. Standart CI ağır ML paketleri gerektirmeyen fake
+backend testlerini çalıştırır; gerçek model için ayrı manuel workflow vardır.
+[Semantik kullanım ve gerçek ölçümler](docs/SEMANTIC_EMBEDDINGS.md),
+[model/lisans incelemesi](docs/EMBEDDING_MODEL_REVIEW.md),
+[TF-IDF karşılaştırması](docs/MODEL_COMPARISON.md).

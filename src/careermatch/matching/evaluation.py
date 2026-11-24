@@ -4,8 +4,9 @@ import json
 import statistics
 from collections.abc import Callable
 from datetime import UTC, datetime
+from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Protocol
 
 from pydantic import Field
 
@@ -13,7 +14,7 @@ from careermatch.contracts.base import ContractModel
 from careermatch.matching.corpus import TrainingCorpus
 from careermatch.matching.exceptions import MatchingError, MatchingErrorCode
 from careermatch.matching.metrics import RetrievalMetrics, retrieval_metrics
-from careermatch.matching.models import BaselineMatch, TfidfConfig
+from careermatch.matching.models import TfidfConfig
 from careermatch.matching.ranking import rank_jobs
 from careermatch.matching.tfidf_baseline import TfidfBaseline
 from careermatch.schemas import CanonicalJob
@@ -21,6 +22,20 @@ from careermatch.schemas import CanonicalJob
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_FIXTURES = PROJECT_ROOT / "tests/fixtures/tfidf"
 Identifier = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")]
+
+
+class RetrievalResult(Protocol):
+    @property
+    def job(self) -> CanonicalJob: ...
+
+    @property
+    def job_identity(self) -> str: ...
+
+    @property
+    def cosine_similarity(self) -> float: ...
+
+    @property
+    def warnings(self) -> tuple[StrEnum, ...]: ...
 
 
 class EvaluationJob(ContractModel):
@@ -112,7 +127,7 @@ def load_evaluation_fixtures(
 
 
 def evaluate_cases(
-    ranker: Callable[[str, tuple[CanonicalJob, ...]], tuple[BaselineMatch, ...]],
+    ranker: Callable[[str, tuple[CanonicalJob, ...]], tuple[RetrievalResult, ...]],
     cases: tuple[RetrievalCase, ...],
     *,
     k: int = 3,

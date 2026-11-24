@@ -144,3 +144,63 @@ def rewrite_docx() -> Callable[..., bytes]:
         return raw
 
     return rewrite
+
+
+@pytest.fixture
+def semantic_backend():
+    import hashlib
+    import re
+
+    import numpy as np
+
+    from careermatch.matching.embeddings.config import MODEL_REVISION
+
+    class FakeTokenizer:
+        is_fast = True
+        special_tokens = 2
+
+        def __call__(self, text, **kwargs):
+            matches = list(re.finditer(r"\w+|[^\w\s]", text))
+            result = {"input_ids": list(range(len(matches)))}
+            if kwargs.get("add_special_tokens", True):
+                result["input_ids"] += [0] * self.special_tokens
+            if kwargs.get("return_offsets_mapping"):
+                result["offset_mapping"] = [match.span() for match in matches]
+            return result
+
+    class FakeBackend:
+        real_model = False
+        embedding_dimension = 384
+        max_sequence_length = 512
+        model_revision = MODEL_REVISION
+
+        def __init__(self):
+            self.tokenizer = FakeTokenizer()
+            self.calls = []
+            self.mode = "normal"
+            self.provided_vectors = None
+
+        def encode(self, texts, *, batch_size):
+            self.calls.append(tuple(texts))
+            if self.provided_vectors is not None:
+                return self.provided_vectors.copy()
+            result = np.zeros((len(texts), 384), dtype=np.float32)
+            for row, text in enumerate(texts):
+                for token in re.findall(r"\w+", text.split(":", 1)[-1].casefold()):
+                    column = (
+                        int.from_bytes(hashlib.sha256(token.encode()).digest()[:2], "big") % 384
+                    )
+                    result[row, column] += 1
+            if self.mode == "nan":
+                result[:] = np.nan
+            elif self.mode == "infinite":
+                result[:] = np.inf
+            elif self.mode == "zero":
+                result[:] = 0
+            elif self.mode == "shape":
+                result = result[:, :12]
+            elif self.mode == "integer":
+                result = result.astype(np.int32)
+            return result
+
+    return FakeBackend()
