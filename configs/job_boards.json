@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "boards": [
+    {
+      "id": "trendyol",
+      "company": "Trendyol",
+      "provider": "lever",
+      "slug": "trendyol",
+      "instance": "global",
+      "careers_url": "https://careers.trendyol.com/join-us",
+      "enabled": false,
+      "verification": "verified",
+      "reviewed_on": "2026-11-25",
+      "retrieval_permission": "unresolved",
+      "processing_permission": "unresolved",
+      "markets": [
+        "TR"
+      ],
+      "references": [
+        "https://careers.trendyol.com/join-us",
+        "https://jobs.lever.co/trendyol"
+      ]
+    },
+    {
+      "id": "getmidas",
+      "company": "Midas",
+      "provider": "lever",
+      "slug": "getmidas",
+      "instance": "global",
+      "careers_url": "https://jobs.lever.co/getmidas",
+      "enabled": false,
+      "verification": "verified",
+      "reviewed_on": "2026-11-25",
+      "retrieval_permission": "unresolved",
+      "processing_permission": "unresolved",
+      "markets": [
+        "TR"
+      ],
+      "references": [
+        "https://jobs.lever.co/getmidas",
+        "https://engineering.getmidas.com/"
+      ]
+    },
+    {
+      "id": "medsien",
+      "company": "Medsien",
+      "provider": "greenhouse",
+      "slug": "medsien",
+      "careers_url": "https://medsien.com/company?field=all",
+      "enabled": false,
+      "verification": "verified",
+      "reviewed_on": "2026-11-25",
+      "retrieval_permission": "unresolved",
+      "processing_permission": "unresolved",
+      "markets": [
+        "TR"
+      ],
+      "references": [
+        "https://medsien.com/company?field=all",
+        "https://job-boards.greenhouse.io/medsien"
+      ]
+    },
+    {
+      "id": "goodjobgames",
+      "company": "Good Job Games",
+      "provider": "greenhouse",
+      "slug": "goodjobgames",
+      "careers_url": "https://www.goodjobgames.com/open-positions",
+      "enabled": false,
+      "verification": "unverified",
+      "reviewed_on": "2026-11-25",
+      "retrieval_permission": "unresolved",
+      "processing_permission": "unresolved",
+      "markets": [
+        "TR"
+      ],
+      "references": [
+        "https://www.goodjobgames.com/open-positions",
+        "https://job-boards.greenhouse.io/goodjobgames"
+      ]
+    }
+  ]
+}

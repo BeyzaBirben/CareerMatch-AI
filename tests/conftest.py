@@ -26,6 +26,16 @@ def offline_network(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture
+def offline_provider_http(monkeypatch: pytest.MonkeyPatch) -> None:
+    import httpx
+
+    async def forbidden(*args: object, **kwargs: object) -> NoReturn:
+        raise AssertionError("Provider tests require an injected HTTP transport.")
+
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", forbidden)
+
+
+@pytest.fixture
 def pdf_factory() -> Callable[..., bytes]:
     import pymupdf
 

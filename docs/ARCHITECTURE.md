@@ -106,3 +106,9 @@ Ayrıntılar: [SEMANTIC_EMBEDDINGS.md](SEMANTIC_EMBEDDINGS.md),
 `matching.hybrid.HybridRanker` Task 07 ve 08 indekslerini tek bir ilan havuzu için hazırlar. İlan gereksinimleri ve katalog rolleri indekste yeniden kullanılır. Task 06 tercihleri aday kanıtını ve arama filtrelerini sağlar. Her sorguda iki tam sıralama sabit ilan kimliğiyle hizalanır. RRF, beceri, genel deneyim ve rol tercihi ayrı bileşenler olarak hesaplanır. Her bileşenin yokluğu, etkin ağırlığı ve bilgi kapsamı sonuçta korunur.
 
 `HybridMatch` aday metni veya vektörü içermez. Puanlanabilen sonuçların `to_ranked_job()` dönüşümü eski sözleşmeyi kullanır. Uygulama örneği ve kaynak sınırları [hibrit sıralama belgesinde](HYBRID_RANKING.md), deneylerin yeniden üretimi [değerlendirme raporunda](HYBRID_EVALUATION.md) bulunur.
+
+## Görev 10 — Şirket ilan panoları
+
+`providers` modülü, sürümlü pano kataloğunu ve alım ile yerel işleme izinlerini denetler. Lever ve Greenhouse adaptörleri aynı sınırlı HTTP istemcisini ve hata modelini kullanır. Ortak keşif servisi ilanları `CanonicalJob` olarak birleştirip tekrarları ayıklar. Task 06'nın yerel kısıtları bilinen ilan alanlarına uygulanır. Rol ve anahtar kelime sinyalleri yerel eşleştirmede kullanılabilir. Sağlayıcılara yalnızca pano kimliği ve belgelenmiş API parametreleri gönderilir.
+
+Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile doğrulandı. Gerçek ilanların alım ve işleme izinleri beklediğinden başlangıç kataloğu kapalı. Mimari ve izin ayrıntıları [sağlayıcı kılavuzunda](PUBLIC_JOB_PROVIDERS.md) ve [API incelemesinde](PUBLIC_JOB_API_REVIEW.md) yer alır.

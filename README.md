@@ -5,9 +5,7 @@ hedefleyen Python projesi.
 
 ## Mevcut durum
 
-Görev 01: proje iskeleti, ortam ayarları, Streamlit başlangıç sayfası,
-pytest, Ruff ve GitHub Actions CI hazırlanmıştır. CV okuma, beceri çıkarma,
-sıralama ve canlı ilan bağlantıları sonraki görevlerdedir.
+Task 10, yerel CV analizi ve hibrit sıralama katmanına Lever ve Greenhouse şirket panosu adaptörlerini ekler. Kullanım izinleri doğrulandığında panolar açıkça etkinleştirilebilir.
 
 Başlangıç sayfası API anahtarı, veri seti ve model indirmesi gerektirmez.
 
@@ -21,7 +19,7 @@ py -3.11 -m venv .venv
 Copy-Item .env.example .env
 ```
 
-`.env` isteğe bağlıdır. `JOOBLE_API_KEY` boş bırakılabilir.
+`.env` isteğe bağlıdır. Lever ve Greenhouse pano denetimi API anahtarı gerektirmez.
 Sanal ortamı etkinleştirmek zorunlu değildir; komutlar doğrudan ortamın Python'unu kullanır.
 
 ## Çalıştırma
@@ -83,8 +81,7 @@ Görev sonuçları: [docs/SETUP.md](docs/SETUP.md).
 ve `artifacts/` Git dışında tutulur. `data/samples/` yalnızca sentetik veya
 paylaşım izni doğrulanmış örnekler içindir.
 
-Veri seti lisansı ve sağlayıcı koşulları henüz doğrulanmamıştır. Bu kurulumda veri
-seti indirilmez, canlı sağlayıcı çağrılmaz ve eşleşme skoru üretilmez.
+CV veri setinin kullanım koşulları çözülmeyi bekliyor. Varsayılan sağlayıcı kataloğunda canlı erişim kapalı. TF-IDF ve hibrit değerlendirmede sentetik vakalar kullanılır.
 
 ## Görev 02 — Dataset denetimi
 
@@ -156,3 +153,12 @@ Task 09, mevcut TF-IDF ve yerel E5 sıralarını RRF ile birleştirir. Kullanıc
 
 - [HybridRanker kullanımı ve puanlama politikası](docs/HYBRID_RANKING.md)
 - [Gerçek E5 kıyası, ablasyonlar ve ölçülen gecikme](docs/HYBRID_EVALUATION.md)
+
+## Task 10 — Şirket ilan panoları
+
+Lever ve Greenhouse adaptörleri, izinli panolardan alınan ilanları geçici bellekte `CanonicalJob` kayıtlarına dönüştürür. Yerel filtreler ve mevcut hibrit sıralayıcı bu kayıtlarla çalışabilir. Jooble REST erişimi sağlanamadığı için şirket panosu API'leriyle devam edildi.
+
+- [Sağlayıcı kurulumu ve doğrulama komutları](docs/PUBLIC_JOB_PROVIDERS.md)
+- [Katalog, resmî API belgeleri ve izin durumu](docs/PUBLIC_JOB_API_REVIEW.md)
+
+Yol haritasında Task 11 Ashby ve pano kataloğunun genişletilmesi, Task 12 SQLite ve izinli önbellek, Task 13 öneri servisi, Task 14 Streamlit, Task 15 model değerlendirme ve Task 16 son test ve güvenlik yer alıyor.
