@@ -122,3 +122,10 @@ olarak kullanmıyoruz. Model yükleme ve ilan embedding maliyeti ayrıca hesaba 
 Affine skor dönüşümü yöntemler arası kalibrasyon değildir. Task 09 ham lexical
 ve semantic bileşenlerini ayrı korumalı; beceri/deneyim kanıtı ve hybrid ağırlıkları
 uygun geliştirme verisiyle ele almalıdır. Bu görevde hybrid algoritma uygulanmadı.
+
+
+## Task 09 — Gerçek E5 ile hibrit karşılaştırması
+
+Aynı 10 aday ve 28 aday–ilan çifti üzerinde TF-IDF ve E5 sonuçları yeniden üretildi. Hibrit P@3 0,533333, R@3 0,900000, MRR 0,850000 ve NDCG@3 0,861377 aldı. E5'in NDCG@3 değeri 0,863093 idi. Türkçe backend vakasında hibrit güçlü ilanı ilk sırada tuttu, kısmen ilgili ilanı üçüncü sıraya indirdi.
+
+Ayrı 24 adaylı geliştirme kümesinde hibrit ve E5 için NDCG@3 sırasıyla 0,824628 ve 0,820935 oldu. MRR aynı sırayla 0,885417 ve 0,916667 ölçüldü. Dokuz varyantın tüm sonuçları ve hatalı sıralanan ilanların bileşenleri [Task 09 değerlendirmesinde](HYBRID_EVALUATION.md) bulunur.

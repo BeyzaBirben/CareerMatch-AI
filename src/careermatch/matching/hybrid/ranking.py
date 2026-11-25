@@ -1,0 +1,278 @@
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from time import perf_counter
+
+from careermatch.matching.embeddings import (
+    SemanticEncoder,
+    build_semantic_job_index,
+    rank_semantic_job_index,
+)
+from careermatch.matching.embeddings.ranking import SemanticJobIndex
+from careermatch.matching.hybrid.config import HybridRankingConfig
+from careermatch.matching.hybrid.evidence import CandidateEvidence, prepare_evidence
+from careermatch.matching.hybrid.explanations import SKILL_CODES, explain
+from careermatch.matching.hybrid.fusion import fuse
+from careermatch.matching.hybrid.models import (
+    Components,
+    EvidenceAssessment,
+    HybridMatch,
+    JobRequirements,
+    Quality,
+    RetrievalComponent,
+    SkillMatch,
+)
+from careermatch.matching.hybrid.requirements import RequirementInterpreter
+from careermatch.matching.hybrid.scoring import combine, match_experience, match_role, match_skills
+from careermatch.matching.ranking import JobIndex, build_job_index, rank_job_index
+from careermatch.matching.tfidf_baseline import TfidfBaseline
+from careermatch.planning import (
+    CandidateSearchProfile,
+    PlanningError,
+    SearchPreferences,
+    load_role_catalog,
+)
+from careermatch.schemas import CandidateProfile, CanonicalJob, SearchFilters
+from careermatch.skills import SkillExtractor
+
+
+@dataclass(frozen=True, repr=False)
+class PreparedJob:
+    job: CanonicalJob
+    requirements: JobRequirements
+    role: str | None
+
+
+@dataclass(frozen=True, repr=False)
+class HybridIndex:
+    lexical: JobIndex
+    semantic: SemanticJobIndex
+    jobs: tuple[PreparedJob, ...]
+
+
+@dataclass(frozen=True, repr=False)
+class Assessment:
+    item: PreparedJob
+    retrieval: RetrievalComponent
+    skills: SkillMatch
+    components: Components
+    codes: tuple[str, ...]
+
+
+def eligible(job: CanonicalJob, filters: SearchFilters, as_of: datetime) -> bool:
+    for field in ("country", "city"):
+        expected = getattr(filters, field)
+        if expected and expected.casefold() != (getattr(job, field) or "").casefold():
+            return False
+    if filters.max_age_days is not None and (
+        job.posted_at is None
+        or not 0 <= (as_of - job.posted_at).total_seconds() <= filters.max_age_days * 86400
+    ):
+        return False
+    return (
+        (not filters.work_modes or job.work_mode in filters.work_modes)
+        and (not filters.employment_types or job.employment_type in filters.employment_types)
+        and (not filters.providers or job.source in filters.providers)
+    )
+
+
+class HybridRanker:
+    def __init__(
+        self,
+        tfidf_baseline: TfidfBaseline,
+        semantic_encoder: SemanticEncoder,
+        config: HybridRankingConfig | None = None,
+    ) -> None:
+        if not isinstance(semantic_encoder, SemanticEncoder):
+            raise ValueError("Hybrid ranking requires an available semantic encoder.")
+        self.baseline = tfidf_baseline
+        self.encoder = semantic_encoder
+        self.config = HybridRankingConfig.model_validate(config or HybridRankingConfig())
+        self.extractor = SkillExtractor()
+        self.interpreter = RequirementInterpreter(self.extractor)
+        self.catalog = load_role_catalog(taxonomy=self.extractor.taxonomy)
+
+    def build_index(
+        self, jobs: Sequence[CanonicalJob], *, timings: dict | None = None
+    ) -> HybridIndex:
+        if not isinstance(jobs, (list, tuple)) or len(jobs) > self.config.max_jobs:
+            raise ValueError("Invalid hybrid job pool.")
+        times = timings if timings is not None else {}
+        start = perf_counter()
+        lexical = build_job_index(self.baseline, jobs)
+        times["lexical_index"] = perf_counter() - start
+        start = perf_counter()
+        semantic = build_semantic_job_index(self.encoder, lexical.jobs)
+        times["semantic_index"] = perf_counter() - start
+        start = perf_counter()
+        interpreted = {}
+        titles = {}
+        prepared = []
+        for job in lexical.jobs:
+            key = (job.description, job.required_skills, job.preferred_skills, job.years_required)
+            if key not in interpreted:
+                interpreted[key] = self.interpreter.interpret(job)
+            if job.title not in titles:
+                try:
+                    titles[job.title] = self.catalog.resolve(job.title).id
+                except PlanningError:
+                    titles[job.title] = None
+            prepared.append(PreparedJob(job, interpreted[key], titles[job.title]))
+        times["job_interpretation"] = perf_counter() - start
+        return HybridIndex(lexical, semantic, tuple(prepared))
+
+    def assess(
+        self,
+        candidate: CandidateProfile,
+        index: HybridIndex,
+        preferences: SearchPreferences | CandidateSearchProfile | None = None,
+        *,
+        as_of: datetime | None = None,
+        timings: dict | None = None,
+    ) -> tuple[CandidateEvidence, list[Assessment]]:
+        times = timings if timings is not None else {}
+        start = perf_counter()
+        candidate = CandidateProfile.model_validate(candidate)
+        evidence = prepare_evidence(candidate, preferences, self.extractor, self.catalog)
+        times["candidate_evidence"] = perf_counter() - start
+        start = perf_counter()
+        jobs = {item.job.identity: item.job for item in index.jobs}
+        if (
+            len(jobs) != len(index.jobs)
+            or len(jobs) > self.config.max_jobs
+            or any(
+                len(pool) != len(jobs) or {job.identity: job for job in pool} != jobs
+                for pool in (index.lexical.jobs, index.semantic.jobs)
+            )
+        ):
+            raise ValueError("Incompatible hybrid indexes.")
+        now = as_of or datetime.now(UTC)
+        if now.utcoffset() is None:
+            raise ValueError("Filter time must specify a timezone.")
+        selected = {key for key, job in jobs.items() if eligible(job, evidence.filters, now)}
+        if not selected:
+            return evidence, []
+        left = rank_job_index(self.baseline, candidate, index.lexical, top_k=len(jobs))
+        right = rank_semantic_job_index(self.encoder, candidate, index.semantic, top_k=len(jobs))
+        retrieval = fuse(
+            [row for row in left if row.job_identity in selected],
+            [row for row in right if row.job_identity in selected],
+            self.config,
+        )
+        times["retrieval"] = perf_counter() - start
+        start = perf_counter()
+        assessments = []
+        for item in index.jobs:
+            if item.job.identity not in selected:
+                continue
+            channel = retrieval[item.job.identity]
+            skills = match_skills(evidence, item.requirements, self.config)
+            experience, exp_code = match_experience(evidence.years, item.requirements)
+            role, role_code = match_role(
+                evidence.roles, item.role, self.catalog, self.config.related
+            )
+            codes = [
+                "HYBRID_RANKING",
+                *channel.warnings,
+                *item.requirements.warnings,
+                *(code for field, code in SKILL_CODES.items() if getattr(skills, field)),
+                exp_code,
+                role_code,
+            ]
+            if item.job.description_quality == "missing":
+                codes.append("TITLE_ONLY_JOB")
+            if item.job.description_quality == "snippet":
+                codes.append("SNIPPET_JOB")
+            components = Components(
+                retrieval=channel.score, skills=skills.score, experience=experience, role=role
+            )
+            assessments.append(Assessment(item, channel, skills, components, tuple(codes)))
+        times["structured_matching"] = perf_counter() - start
+        return evidence, assessments
+
+    def rank(
+        self,
+        candidate: CandidateProfile,
+        index: HybridIndex,
+        *,
+        top_k: int = 10,
+        preferences: SearchPreferences | CandidateSearchProfile | None = None,
+        as_of: datetime | None = None,
+        timings: dict | None = None,
+    ) -> tuple[HybridMatch, ...]:
+        if type(top_k) is not int or not 1 <= top_k <= self.config.max_returned:
+            raise ValueError("Invalid hybrid result limit.")
+        times = timings if timings is not None else {}
+        evidence, rows = self.assess(candidate, index, preferences, as_of=as_of, timings=times)
+        start = perf_counter()
+        scored = [(row, *combine(row.components, self.config)) for row in rows]
+        times["hybrid_score"] = perf_counter() - start
+        start = perf_counter()
+        scored.sort(key=lambda r: (r[1] is None, -(r[1] or 0.0), r[0].item.job.identity))
+        times["sorting"] = perf_counter() - start
+        start = perf_counter()
+        results = []
+        limit = (
+            min(top_k, preferences.filters.max_results)
+            if preferences and preferences.filters
+            else top_k
+        )
+        for rank, (row, score, coverage, effective) in enumerate(scored[:limit], 1):
+            assessment = EvidenceAssessment.assess(
+                row.item.job.description_quality,
+                row.skills,
+                row.item.requirements.minimum_years,
+                row.components,
+                self.config.weights,
+            )
+            quality = Quality(
+                configured_weights=self.config.weights,
+                available_weight=coverage,
+                effective_weights=effective,
+                required_known=row.skills.required is not None,
+                preferred_known=row.skills.preferred is not None,
+                candidate_skill_evidence=bool(evidence.skills),
+                candidate_years_known=evidence.years is not None,
+                job_years_known=row.item.requirements.minimum_years is not None,
+                role_preference_known=bool(evidence.roles),
+            )
+            codes = list(row.codes)
+            if assessment.ranking_basis == "retrieval_only":
+                codes.append("RETRIEVAL_ONLY_RANKING")
+            codes.append(
+                {
+                    "positive_observed": "STRUCTURED_REQUIREMENT_EVIDENCE",
+                    "insufficient_positive_evidence": "INSUFFICIENT_POSITIVE_EVIDENCE",
+                    "not_assessable": "REQUIREMENTS_NOT_ASSESSABLE",
+                }[assessment.requirement_evidence]
+            )
+            if coverage < 1.0 - 1e-12:
+                codes.append("LOW_INFORMATION_COVERAGE")
+                if self.config.missing_policy == "neutral_half" and score is not None:
+                    codes.append("MISSING_NEUTRAL_IMPUTATION")
+                elif self.config.missing_policy == "observed_weight" and score is not None:
+                    codes.append("OBSERVED_WEIGHTS_ONLY")
+            if score is None:
+                codes.append("UNSCORABLE")
+            explanation = explain(
+                self.config.language, row.skills, tuple(codes), row.components, effective
+            )
+            results.append(
+                HybridMatch(
+                    job=row.item.job,
+                    rank=rank,
+                    final_score=score,
+                    lexical_model_id=self.baseline.metadata.model_id,
+                    semantic_model_id=self.encoder.model_id,
+                    retrieval=row.retrieval,
+                    requirements=row.item.requirements,
+                    skills=row.skills,
+                    components=row.components,
+                    quality=quality,
+                    evidence_assessment=assessment,
+                    reason_codes=codes,
+                    explanation=explanation,
+                )
+            )
+        times["explanation_and_output"] = perf_counter() - start
+        return tuple(results)

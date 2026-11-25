@@ -99,3 +99,10 @@ Standart CI model indirmez; elle başlatılan ayrı workflow gerçek doğrulama 
 Ayrıntılar: [SEMANTIC_EMBEDDINGS.md](SEMANTIC_EMBEDDINGS.md),
 [EMBEDDING_MODEL_REVIEW.md](EMBEDDING_MODEL_REVIEW.md),
 [MODEL_COMPARISON.md](MODEL_COMPARISON.md).
+
+
+## Görev 09 — Hibrit sıralama ve beceri açıkları
+
+`matching.hybrid.HybridRanker` Task 07 ve 08 indekslerini tek bir ilan havuzu için hazırlar. İlan gereksinimleri ve katalog rolleri indekste yeniden kullanılır. Task 06 tercihleri aday kanıtını ve arama filtrelerini sağlar. Her sorguda iki tam sıralama sabit ilan kimliğiyle hizalanır. RRF, beceri, genel deneyim ve rol tercihi ayrı bileşenler olarak hesaplanır. Her bileşenin yokluğu, etkin ağırlığı ve bilgi kapsamı sonuçta korunur.
+
+`HybridMatch` aday metni veya vektörü içermez. Puanlanabilen sonuçların `to_ranked_job()` dönüşümü eski sözleşmeyi kullanır. Uygulama örneği ve kaynak sınırları [hibrit sıralama belgesinde](HYBRID_RANKING.md), deneylerin yeniden üretimi [değerlendirme raporunda](HYBRID_EVALUATION.md) bulunur.
