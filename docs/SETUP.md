@@ -63,3 +63,9 @@ anahtarı kullanılmadı. Bağımlılıklar sürüm aralıklarıyla tanımlıdı
 
 Bu çalışma commit, push veya merge yapmaz. Sonraki bağımlı adım Görev 02:
 veri seti denetimi ve lisans kontrolüdür; ayrıca talep edilmeden başlatılmaz.
+
+## Task 10 sağlayıcı doğrulaması
+
+Mevcut temel `httpx` bağımlılığı kullanılır. Standart `.[dev,baseline]` ortamında `python scripts/check_job_providers.py` kataloğu çevrimdışı kontrol eder. Canlı doğrulama, kullanım izinleri belgelenmiş bir panoyu ve açık `--live` bayrağını gerektirir. Varsayılan katalog kapalı dört pano içerir. [Kullanım ve sınırlar](PUBLIC_JOB_PROVIDERS.md)
+
+Python 3.11.9 ile `python -m pytest -q` 26,09 saniyede 1.037 testi geçti. Bunların 102'si Task 10 kapsamındadır. `python -m ruff check .` ve `python -m pip check` geçti.

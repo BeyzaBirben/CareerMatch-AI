@@ -1,4 +1,14 @@
 {
-  "greenhouse": [],
-  "lever": []
+  "version": "1.0",
+  "boards": [
+    {
+      "id": "example_company",
+      "company": "Example Company",
+      "provider": "lever",
+      "slug": "example-company",
+      "instance": "eu",
+      "careers_url": "https://example.invalid/careers",
+      "enabled": false
+    }
+  ]
 }
