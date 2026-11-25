@@ -1,0 +1,742 @@
+{
+  "version": "hybrid_development_v1",
+  "synthetic_only": true,
+  "jobs": [
+    {
+      "id": "api",
+      "en": {
+        "title": "Backend Developer",
+        "description": "Maintain transaction APIs and asynchronous services. Required Skills: Python and FastAPI. Preferred Qualifications: PostgreSQL."
+      },
+      "tr": {
+        "title": "Backend Geliştirici",
+        "description": "Ödeme servisleri ve işlem API çalışmaları.\nZorunlu Beceriler: Python ve FastAPI\nTercihen: PostgreSQL"
+      },
+      "years_required": 2,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "jvm",
+      "en": {
+        "title": "Java Developer",
+        "description": "Implement bank ledger services. Our team also uses Python. Requirements: Java and Spring Boot."
+      },
+      "tr": {
+        "title": "Java Geliştirici",
+        "description": "Banka işlem servisleri geliştiriyoruz. Ekibimiz Python da kullanıyor.\nAranan Nitelikler: Java ve Spring Boot"
+      },
+      "years_required": 4,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "web",
+      "en": {
+        "title": "Frontend Developer",
+        "description": "Build accessible browser interfaces.\nRequirements: React or Angular\nPreferred Qualifications: TypeScript"
+      },
+      "tr": {
+        "title": "Frontend Geliştirici",
+        "description": "Erişilebilir tarayıcı arayüzleri geliştiriyoruz.\nAranan Nitelikler: React veya Angular\nTercih Sebebi: TypeScript"
+      },
+      "years_required": 1,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "mobile",
+      "en": {
+        "title": "React Native Developer",
+        "description": "Ship mobile applications to both stores. No prior Docker experience required."
+      },
+      "tr": {
+        "title": "React Native Geliştirici",
+        "description": "İki mağazaya mobil uygulama yayınlama. Docker deneyimi gerekli değil."
+      },
+      "years_required": null,
+      "required_skills": [
+        "React Native"
+      ],
+      "preferred_skills": [
+        "TypeScript"
+      ],
+      "quality": "full"
+    },
+    {
+      "id": "bi",
+      "en": {
+        "title": "Data Analyst",
+        "description": "Explore sales trends and create weekly reports. Required skills: SQL\nNice to Have: Python"
+      },
+      "tr": {
+        "title": "Veri Analisti",
+        "description": "Satış eğilimlerini analiz etme ve haftalık rapor hazırlama.\nGereksinimler: SQL\nEk Nitelikler: Python"
+      },
+      "years_required": 0,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "ops",
+      "en": {
+        "title": "DevOps Engineer",
+        "description": "Run container orchestration and on-call operations. Minimum Qualifications: Kubernetes and Linux."
+      },
+      "tr": {
+        "title": "DevOps Mühendisi",
+        "description": "Küme yönetimi ve nöbetçi sistem desteği.\nGerekli Yetkinlikler: Kubernetes ve Linux"
+      },
+      "years_required": 3,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "limited",
+      "en": {
+        "title": "Python Developer",
+        "description": ""
+      },
+      "tr": {
+        "title": "Python Geliştirici",
+        "description": ""
+      },
+      "years_required": null,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "missing"
+    },
+    {
+      "id": "compiler",
+      "en": {
+        "title": "Compiler Tools Developer",
+        "description": "Maintain AuroraIR compiler passes and static analysis."
+      },
+      "tr": {
+        "title": "Derleyici Araçları Geliştiricisi",
+        "description": "AuroraIR derleyici geçişleri ve statik analiz bakımı."
+      },
+      "years_required": null,
+      "required_skills": [
+        "AuroraIR"
+      ],
+      "preferred_skills": [],
+      "quality": "snippet"
+    },
+    {
+      "id": "pipelines",
+      "en": {
+        "title": "Data Engineer",
+        "description": "Build incremental warehouse pipelines and validate daily loads. Required Skills: Python or Java."
+      },
+      "tr": {
+        "title": "Veri Mühendisi",
+        "description": "Veri ambarı yüklerini doğrulama ve boru hattı geliştirme.\nZorunlu Beceriler: Python veya Java"
+      },
+      "years_required": 2,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    },
+    {
+      "id": "design",
+      "en": {
+        "title": "Interaction designer",
+        "description": "Interview users and prototype accessible checkout journeys."
+      },
+      "tr": {
+        "title": "Etkileşim tasarımcısı",
+        "description": "Kullanıcı görüşmeleri ve erişilebilir ödeme akışı prototipleri."
+      },
+      "years_required": null,
+      "required_skills": [],
+      "preferred_skills": [],
+      "quality": "full"
+    }
+  ],
+  "cases": [
+    {
+      "id": "payments",
+      "language_pair": "en_en",
+      "text": "Built Python transaction APIs with FastAPI and PostgreSQL.",
+      "confirmed": [
+        "Python"
+      ],
+      "years": 3,
+      "role": "backend_developer",
+      "excluded": [],
+      "grades": {
+        "api": 3,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 1,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Production payments and framework align; the title-only Python role is plausible."
+    },
+    {
+      "id": "ledger",
+      "language_pair": "tr_tr",
+      "text": "Java ve Spring Boot ile banka işlem kayıtlarını geliştirdim.",
+      "confirmed": [
+        "Java",
+        "Spring Boot"
+      ],
+      "years": 5,
+      "role": "java_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 3,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 1,
+        "design": 0
+      },
+      "rationale": "Ledger work is directly transferable; JVM batch loads are adjacent."
+    },
+    {
+      "id": "web_access",
+      "language_pair": "en_tr",
+      "text": "I ship accessible browser interfaces with Angular and TypeScript.",
+      "confirmed": [
+        "Angular"
+      ],
+      "years": 2,
+      "role": "frontend_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 3,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 1
+      },
+      "rationale": "Browser accessibility transfers to interface implementation and partially to design."
+    },
+    {
+      "id": "phone",
+      "language_pair": "tr_en",
+      "text": "React Native ile mağazada mobil uygulama yayınladım. TypeScript kullandım.",
+      "confirmed": [
+        "React Native"
+      ],
+      "years": null,
+      "role": "react_native_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 3,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Shipping mobile apps is the primary task; browser interfaces are a different platform."
+    },
+    {
+      "id": "warehouse",
+      "language_pair": "en_en",
+      "text": "Built Python nightly warehouse loads, incremental ETL and reporting views with SQL.",
+      "confirmed": [
+        "SQL",
+        "Python"
+      ],
+      "years": 4,
+      "role": "data_engineer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 2,
+        "ops": 0,
+        "limited": 1,
+        "compiler": 0,
+        "pipelines": 3,
+        "design": 0
+      },
+      "rationale": "Warehouse loads dominate, with reporting an adjacent deliverable."
+    },
+    {
+      "id": "oncall",
+      "language_pair": "tr_tr",
+      "text": "Linux ve Kubernetes kümelerinde nöbet tuttum. Docker ile dağıtım yaptım.",
+      "confirmed": [
+        "Linux",
+        "Kubernetes"
+      ],
+      "years": 5,
+      "role": "devops_engineer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 3,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Cluster operations and on-call work match the operational responsibility."
+    },
+    {
+      "id": "builder",
+      "language_pair": "en_tr",
+      "text": "I maintain AuroraIR static analysis passes and compiler diagnostics.",
+      "confirmed": [],
+      "years": null,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 3,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "The niche compiler toolchain is the decisive work sample."
+    },
+    {
+      "id": "research",
+      "language_pair": "tr_en",
+      "text": "Kullanıcı görüşmeleri yaptım ve ödeme ekranı prototipleri hazırladım.",
+      "confirmed": [],
+      "years": 3,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 3
+      },
+      "rationale": "User research and interaction prototypes match design work."
+    },
+    {
+      "id": "junior",
+      "language_pair": "en_en",
+      "text": "I built a small Python web service. I am learning FastAPI.",
+      "confirmed": [
+        "Python"
+      ],
+      "years": 0,
+      "role": "python_developer",
+      "excluded": [],
+      "grades": {
+        "api": 1,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 2,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Python work is demonstrated; maintaining production transactions is a stretch."
+    },
+    {
+      "id": "scientist",
+      "language_pair": "tr_tr",
+      "text": "SQL ile satış raporları hazırladım. Python öğreniyorum.",
+      "confirmed": [
+        "SQL"
+      ],
+      "years": null,
+      "role": "data_analyst",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 3,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 1,
+        "design": 0
+      },
+      "rationale": "Reporting is directly demonstrated; ETL would require additional work."
+    },
+    {
+      "id": "switch_web",
+      "language_pair": "en_tr",
+      "text": "I used Java in payments, then shipped React browser screens. Seeking frontend work.",
+      "confirmed": [
+        "React",
+        "Java"
+      ],
+      "years": 4,
+      "role": "frontend_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 1,
+        "web": 3,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 1
+      },
+      "rationale": "The new career preference is explicit; previous ledger work remains transferable."
+    },
+    {
+      "id": "cluster_learner",
+      "language_pair": "tr_en",
+      "text": "Linux sistemlerinde nöbet tuttum. Kubernetes öğreniyorum.",
+      "confirmed": [
+        "Linux"
+      ],
+      "years": 2,
+      "role": "systems_engineer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 2,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Operational evidence is relevant but running orchestrated clusters remains a gap."
+    },
+    {
+      "id": "ceramics",
+      "language_pair": "en_en",
+      "text": "My work is hand-thrown ceramics, kiln firing and glazing.",
+      "confirmed": [],
+      "years": null,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "No posting concerns ceramics or studio production."
+    },
+    {
+      "id": "translation",
+      "language_pair": "tr_tr",
+      "text": "Edebi çeviri ve şiir redaksiyonu yaptım.",
+      "confirmed": [],
+      "years": null,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "None of the roles involves literary translation."
+    },
+    {
+      "id": "false_mobile",
+      "language_pair": "en_tr",
+      "text": "I used React Native in a tutorial. Built accessible Angular applications.",
+      "confirmed": [
+        "Angular"
+      ],
+      "years": 2,
+      "role": "frontend_developer",
+      "excluded": [
+        "React Native"
+      ],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 3,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "The candidate explicitly withdrew mobile framework evidence."
+    },
+    {
+      "id": "service_ops",
+      "language_pair": "tr_en",
+      "text": "Python ve FastAPI ile servis geliştirdim. Linux kümelerini de yönettim.",
+      "confirmed": [
+        "Python",
+        "FastAPI",
+        "Linux"
+      ],
+      "years": 3,
+      "role": "backend_developer",
+      "excluded": [],
+      "grades": {
+        "api": 3,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 2,
+        "limited": 1,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Service ownership is primary, with secondary operations exposure."
+    },
+    {
+      "id": "analyst_jobs",
+      "language_pair": "en_en",
+      "text": "I query SQL dashboards and monitor daily warehouse ingestion failures.",
+      "confirmed": [
+        "SQL"
+      ],
+      "years": 1,
+      "role": "data_analyst",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 3,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 2,
+        "design": 0
+      },
+      "rationale": "Both analytics and ingestion monitoring are relevant."
+    },
+    {
+      "id": "java_web",
+      "language_pair": "tr_tr",
+      "text": "JavaScript ile tarayıcı arayüzleri yazdım. Java deneyimim yok.",
+      "confirmed": [
+        "JavaScript"
+      ],
+      "years": 2,
+      "role": "frontend_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 2,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 1
+      },
+      "rationale": "Browser work transfers despite no demonstrated framework; Java backend does not."
+    },
+    {
+      "id": "data_java",
+      "language_pair": "en_tr",
+      "text": "I write Java batch imports for a warehouse, not banking APIs.",
+      "confirmed": [
+        "Java"
+      ],
+      "years": 4,
+      "role": "data_engineer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 1,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 3,
+        "design": 0
+      },
+      "rationale": "Warehouse import experience outweighs language overlap with banking."
+    },
+    {
+      "id": "ux_code",
+      "language_pair": "tr_en",
+      "text": "Erişilebilir prototipler tasarladım. React ile kullanıcı arayüzü geliştirdim.",
+      "confirmed": [
+        "React"
+      ],
+      "years": 2,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 2,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 3
+      },
+      "rationale": "Prototyping and UI implementation both have direct work samples."
+    },
+    {
+      "id": "ambiguous",
+      "language_pair": "en_en",
+      "text": "Maybe Kubernetes. I audit stock levels with SQL and produce sales reports.",
+      "confirmed": [
+        "SQL"
+      ],
+      "years": null,
+      "role": null,
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 3,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Reporting is demonstrated; a speculative mention is insufficient for operations."
+    },
+    {
+      "id": "intern",
+      "language_pair": "tr_tr",
+      "text": "Python ile öğrenim projeleri yazdım. Veri ambarı yüklemeleri geliştiriyorum.",
+      "confirmed": [
+        "Python"
+      ],
+      "years": 0,
+      "role": "data_engineer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 0,
+        "bi": 0,
+        "ops": 0,
+        "limited": 1,
+        "compiler": 0,
+        "pipelines": 2,
+        "design": 0
+      },
+      "rationale": "Warehouse project work is relevant despite limited professional tenure."
+    },
+    {
+      "id": "architect",
+      "language_pair": "en_tr",
+      "text": "For six years I maintained Spring Boot ledgers. I also build SQL reconciliation reports.",
+      "confirmed": [
+        "Spring Boot",
+        "SQL"
+      ],
+      "years": 6,
+      "role": "java_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 3,
+        "web": 0,
+        "mobile": 0,
+        "bi": 2,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 1,
+        "design": 0
+      },
+      "rationale": "Banking services lead, with reconciliation as a reporting work sample."
+    },
+    {
+      "id": "platform",
+      "language_pair": "tr_en",
+      "text": "TypeScript ile mobil uygulama yayınladım. React Native kullandım. React kullanmadım.",
+      "confirmed": [
+        "TypeScript",
+        "React Native"
+      ],
+      "years": 2,
+      "role": "mobile_developer",
+      "excluded": [],
+      "grades": {
+        "api": 0,
+        "jvm": 0,
+        "web": 0,
+        "mobile": 3,
+        "bi": 0,
+        "ops": 0,
+        "limited": 0,
+        "compiler": 0,
+        "pipelines": 0,
+        "design": 0
+      },
+      "rationale": "Store delivery and native framework align; browser React has explicit negative evidence."
+    }
+  ]
+}

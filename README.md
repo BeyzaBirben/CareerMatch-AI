@@ -148,3 +148,11 @@ backend testlerini çalıştırır; gerçek model için ayrı manuel workflow va
 [Semantik kullanım ve gerçek ölçümler](docs/SEMANTIC_EMBEDDINGS.md),
 [model/lisans incelemesi](docs/EMBEDDING_MODEL_REVIEW.md),
 [TF-IDF karşılaştırması](docs/MODEL_COMPARISON.md).
+
+
+## Hibrit ilan sıralaması
+
+Task 09, mevcut TF-IDF ve yerel E5 sıralarını RRF ile birleştirir. Kullanıcının beceri onayları, ilan gereksinimleri, bilinen deneyim ve açık rol tercihi nihai puana ayrı bileşenler olarak girer. Her sonuçta bilgi kapsamı, beceri açıkları ve Türkçe veya İngilizce açıklama bulunur.
+
+- [HybridRanker kullanımı ve puanlama politikası](docs/HYBRID_RANKING.md)
+- [Gerçek E5 kıyası, ablasyonlar ve ölçülen gecikme](docs/HYBRID_EVALUATION.md)

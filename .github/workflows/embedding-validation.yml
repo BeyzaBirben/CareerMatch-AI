@@ -33,3 +33,7 @@ jobs:
         run: python scripts/evaluate_embeddings.py
       - name: Compare compatible reports
         run: python scripts/compare_matching_models.py --tfidf data/processed/tfidf_evaluation/tfidf.json --semantic data/processed/embedding_evaluation/semantic.json
+      - name: Evaluate real hybrid ranking on the shared suite
+        run: python scripts/evaluate_hybrid.py
+      - name: Evaluate hybrid ablations on the development suite
+        run: python scripts/evaluate_hybrid_ablation.py
