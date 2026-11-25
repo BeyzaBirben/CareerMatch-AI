@@ -112,3 +112,7 @@ Ayrıntılar: [SEMANTIC_EMBEDDINGS.md](SEMANTIC_EMBEDDINGS.md),
 `providers` modülü, sürümlü pano kataloğunu ve alım ile yerel işleme izinlerini denetler. Lever ve Greenhouse adaptörleri aynı sınırlı HTTP istemcisini ve hata modelini kullanır. Ortak keşif servisi ilanları `CanonicalJob` olarak birleştirip tekrarları ayıklar. Task 06'nın yerel kısıtları bilinen ilan alanlarına uygulanır. Rol ve anahtar kelime sinyalleri yerel eşleştirmede kullanılabilir. Sağlayıcılara yalnızca pano kimliği ve belgelenmiş API parametreleri gönderilir.
 
 Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile doğrulandı. Gerçek ilanların alım ve işleme izinleri beklediğinden başlangıç kataloğu kapalı. Mimari ve izin ayrıntıları [sağlayıcı kılavuzunda](PUBLIC_JOB_PROVIDERS.md) ve [API incelemesinde](PUBLIC_JOB_API_REVIEW.md) yer alır.
+
+## Görev 11 — Jobicy canlı ilan keşfi
+
+`fetch_jobicy` çok işverenli akış sorgularını mevcut HTTP istemcisiyle yürütür. Süreç çapında paylaşılan aralık, akış, taksonomi ve durum sorgularını kapsar. `FeedListing` mevcut `CanonicalJob`’u sağlayıcı metadata ve sorgu kökeniyle taşır. Geçici keşif sonucu kesin coğrafya ve çalışma kurallarını uygular ve durumu doğrulanmış aktif havuzu ayrıca sunar. Mevcut hibrit katman bu havuzu yerelde sıralar. [Jobicy entegrasyonu](JOBICY_INTEGRATION.md)

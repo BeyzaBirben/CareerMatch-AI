@@ -43,3 +43,7 @@ Greenhouse kendi ilan panosundan özel kariyer sitesi oluşturmayı belgeler. M�
 | Eğitim | Ayrı eğitim hakkı gerekir. Task 10 eğitim verisine sağlayıcı ilanı eklemez. |
 
 Bir pano için kısıtlama doğrulanırsa ilgili izin `prohibited` olarak kaydedilir. Belgeli alım ve işleme onayı gelene kadar `unresolved` kullanılır. Kamuya açıklık ve API belgesi, işveren ilan metninin lisansı için ayrı inceleme gerektirir.
+
+## Task 11 canlı kaynak
+
+Jobicy’nin ücretsiz uzaktan iş akışı kendi adil kullanım koşullarıyla değerlendirildi. Kaynak atfı ve özgün Jobicy URL’si korunarak canlı alım ve yerel AI analizi doğrulandı. [Jobicy API incelemesi](JOBICY_API_REVIEW.md)

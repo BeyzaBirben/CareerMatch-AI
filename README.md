@@ -5,7 +5,7 @@ hedefleyen Python projesi.
 
 ## Mevcut durum
 
-Task 10, yerel CV analizi ve hibrit sıralama katmanına Lever ve Greenhouse şirket panosu adaptörlerini ekler. Kullanım izinleri doğrulandığında panolar açıkça etkinleştirilebilir.
+Task 11, Jobicy’nin kamuya açık uzaktan iş ilanlarını mevcut yerel CV analizi ve hibrit sıralama katmanına bağlar. Lever ve Greenhouse panoları, kullanım izinleri doğrulandığında ayrıca etkinleştirilebilir.
 
 Başlangıç sayfası API anahtarı, veri seti ve model indirmesi gerektirmez.
 
@@ -161,4 +161,16 @@ Lever ve Greenhouse adaptörleri, izinli panolardan alınan ilanları geçici be
 - [Sağlayıcı kurulumu ve doğrulama komutları](docs/PUBLIC_JOB_PROVIDERS.md)
 - [Katalog, resmî API belgeleri ve izin durumu](docs/PUBLIC_JOB_API_REVIEW.md)
 
-Yol haritasında Task 11 Ashby ve pano kataloğunun genişletilmesi, Task 12 SQLite ve izinli önbellek, Task 13 öneri servisi, Task 14 Streamlit, Task 15 model değerlendirme ve Task 16 son test ve güvenlik yer alıyor.
+## Task 11 — Jobicy canlı uzaktan ilan akışı
+
+Jobicy ilanları özgün kaynak bağlantısıyla alınır. Coğrafya, uzaktan çalışma ve ilan durumu yerelde doğrulanır. Onaylı E5 ve mevcut hibrit sıralayıcı ile canlı doğrulamada 20 aktif ilan işlendi.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_jobicy.py
+.\.venv\Scripts\python.exe scripts/smoke_jobicy_matching.py --live --preset turkey-tech --check-count 20
+```
+
+- [Entegrasyon ve ölçülen sonuçlar](docs/JOBICY_INTEGRATION.md)
+- [Resmî API ve adil kullanım incelemesi](docs/JOBICY_API_REVIEW.md)
+
+Güncel yol haritası Task 12 SQLite, önbellek ve ilan tazeliği, Task 13 öneri servisi, Task 14 Streamlit arayüzü, Task 15 bağımsız model değerlendirmesi ve Task 16 son test, güvenlik ve teslimatı kapsar.

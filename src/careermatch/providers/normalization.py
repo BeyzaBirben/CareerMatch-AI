@@ -58,13 +58,15 @@ class JobHtml(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.hidden: list[str] = []
+        self.pending_bullet = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in HIDDEN:
             self.hidden.append(tag)
         elif not self.hidden:
             if tag == "li":
-                self.parts.append("\n- ")
+                self.parts.append("\n")
+                self.pending_bullet = True
             elif tag in BLOCK:
                 self.parts.append("\n")
 
@@ -74,9 +76,16 @@ class JobHtml(HTMLParser):
                 self.hidden.pop()
         elif tag in BLOCK or tag == "li":
             self.parts.append("\n")
+            if tag == "li":
+                self.pending_bullet = False
 
     def handle_data(self, data: str) -> None:
         if not self.hidden:
+            if self.pending_bullet:
+                if not data.strip():
+                    return
+                self.parts.append("- ")
+                self.pending_bullet = False
             self.parts.append(data)
 
 

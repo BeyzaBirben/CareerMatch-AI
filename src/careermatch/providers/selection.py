@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import StrEnum
 
 from careermatch.contracts.identity import stable_url_identifier
-from careermatch.schemas import CanonicalJob, SearchFilters
+from careermatch.schemas import CanonicalJob, EmploymentType, SearchFilters
 
 QUALITY = {"full": 2, "snippet": 1, "missing": 0}
 TURKEY = {"tr", "turkey", "türkiye", "turkiye"}
@@ -25,7 +25,14 @@ def country_key(value: str) -> str:
     return "tr" if normalized in TURKEY else normalized
 
 
-def filter_job(job: CanonicalJob, filters: SearchFilters, now: datetime) -> FilterOutcome:
+def filter_job(
+    job: CanonicalJob,
+    filters: SearchFilters,
+    now: datetime,
+    *,
+    geography: FilterOutcome | None = None,
+    employment_options: tuple[EmploymentType, ...] = (),
+) -> FilterOutcome:
     if now.utcoffset() is None:
         raise ValueError("An aware filter timestamp is required.")
     checks = []
@@ -34,13 +41,23 @@ def filter_job(job: CanonicalJob, filters: SearchFilters, now: datetime) -> Filt
         (filters.city, job.city, key),
     ):
         if desired:
-            checks.append(None if known is None else normalize(desired) == normalize(known))
-    for desired, known in (
-        (filters.work_modes, job.work_mode),
-        (filters.employment_types, job.employment_type),
-    ):
-        if desired:
-            checks.append(None if known == "unknown" else known in desired)
+            if normalize is country_key and geography is not None:
+                checks.append(
+                    {FilterOutcome.MATCH: True, FilterOutcome.REJECTED: False}.get(geography)
+                )
+            else:
+                checks.append(None if known is None else normalize(desired) == normalize(known))
+    if filters.work_modes:
+        checks.append(None if job.work_mode == "unknown" else job.work_mode in filters.work_modes)
+    if filters.employment_types:
+        if employment_options:
+            checks.append(bool(set(employment_options) & set(filters.employment_types)))
+        else:
+            checks.append(
+                None
+                if job.employment_type == "unknown"
+                else job.employment_type in filters.employment_types
+            )
     if filters.providers:
         checks.append(job.source in filters.providers)
     if filters.max_age_days is not None:

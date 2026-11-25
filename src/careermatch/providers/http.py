@@ -5,12 +5,19 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
+from threading import Lock
 from time import monotonic
 from typing import Any
 
 import httpx
 
 from careermatch.providers.config import SLUG, Board, FetchLimits
+from careermatch.providers.jobicy.config import (
+    FeedRequest,
+    JobicyRequest,
+    StatusRequest,
+    TaxonomyRequest,
+)
 from careermatch.providers.models import Outcome, ProviderFailure
 
 HOSTS = {
@@ -20,6 +27,8 @@ HOSTS = {
 }
 RETRYABLE = {429, 500, 502, 503, 504}
 STATUS_OUTCOMES = {
+    400: Outcome.BAD_REQUEST,
+    405: Outcome.METHOD_NOT_ALLOWED,
     401: Outcome.UNAUTHORIZED,
     403: Outcome.FORBIDDEN,
     404: Outcome.NOT_FOUND,
@@ -91,6 +100,26 @@ def reject_constant(value: str) -> None:
     raise ValueError("Invalid JSON constant.")
 
 
+class RequestPacer:
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._next = float("-inf")
+
+    def reserve(self, now: float, interval: float) -> float:
+        with self._lock:
+            delay = self._next - now
+            if delay <= 0:
+                self._next = now + interval
+            return max(0.0, delay)
+
+    def defer(self, until: float) -> None:
+        with self._lock:
+            self._next = max(self._next, until)
+
+
+JOBICY_PACER = RequestPacer()
+
+
 class PublicHttp:
     def __init__(
         self,
@@ -105,6 +134,7 @@ class PublicHttp:
         self.sleeper = sleeper
         self.synthetic = transport is not None
         self.last_status: int | None = None
+        self.wait_seconds = 0.0
         limits = budget.limits
         self.client = httpx.AsyncClient(
             transport=transport,
@@ -125,21 +155,55 @@ class PublicHttp:
     async def get(self, board: Board, *, skip: int = 0, limit: int = 50) -> Any:
         if gate := board_gate(Board.model_validate(board)):
             raise ProviderFailure(gate)
-        url = endpoint(board, skip, limit)
+        return await self._get(endpoint(board, skip, limit))
+
+    async def get_jobicy(self, request: JobicyRequest, pacer: RequestPacer) -> Any:
+        if isinstance(request, FeedRequest):
+            request = FeedRequest.model_validate(request)
+            params = request.query.model_dump()
+            if request.cursor is not None:
+                params["cursor"] = request.cursor
+            path = "/api/jobs"
+        elif isinstance(request, StatusRequest):
+            request = StatusRequest.model_validate(request)
+            params = {"ids": ",".join(map(str, request.ids))}
+            path = "/api/jobs/status"
+        elif isinstance(request, TaxonomyRequest):
+            request = TaxonomyRequest.model_validate(request)
+            params = {"get": request.kind}
+            path = "/api/jobs"
+        else:
+            raise ProviderFailure(Outcome.INVALID_CONFIGURATION)
+        url = httpx.URL("https://jobicy.com" + path, params=params)
+        return await self._get(url, pacer=pacer)
+
+    async def _wait(self, url: httpx.URL, pacer: RequestPacer | None) -> float:
+        clock = self.budget.clock
+        interval = self.budget.limits.pacing
+        while True:
+            remaining = self.budget.remaining_time()
+            delay = (
+                pacer.reserve(clock(), max(1.0, interval))
+                if pacer
+                else self.budget.next_request.get(url.host, 0) - clock()
+            )
+            if delay <= 0:
+                return remaining
+            if delay >= remaining:
+                raise ProviderFailure(Outcome.DEADLINE)
+            start = clock()
+            async with asyncio.timeout(remaining):
+                await self.sleeper(delay)
+            self.wait_seconds += clock() - start
+
+    async def _get(self, url: httpx.URL, *, pacer: RequestPacer | None = None) -> Any:
         limits = self.budget.limits
         self.last_status = None
         for retry in range(limits.retries + 1):
             if self.budget.attempts >= limits.max_attempts:
                 raise ProviderFailure(Outcome.ATTEMPT_LIMIT)
-            delay = self.budget.next_request.get(url.host, 0) - self.budget.clock()
-            remaining = self.budget.remaining_time()
-            if delay >= remaining:
-                raise ProviderFailure(Outcome.DEADLINE)
             try:
-                if delay > 0:
-                    async with asyncio.timeout(remaining):
-                        await self.sleeper(delay)
-                remaining = self.budget.remaining_time()
+                remaining = await self._wait(url, pacer)
                 self.budget.attempts += 1
                 self.budget.next_request[url.host] = self.budget.clock() + limits.pacing
                 self.last_status = None
@@ -182,6 +246,8 @@ class PublicHttp:
             self.budget.next_request[url.host] = max(
                 self.budget.next_request[url.host], self.budget.clock() + wait
             )
+            if pacer is not None and math.isfinite(wait):
+                pacer.defer(self.budget.clock() + wait)
             if retry == limits.retries or not math.isfinite(wait) or wait > limits.retry_after_max:
                 raise ProviderFailure(outcome)
         raise AssertionError("Retry loop must return or raise.")
