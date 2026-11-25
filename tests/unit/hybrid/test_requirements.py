@@ -66,6 +66,24 @@ def test_context(job, interpreter, description, expected):
     ] == expected
 
 
+def test_sentence_terminators_preserve_list_section_but_split_inline_context(job, interpreter):
+    profile = interpreter.interpret(
+        job(
+            "Requirements\n- Python. Docker is helpful.\n"
+            "Required Skills\n- C++.\n- SQL.\n"
+            "Preferred Qualifications\n- Kubernetes.\n- Terraform."
+        )
+    )
+    assert [(u.category, u.skills) for u in profile.units] == [
+        ("required", ("Python",)),
+        ("unclassified", ("Docker",)),
+        ("required", ("C++",)),
+        ("required", ("SQL",)),
+        ("preferred", ("Kubernetes",)),
+        ("preferred", ("Terraform",)),
+    ]
+
+
 def test_structured_authority_conflict_and_unknown(job, interpreter):
     profile = interpreter.interpret(
         job(

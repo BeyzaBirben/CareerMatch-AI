@@ -13,7 +13,16 @@ from careermatch.providers.adapters import (
     unavailable,
 )
 from careermatch.providers.config import BoardCatalog, FetchLimits, ProviderName
-from careermatch.providers.http import Budget, PublicHttp
+from careermatch.providers.http import JOBICY_PACER, Budget, PublicHttp, RequestPacer
+from careermatch.providers.jobicy.adapter import JobicyProvider, deduplicate_feed
+from careermatch.providers.jobicy.config import FeedQuery, JobicyConfig, TaxonomyRequest
+from careermatch.providers.jobicy.eligibility import assess_geography
+from careermatch.providers.jobicy.models import (
+    AvailabilityResult,
+    FeedDiscovery,
+    FeedListing,
+    GeographyAssessment,
+)
 from careermatch.providers.models import DiscoveryResult, Outcome
 from careermatch.providers.selection import FilterOutcome, deduplicate, filter_job
 from careermatch.schemas import SearchFilters
@@ -28,6 +37,7 @@ class ProviderRegistry:
         implementations: Mapping[ProviderName, JobProvider] | None = None,
     ) -> None:
         self.catalog = BoardCatalog.model_validate(catalog)
+        self.jobicy = JobicyProvider()
         self.providers: dict[ProviderName, JobProvider] = (
             dict(implementations)
             if implementations is not None
@@ -54,6 +64,119 @@ class JobDiscoveryService:
         self.clock = clock
         self.sleeper = sleeper
         self.now = now
+        self.jobicy_pacer = RequestPacer() if transport is not None else JOBICY_PACER
+
+    def _verify_mode(self, live: bool) -> None:
+        if type(live) is not bool or (self.transport is None and not live):
+            raise ValueError("Explicit live opt-in is required.")
+        if self.transport is not None and live:
+            raise ValueError("Injected transports produce demo results.")
+
+    @staticmethod
+    def _filters(filters: SearchFilters | None, plan: JobSearchPlan | None) -> SearchFilters | None:
+        if plan is not None:
+            if filters is not None:
+                raise ValueError("Provide a search plan or filters.")
+            filters = SearchFilters.model_validate(plan.to_discovery_payload()["filters"])
+        return SearchFilters.model_validate(filters) if filters is not None else None
+
+    def _jobicy_http(self, config: JobicyConfig, live: bool) -> PublicHttp:
+        self._verify_mode(live)
+        if not config.enabled:
+            raise ValueError("Jobicy is disabled.")
+        return PublicHttp(
+            Budget(config.limits, self.clock),
+            transport=self.transport,
+            sleeper=self.sleeper,
+            now=self.now,
+        )
+
+    async def check_jobicy_statuses(
+        self,
+        ids: Sequence[int],
+        config: JobicyConfig,
+        *,
+        live: bool = False,
+    ) -> AvailabilityResult:
+        config = JobicyConfig.model_validate(config)
+        async with self._jobicy_http(config, live) as http:
+            return await self.registry.jobicy.statuses(ids, http, self.jobicy_pacer)
+
+    async def jobicy_taxonomy(
+        self,
+        request: TaxonomyRequest,
+        config: JobicyConfig,
+        *,
+        live: bool = False,
+    ) -> tuple[str, ...]:
+        config = JobicyConfig.model_validate(config)
+        async with self._jobicy_http(config, live) as http:
+            return await self.registry.jobicy.taxonomy(request, http, self.jobicy_pacer)
+
+    async def fetch_jobicy(
+        self,
+        queries: Sequence[FeedQuery],
+        config: JobicyConfig,
+        *,
+        filters: SearchFilters | None = None,
+        plan: JobSearchPlan | None = None,
+        check_count: int = 0,
+        live: bool = False,
+    ) -> FeedDiscovery:
+        config = JobicyConfig.model_validate(config)
+        if not isinstance(queries, (tuple, list)) or not 1 <= len(queries) <= config.max_queries:
+            raise ValueError("Jobicy query budget exceeded.")
+        selected = tuple(dict.fromkeys(FeedQuery.model_validate(query) for query in queries))
+        if not 1 <= len(selected) <= config.max_queries or any(
+            query.count > config.limits.page_size for query in selected
+        ):
+            raise ValueError("Jobicy query budget exceeded.")
+        if type(check_count) is not int or not 0 <= check_count <= 100:
+            raise ValueError("Invalid discovery status-check limit.")
+        filters = self._filters(filters, plan)
+        results = []
+        rows = []
+        normalization = 0.0
+        start = self.clock()
+        availability = None
+        async with self._jobicy_http(config, live) as http:
+            if not filters or not filters.providers or "jobicy" in filters.providers:
+                for query in selected:
+                    result, new_rows, duration = await self.registry.jobicy.fetch(
+                        query,
+                        http,
+                        self.jobicy_pacer,
+                    )
+                    results.append(result)
+                    rows.extend(new_rows)
+                    normalization += duration
+            phase = self.clock()
+            listings, duplicates = deduplicate_feed(rows)
+            dedup_seconds = self.clock() - phase
+            phase = self.clock()
+            eligible, geography, counts = select_feed(listings, filters, self.now())
+            filter_seconds = self.clock() - phase
+            if check_count:
+                ids = [int(row.job.external_id) for row in eligible[:check_count]]
+                availability = await self.registry.jobicy.statuses(ids, http, self.jobicy_pacer)
+        return FeedDiscovery(
+            listings=listings,
+            eligible=eligible,
+            queries=tuple(results),
+            geography=geography,
+            duplicates=duplicates,
+            rejected=counts["rejected"],
+            unverifiable=counts["unverifiable"],
+            filter_counts=counts,
+            filters=filters,
+            availability=availability,
+            attempts=http.budget.attempts,
+            paced_seconds=http.wait_seconds,
+            normalization_seconds=normalization,
+            dedup_seconds=dedup_seconds,
+            filter_seconds=filter_seconds,
+            elapsed_seconds=self.clock() - start,
+        )
 
     async def fetch_boards(
         self,
@@ -63,10 +186,7 @@ class JobDiscoveryService:
         plan: JobSearchPlan | None = None,
         live: bool = False,
     ) -> DiscoveryResult:
-        if type(live) is not bool or (self.transport is None and not live):
-            raise ValueError("Explicit live opt-in is required.")
-        if self.transport is not None and live:
-            raise ValueError("Injected transports produce demo results.")
+        self._verify_mode(live)
         if (
             not isinstance(selected_boards, (tuple, list))
             or len(selected_boards) > self.limits.max_boards
@@ -75,12 +195,7 @@ class JobDiscoveryService:
         if any(not isinstance(identifier, str) for identifier in selected_boards):
             raise ValueError("Invalid board identifier.")
         boards = tuple(self.registry.catalog.select(i) for i in dict.fromkeys(selected_boards))
-        if plan is not None:
-            if filters is not None:
-                raise ValueError("Provide a search plan or filters.")
-            filters = SearchFilters.model_validate(plan.to_discovery_payload()["filters"])
-        if filters is not None:
-            filters = SearchFilters.model_validate(filters)
+        filters = self._filters(filters, plan)
 
         results = []
         budget = Budget(self.limits, self.clock)
@@ -120,3 +235,47 @@ class JobDiscoveryService:
             result_limit_exclusions=limit_exclusions,
             filters=filters,
         )
+
+
+def select_feed(
+    listings: tuple[FeedListing, ...],
+    filters: SearchFilters | None,
+    now: datetime,
+) -> tuple[tuple[FeedListing, ...], dict[str, GeographyAssessment], dict[str, int]]:
+    geography: dict[str, GeographyAssessment] = {}
+    counts = {"rejected": 0, "unverifiable": 0, "result_limit": 0}
+    accepted = []
+    for row in listings:
+        geographic_outcome = None
+        if filters and filters.country:
+            assessment = assess_geography(row, filters.country)
+            geography[row.job.identity] = assessment
+            geographic_outcome = {
+                "compatible": FilterOutcome.MATCH,
+                "incompatible": FilterOutcome.REJECTED,
+                "unknown": FilterOutcome.UNVERIFIABLE,
+            }[assessment.status]
+        if filters:
+            state = filter_job(
+                row.job,
+                filters,
+                now,
+                geography=geographic_outcome,
+                employment_options=(
+                    row.metadata.employment_types
+                    if len(row.metadata.employment_types) == len(row.metadata.employment_labels)
+                    else ()
+                ),
+            )
+            if state != FilterOutcome.MATCH:
+                counts[state.value] += 1
+                continue
+        accepted.append(row)
+    published = datetime.min.replace(tzinfo=UTC)
+    accepted.sort(
+        key=lambda row: (row.job.posted_at or published, int(row.job.external_id)), reverse=True
+    )
+    if filters:
+        counts["result_limit"] = max(0, len(accepted) - filters.max_results)
+        accepted = accepted[: filters.max_results]
+    return tuple(accepted), geography, counts

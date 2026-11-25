@@ -79,6 +79,6 @@ Windows, Python 3.11.9 ve Intel64 Family 6 Model 154 işlemcide yarısı Lever, 
 | 100 | 92 / 8 | 7,504 / 7,582 ms | 1,557 / 1,576 ms |
 | 1.000 | 902 / 98 | 77,880 / 83,821 ms | 15,722 / 17,330 ms |
 
-p95, on örnekte en yakın üst sıra yöntemiyle hesaplandı. Gerçek ağ gecikmesi ölçülmedi. Dört başlangıç panosunda kullanım onayı çözülmediğinden canlı API doğrulaması bekliyor. Task 11 pano kataloğunu ve adaptörleri genişletebilir. Task 12 kalıcılık ve önbellek için ayrı izinleri incelemeli. Task 13 mevcut aday planını keşif ve hibrit sıralamayla birleştirebilir.
+p95, on örnekte en yakın üst sıra yöntemiyle hesaplandı. Gerçek ağ gecikmesi ölçülmedi. Dört başlangıç panosunda kullanım onayı çözülmediğinden canlı API doğrulaması bekliyor. Task 11 izinli canlı kaynak olarak Jobicy’nin uzaktan iş akışını ekledi. Lever ve Greenhouse pano izinleri açık kaldı. [Jobicy kullanımı ve ölçümler](JOBICY_INTEGRATION.md) Task 12 kalıcılık ve önbellek için ayrı izinleri incelemeli. Task 13 mevcut aday planını keşif ve hibrit sıralamayla birleştirebilir.
 
 Tam çevrimdışı koşuda önceki 935 test ve 102 yeni test geçti. Ruff ve bağımlılık denetimi başarılı. Olağan CI ve elle başlatılan embedding doğrulama iş akışları mevcut yapılarını kullanır. Uzak GitHub CI çalıştırılmadı.

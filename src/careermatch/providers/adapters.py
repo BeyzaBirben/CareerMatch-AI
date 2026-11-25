@@ -37,6 +37,8 @@ def status_code(outcome: Outcome, jobs: int) -> ProviderStatusCode:
         Outcome.UPSTREAM,
         Outcome.REDIRECT,
         Outcome.INVALID_CONFIGURATION,
+        Outcome.BAD_REQUEST,
+        Outcome.METHOD_NOT_ALLOWED,
     ):
         return ProviderStatusCode.ERROR
     return ProviderStatusCode.UNAVAILABLE

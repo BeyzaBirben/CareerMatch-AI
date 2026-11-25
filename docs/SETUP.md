@@ -69,3 +69,9 @@ veri seti denetimi ve lisans kontrolüdür; ayrıca talep edilmeden başlatılma
 Mevcut temel `httpx` bağımlılığı kullanılır. Standart `.[dev,baseline]` ortamında `python scripts/check_job_providers.py` kataloğu çevrimdışı kontrol eder. Canlı doğrulama, kullanım izinleri belgelenmiş bir panoyu ve açık `--live` bayrağını gerektirir. Varsayılan katalog kapalı dört pano içerir. [Kullanım ve sınırlar](PUBLIC_JOB_PROVIDERS.md)
 
 Python 3.11.9 ile `python -m pytest -q` 26,09 saniyede 1.037 testi geçti. Bunların 102'si Task 10 kapsamındadır. `python -m ruff check .` ve `python -m pip check` geçti.
+
+## Task 11 doğrulaması
+
+`python scripts/check_jobicy.py` ayarları ağsız doğrular. Ücretsiz API için anahtar gerekmez. Canlı veri ve yerel E5 doğrulaması için `python scripts/smoke_jobicy_matching.py --live --preset turkey-tech --check-count 20` kullanıldı. Mevcut onaylı model ve `embeddings` paketi gerekir. [Ayrıntılar](JOBICY_INTEGRATION.md)
+
+Python 3.11.9 ile `python -m pytest -q` 27,20 saniyede 1.103 testi geçti. Bunun 1.037’si önceki, 66’sı yeni testtir. `python -m ruff check .` ve `python -m pip check` başarılı.

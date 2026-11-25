@@ -100,6 +100,8 @@ class RequirementInterpreter:
         section: Category = "unclassified"
         for clause in CLAUSES.finditer(text):
             segment = clause.group().lstrip("., ")
+            if not segment.strip():
+                continue
             heading = HEAD.match(segment)
             if heading:
                 section = next(
