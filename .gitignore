@@ -44,3 +44,9 @@ matches.csv
 .hf_token
 hf_token*
 data/reports/
+
+data/local/
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.sqlite3.bak

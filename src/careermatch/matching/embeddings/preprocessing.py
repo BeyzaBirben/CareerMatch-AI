@@ -3,8 +3,15 @@ import unicodedata
 
 from careermatch.matching.embeddings.exceptions import EmbeddingError, EmbeddingErrorCode
 from careermatch.matching.preprocessing import CONTACT_PATTERN
+from careermatch.schemas import CanonicalJob
 
 PREFIX_PATTERN = re.compile(r"^(?:(?:query|passage):\s*)+", re.IGNORECASE)
+
+
+def job_passage(job: CanonicalJob, max_characters: int = 100_000) -> str:
+    return prepare_semantic_text(
+        " ".join((job.title, job.description)), max_characters=max_characters
+    )
 
 
 def prepare_semantic_text(value: str, *, max_characters: int = 100_000) -> str:

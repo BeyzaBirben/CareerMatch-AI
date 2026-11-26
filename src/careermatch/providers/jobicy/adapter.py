@@ -7,6 +7,8 @@ from pydantic import Field, TypeAdapter, ValidationError
 from careermatch.providers.adapters import status_code
 from careermatch.providers.http import PublicHttp, RequestPacer
 from careermatch.providers.jobicy.config import (
+    MAX_STATUS_IDS,
+    STATUS_BATCH_SIZE,
     FeedQuery,
     FeedRequest,
     JobId,
@@ -27,7 +29,7 @@ from careermatch.providers.normalization import timestamp
 from careermatch.providers.selection import deduplicate, key
 from careermatch.schemas import ProviderStatus, SourceState
 
-IDS = TypeAdapter(Annotated[list[JobId], Field(max_length=5000)])
+IDS = TypeAdapter(Annotated[list[JobId], Field(max_length=MAX_STATUS_IDS)])
 
 
 class JobicyProvider:
@@ -164,9 +166,11 @@ class JobicyProvider:
         start, attempts = budget.clock(), budget.attempts
         results: dict[int, StatusEntry] = {}
         batches = 0
+        failed_ids = ()
         outcome = Outcome.COMPLETE if known_ids else Outcome.EMPTY
-        for pos in range(0, len(known_ids), 100):
-            batch = known_ids[pos : pos + 100]
+        for pos in range(0, len(known_ids), STATUS_BATCH_SIZE):
+            batch = known_ids[pos : pos + STATUS_BATCH_SIZE]
+            before_batch = budget.attempts
             try:
                 payload = await http.get_jobicy(StatusRequest(ids=batch), pacer)
                 page = StatusPage.model_validate(payload)
@@ -179,11 +183,14 @@ class JobicyProvider:
                     or not returned.keys() <= set(batch)
                 ):
                     raise ProviderFailure(Outcome.INVALID_RESPONSE)
-            except ProviderFailure as failure:
-                outcome = failure.outcome
-                break
-            except ValidationError:
-                outcome = Outcome.INVALID_RESPONSE
+            except (ProviderFailure, ValidationError) as error:
+                outcome = (
+                    error.outcome
+                    if isinstance(error, ProviderFailure)
+                    else Outcome.INVALID_RESPONSE
+                )
+                if budget.attempts > before_batch:
+                    failed_ids = batch
                 break
             batches += 1
             for identifier in batch:
@@ -196,6 +203,7 @@ class JobicyProvider:
         return AvailabilityResult(
             entries=tuple(results.values()),
             unchecked_ids=tuple(i for i in known_ids if i not in results),
+            failed_ids=failed_ids,
             outcome=outcome,
             attempts=budget.attempts - attempts,
             batches=batches,

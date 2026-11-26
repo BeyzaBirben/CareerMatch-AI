@@ -112,6 +112,10 @@ class RequestPacer:
                 self._next = now + interval
             return max(0.0, delay)
 
+    def remaining_delay(self, now: float) -> float:
+        with self._lock:
+            return max(0.0, self._next - now)
+
     def defer(self, until: float) -> None:
         with self._lock:
             self._next = max(self._next, until)

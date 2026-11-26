@@ -148,6 +148,7 @@ class StatusPage(ApiResponse):
 class AvailabilityResult(ContractModel):
     entries: tuple[StatusEntry, ...]
     unchecked_ids: tuple[JobId, ...]
+    failed_ids: tuple[JobId, ...] = ()
     outcome: Outcome
     attempts: NonNegativeInt
     batches: NonNegativeInt

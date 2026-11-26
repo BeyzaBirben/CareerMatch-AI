@@ -27,3 +27,7 @@ Yanıltıcı ilan veritabanı ve spam üretimi yasaktır. Ücretsiz erişimde ka
 ## Belgeler arasındaki farklar
 
 Web belgesi sayfa başına 100 ilan söyler. İncelenen OpenAPI 2.2.19 ve GitHub README 200 üst sınırını gösterir. Canlı API 2.2.22 bildirdi. İstemci 100 üst sınırını uyguluyor. Web sayfası `tag` için başlık aramasını belgeler. İstemci bu alanı kullanmadığı için sıralama arama davranışındaki belgesel farklara bağlı değil. Kod deposunun lisansı ayrıca iş ilanı içeriğindeki kullanım koşullarından ayrı değerlendirilir. [Web belgesi](https://jobicy.com/jobs-rss-feed) · [OpenAPI](https://jobicy.com/api/openapi.json) · [GitHub](https://github.com/Jobicy/remote-jobs-api)
+
+## Task 12 saklama incelemesi
+
+Jobicy’nin kamuya açık API kullanım koşulları normalleştirilmiş ilanların yerel saklanmasına, olağan AI analizine ve türetilmiş çıktıların yeniden kullanımına izin veriyor. CareerMatch bu kapsamda yalnızca ilan vektörlerini saklar. Gösterimde Jobicy atfı ve özgün Jobicy ilan bağlantısı korunur. Kapalı ilanlar aktif havuzdan çıkarılır. Saatlik geçiş sınırı ve IP başına ortak istek aralığı geçerlidir. Otuz günlük yerel saklama uygulamanın kaynak sınırıdır. İnceleme genel model eğitimi veya dağıtımı için izin tespit etmedi. [Jobicy adil kullanım koşulları](https://jobicy.com/jobs-rss-feed#fair-use) · [Depo politikası](JOB_STORAGE.md)

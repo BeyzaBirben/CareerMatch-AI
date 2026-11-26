@@ -1,17 +1,17 @@
 import hashlib
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from threading import RLock
 
 import numpy as np
 
 from careermatch.matching.embeddings.backend import EmbeddingBackend
-from careermatch.matching.embeddings.cache import EncodedDocument, JobEmbeddingCache
+from careermatch.matching.embeddings.cache import BatchJobCache, EncodedDocument, JobEmbeddingCache
 from careermatch.matching.embeddings.chunking import DocumentChunks, chunk_document
 from careermatch.matching.embeddings.config import EmbeddingConfig
 from careermatch.matching.embeddings.exceptions import EmbeddingError, EmbeddingErrorCode
 from careermatch.matching.embeddings.model_loader import LocalE5Backend
-from careermatch.matching.embeddings.preprocessing import prepare_semantic_text
+from careermatch.matching.embeddings.preprocessing import job_passage
 from careermatch.schemas import CandidateProfile, CanonicalJob
 
 
@@ -59,6 +59,7 @@ class SemanticEncoder:
         *,
         backend: EmbeddingBackend | None = None,
         cache: JobEmbeddingCache | None = None,
+        batch_cache: BatchJobCache | None = None,
     ) -> None:
         try:
             self._config = EmbeddingConfig.model_validate(
@@ -84,6 +85,7 @@ class SemanticEncoder:
         }
         self._identity = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
         self.cache = cache if cache is not None else JobEmbeddingCache(self.config.cache_capacity)
+        self.batch_cache = batch_cache
         self._lock = RLock()
 
     @property
@@ -102,7 +104,9 @@ class SemanticEncoder:
     def runtime_versions(self) -> dict[str, str]:
         return self._backend.runtime_versions if self.real_model else {}
 
-    def _encode_plans(self, plans: tuple[DocumentChunks, ...]) -> tuple[EncodedDocument, ...]:
+    def _encode_plans(
+        self, plans: tuple[DocumentChunks, ...], on_batch: Callable[[], None] | None = None
+    ) -> tuple[EncodedDocument, ...]:
         count = sum(len(plan.inputs) for plan in plans)
         if count > self.config.max_total_chunks:
             raise EmbeddingError(EmbeddingErrorCode.RESOURCE_LIMIT)
@@ -114,6 +118,8 @@ class SemanticEncoder:
             with self._lock:
                 for start in range(0, len(texts), self.config.batch_size):
                     batch = texts[start : start + self.config.batch_size]
+                    if on_batch is not None:
+                        on_batch()
                     values = self._backend.encode(batch, batch_size=self.config.batch_size)
                     batches.append(unit_vectors(values, rows=len(batch)))
         except EmbeddingError:
@@ -150,13 +156,20 @@ class SemanticEncoder:
             > self.config.max_total_characters
         ):
             raise EmbeddingError(EmbeddingErrorCode.RESOURCE_LIMIT)
+        if self.batch_cache is not None and self.config.cache_enabled:
+            return self.batch_cache.prepare(self, jobs)
+        return self._job_documents(jobs, self.config.cache_enabled)
+
+    def _job_documents(
+        self,
+        jobs: tuple[CanonicalJob, ...],
+        memory_cache: bool,
+        on_batch: Callable[[], None] | None = None,
+    ) -> tuple[EncodedDocument, ...]:
         documents, missing, keys, plans = {}, [], {}, []
         total_chunks = 0
         for position, job in enumerate(jobs):
-            text = prepare_semantic_text(
-                " ".join((job.title, job.description)),
-                max_characters=self.config.max_text_characters,
-            )
+            text = job_passage(job, self.config.max_text_characters)
             key = hashlib.sha256(
                 json.dumps(
                     {
@@ -170,9 +183,7 @@ class SemanticEncoder:
             ).hexdigest()
             keys[position] = key
             cached = (
-                self.cache.get(key, model_id=self.model_id, dimension=384)
-                if self.config.cache_enabled
-                else None
+                self.cache.get(key, model_id=self.model_id, dimension=384) if memory_cache else None
             )
             if cached is not None:
                 documents[position] = cached
@@ -184,8 +195,10 @@ class SemanticEncoder:
                 total_chunks += len(plan.inputs)
             if total_chunks > self.config.max_total_chunks:
                 raise EmbeddingError(EmbeddingErrorCode.RESOURCE_LIMIT)
-        for position, document in zip(missing, self._encode_plans(tuple(plans)), strict=True):
+        for position, document in zip(
+            missing, self._encode_plans(tuple(plans), on_batch), strict=True
+        ):
             documents[position] = document
-            if self.config.cache_enabled:
+            if memory_cache:
                 self.cache.put(keys[position], document, model_id=self.model_id)
         return tuple(documents[position] for position in range(len(jobs)))

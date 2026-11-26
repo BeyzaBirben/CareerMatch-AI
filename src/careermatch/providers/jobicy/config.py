@@ -7,6 +7,8 @@ from careermatch.contracts.base import ContractModel
 from careermatch.providers.config import MAX_CATALOG_BYTES, FetchLimits
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[4] / "configs/jobicy.json"
+STATUS_BATCH_SIZE = 100
+MAX_STATUS_IDS = 5000
 Geography = Literal["turkiye", "anywhere", "emea", "europe", "usa", "apac"]
 Industry = Literal["engineering", "data-science"]
 JobId = Annotated[int, Field(strict=True, ge=1, le=9007199254740991)]
@@ -26,7 +28,7 @@ class FeedRequest(ContractModel):
 
 
 class StatusRequest(ContractModel):
-    ids: tuple[JobId, ...] = Field(min_length=1, max_length=100)
+    ids: tuple[JobId, ...] = Field(min_length=1, max_length=STATUS_BATCH_SIZE)
 
 
 class TaxonomyRequest(ContractModel):

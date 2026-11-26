@@ -1,0 +1,16 @@
+{
+  "path": "data/local/careermatch.sqlite3",
+  "mode": "live",
+  "timeout_seconds": 5,
+  "busy_timeout_ms": 5000,
+  "target_seconds": 14400,
+  "minimum_seconds": 3600,
+  "active_ttl_seconds": 21600,
+  "max_status_batches": 3,
+  "job_days": 30,
+  "history_days": 30,
+  "sync_days": 30,
+  "max_jobs": 10000,
+  "max_embeddings": 10000,
+  "dimension": 384
+}

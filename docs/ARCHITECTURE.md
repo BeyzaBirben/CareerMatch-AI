@@ -116,3 +116,7 @@ Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile d
 ## Görev 11 — Jobicy canlı ilan keşfi
 
 `fetch_jobicy` çok işverenli akış sorgularını mevcut HTTP istemcisiyle yürütür. Süreç çapında paylaşılan aralık, akış, taksonomi ve durum sorgularını kapsar. `FeedListing` mevcut `CanonicalJob`’u sağlayıcı metadata ve sorgu kökeniyle taşır. Geçici keşif sonucu kesin coğrafya ve çalışma kurallarını uygular ve durumu doğrulanmış aktif havuzu ayrıca sunar. Mevcut hibrit katman bu havuzu yerelde sıralar. [Jobicy entegrasyonu](JOBICY_INTEGRATION.md)
+
+## Görev 12 — Yerel ilan deposu
+
+`storage.Database` kısa SQLite işlemleri ve sıralı göçleri yönetir. `JobRepository` izinli keşif kayıtlarını doğrular. `SyncCoordinator`, aynı veritabanındaki çağrıları koordine eder ve Task 11’in ağ bütçesini paylaşır. Kesin aktif havuz sağlayıcının durum zamanını kullanır. `SQLiteJobCache`, `SemanticEncoder` üzerinden hibrit indekse yalnızca ilan vektörlerini sağlar. [Şema ve akış](JOB_STORAGE.md) · [Önbellek](EMBEDDING_CACHE.md)
