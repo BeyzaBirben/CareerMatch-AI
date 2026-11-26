@@ -1,11 +1,11 @@
 # Mimari
 
-Uygulama Python 3.11 ve Streamlit ile geliştirilecektir. Görev 01 yalnızca
-başlangıç sayfasını, ortam ayarlarını, paket yapısını ve doğrulama altyapısını içerir.
+Python 3.11 ve Streamlit uygulamasında `app.py`, `careermatch.ui` paketini açar. Arayüz, CV analizini `CandidateService` ve öneri üretimini `RecommendationService` üzerinden yürütür. Aşağıdaki görev bölümleri geliştirme sırasını belgeler.
 
 | Konum | Sorumluluk |
 |---|---|
 | `app.py` | Streamlit giriş noktası |
+| `src/careermatch/ui/` | İki dilde sayfalar, aday oturumu, paylaşılan servisler ve sonuçların güncellik kontrolü |
 | `src/careermatch/config.py` | Ortam ayarları ve gizli anahtar tipi |
 | `src/careermatch/services/` | CV işleme ve sıralama servisleri |
 | `src/careermatch/providers/` | İlan sağlayıcı adaptörleri |
@@ -14,9 +14,7 @@ başlangıç sayfasını, ortam ayarlarını, paket yapısını ve doğrulama al
 | `configs/` | Paylaşılabilir yapılandırma örnekleri |
 | `tests/` | Birim, entegrasyon ve ileride uçtan uca testler |
 
-Servis, sağlayıcı, saklama ve değerlendirme paketleri şu anda boş iskelettir.
-Arayüz ileride servisleri çağıracak; HTTP ve model işlemleri arayüzde uygulanmayacaktır.
-Canlı, önbellek, demo ve tarihsel veri etiketleri sonraki görevlerde ayrı tutulacaktır.
+Her tarayıcı oturumunun `Workflow` nesnesi kendine aittir. Aynı kaynağı kullanan oturumlar model kaynaklarını paylaşır. Demo modları ayrı geçici depolar kullanır. İş eşleşmeleri ve beceri açığı sayfaları kaydedilmiş sonuçları göstermeden önce yerel havuzun geçerliliğini denetler. [Arayüz mimarisi ve iş akışı](STREAMLIT_UI.md)
 
 Gerçek CV, API anahtarı, ham/işlenmiş veri ve model dosyaları Git dışında tutulur.
 Kurulum sırasında API isteği yapılmaz, veri seti veya model indirilmez.

@@ -2,4 +2,22 @@
 gatherUsageStats = false
 
 [server]
+address = "127.0.0.1"
 maxUploadSize = 5
+
+[client]
+showErrorDetails = false
+
+[theme]
+base = "light"
+primaryColor = "#144EB7"
+backgroundColor = "#F7F9FC"
+secondaryBackgroundColor = "#E9EFF6"
+textColor = "#172B44"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#132740"
+secondaryBackgroundColor = "#243D59"
+textColor = "#F1F6FD"
+primaryColor = "#81BBFF"
