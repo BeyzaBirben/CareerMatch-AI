@@ -252,6 +252,33 @@ class JobDiscoveryService:
         )
 
 
+def assess_listing(
+    row: FeedListing, filters: SearchFilters, now: datetime
+) -> tuple[FilterOutcome, GeographyAssessment | None]:
+    assessment = assess_geography(row, filters.country) if filters.country else None
+    geography = (
+        {
+            "compatible": FilterOutcome.MATCH,
+            "incompatible": FilterOutcome.REJECTED,
+            "unknown": FilterOutcome.UNVERIFIABLE,
+        }[assessment.status]
+        if assessment
+        else None
+    )
+    state = filter_job(
+        row.job,
+        filters,
+        now,
+        geography=geography,
+        employment_options=(
+            row.metadata.employment_types
+            if len(row.metadata.employment_types) == len(row.metadata.employment_labels)
+            else ()
+        ),
+    )
+    return state, assessment
+
+
 def select_feed(
     listings: tuple[FeedListing, ...],
     filters: SearchFilters | None,
@@ -261,27 +288,10 @@ def select_feed(
     counts = {"rejected": 0, "unverifiable": 0, "result_limit": 0}
     accepted = []
     for row in listings:
-        geographic_outcome = None
-        if filters and filters.country:
-            assessment = assess_geography(row, filters.country)
-            geography[row.job.identity] = assessment
-            geographic_outcome = {
-                "compatible": FilterOutcome.MATCH,
-                "incompatible": FilterOutcome.REJECTED,
-                "unknown": FilterOutcome.UNVERIFIABLE,
-            }[assessment.status]
         if filters:
-            state = filter_job(
-                row.job,
-                filters,
-                now,
-                geography=geographic_outcome,
-                employment_options=(
-                    row.metadata.employment_types
-                    if len(row.metadata.employment_types) == len(row.metadata.employment_labels)
-                    else ()
-                ),
-            )
+            state, assessment = assess_listing(row, filters, now)
+            if assessment:
+                geography[row.job.identity] = assessment
             if state != FilterOutcome.MATCH:
                 counts[state.value] += 1
                 continue

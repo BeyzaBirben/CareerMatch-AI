@@ -120,3 +120,7 @@ Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile d
 ## Görev 12 — Yerel ilan deposu
 
 `storage.Database` kısa SQLite işlemleri ve sıralı göçleri yönetir. `JobRepository` izinli keşif kayıtlarını doğrular. `SyncCoordinator`, aynı veritabanındaki çağrıları koordine eder ve Task 11’in ağ bütçesini paylaşır. Kesin aktif havuz sağlayıcının durum zamanını kullanır. `SQLiteJobCache`, `SemanticEncoder` üzerinden hibrit indekse yalnızca ilan vektörlerini sağlar. [Şema ve akış](JOB_STORAGE.md) · [Önbellek](EMBEDDING_CACHE.md)
+
+## Task 13
+
+`CandidateService` oturuma ait profili çıkarır. `RecommendationService` planı, isteğe bağlı eşitlemeyi, SQLite anlık okumasını ve `HybridRanker` çağrısını birleştirir. Her süreçte paylaşılan `ModelResources` bir TF-IDF ve bir E5 örneği kullanır. Çıkarım süresince SQLite işlemi açık tutulmaz. [Servis arayüzleri ve yaşam döngüsü](RECOMMENDATION_SERVICE.md)

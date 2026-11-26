@@ -5,7 +5,7 @@ from pydantic import ValidationError
 from careermatch.schemas import CandidateProfile
 from careermatch.skills.exceptions import SkillErrorCode, SkillExtractionError
 from careermatch.skills.extractor import SkillExtractor
-from careermatch.skills.models import MentionStatus
+from careermatch.skills.models import MentionStatus, SkillExtractionResult
 
 
 def validated_profile_data(profile: CandidateProfile) -> dict[str, object]:
@@ -21,6 +21,13 @@ def enrich_candidate_skills(
     *,
     extractor: SkillExtractor | None = None,
 ) -> CandidateProfile:
+    enriched, _ = extract_profile_skills(profile, extractor=extractor)
+    return enriched
+
+
+def extract_profile_skills(
+    profile: CandidateProfile, *, extractor: SkillExtractor | None = None
+) -> tuple[CandidateProfile, SkillExtractionResult]:
     data = validated_profile_data(profile)
     engine = extractor if extractor is not None else SkillExtractor()
     result = engine.extract(data["clean_text"])
@@ -42,7 +49,7 @@ def enrich_candidate_skills(
         )
     )
     try:
-        return CandidateProfile.model_validate(data)
+        return CandidateProfile.model_validate(data), result
     except ValidationError:
         raise SkillExtractionError(SkillErrorCode.INVALID_EVIDENCE) from None
 

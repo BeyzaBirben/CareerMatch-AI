@@ -3,7 +3,8 @@ import json
 import re
 import sqlite3
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
@@ -258,6 +259,29 @@ class JobRepository:
             row["record_hash"],
             row["input_hash"],
         )
+
+    @contextmanager
+    def fresh_snapshot(self) -> Iterator[tuple[datetime, int, Iterator[StoredJob | None]]]:
+        with self.db.connection() as conn:
+            conn.execute("BEGIN")
+            now = self.now()
+            if not all(self.allowed(conn, "jobicy", op) for op in ("process", "display")):
+                yield now, 0, iter(())
+                return
+            stored = conn.execute("SELECT count(*) FROM jobs WHERE " + VISIBLE).fetchone()[0]
+            rows = conn.execute(READ + VISIBLE + " AND " + FRESH, self.window(now))
+
+            def validated() -> Iterator[StoredJob | None]:
+                for row in rows:
+                    try:
+                        item = self._stored(row, now)
+                    except (ValueError, TypeError, KeyError, OverflowError):
+                        yield None
+                        continue
+                    if item.freshness.fresh_active:
+                        yield item
+
+            yield now, stored, validated()
 
     def get_job(self, identity: str) -> StoredJob | None:
         with self.db.connection() as conn:

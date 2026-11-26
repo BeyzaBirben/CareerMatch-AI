@@ -85,3 +85,7 @@ Python 3.11 ve mevcut `.[dev,baseline]` ortamında `python scripts/check_storage
 26 Kasım 2026 yerel doğrulamasında Python 3.11.9 ile `python -m pytest -q` 29,44 saniyede 1.144 testi geçti. Önceki 1.105 teste 39 depolama testi eklendi. Dış bağlantıları süreç düzeyinde engelleyen ikinci koşu aynı 1.144 testi geçti ve sıfır dış ağ girişimi kaydetti. `python -m ruff check .`, `python -m pip check` ve `git diff --check` başarılıydı.
 
 Commit öncesi güncellik incelemesinde önceki 1.144 test ve 11 yeni regresyon geçti. Tam koşu 1.155 testi 43,06 saniyede tamamladı. Dış bağlantıları engelleyen ikinci koşuda 1.155 test geçti ve sıfır dış ağ girişimi kaydedildi. Bu inceleme gerçek Jobicy isteği kullanmadı.
+
+## Task 13
+
+İlk kurulumda `RecommendationService.initialize_storage()` çağrısı şemayı hazırlar. `python scripts/check_recommendations.py --demo` geçici bir depoyla çalışır. Yerel E5 kuruluysa `--demo --real-model --language tr` Türkçe DOCX gösterimini çalıştırır. `--local --top-k 10` mevcut izinli depoyu okur. `--live-if-due --preset turkey-tech` için kullanıcıdan açık eşitleme seçimi alınır. [Komutlar ve doğrulama](RECOMMENDATION_SERVICE.md)
