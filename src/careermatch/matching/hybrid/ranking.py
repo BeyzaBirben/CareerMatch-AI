@@ -153,7 +153,9 @@ class HybridRanker:
         if not selected:
             return evidence, []
         left = rank_job_index(self.baseline, candidate, index.lexical, top_k=len(jobs))
-        right = rank_semantic_job_index(self.encoder, candidate, index.semantic, top_k=len(jobs))
+        right = rank_semantic_job_index(
+            self.encoder, candidate, index.semantic, top_k=len(jobs), timings=times
+        )
         retrieval = fuse(
             [row for row in left if row.job_identity in selected],
             [row for row in right if row.job_identity in selected],

@@ -1,5 +1,6 @@
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from time import perf_counter
 
 import numpy as np
 
@@ -70,6 +71,7 @@ def rank_semantic_job_index(
     index: SemanticJobIndex,
     *,
     top_k: int = 10,
+    timings: dict | None = None,
 ) -> tuple[SemanticMatch, ...]:
     if type(top_k) is not int or not 1 <= top_k <= encoder.config.max_jobs:
         raise EmbeddingError(EmbeddingErrorCode.INVALID_INPUT)
@@ -91,7 +93,12 @@ def rank_semantic_job_index(
         raise EmbeddingError(EmbeddingErrorCode.INCOMPATIBLE_INDEX)
     if not index.jobs:
         return ()
-    document = encoder.encode_candidate(candidate)
+    start = perf_counter()
+    try:
+        document = encoder.encode_candidate(candidate)
+    finally:
+        if timings is not None:
+            timings["candidate_encoding"] = perf_counter() - start
     scores = semantic_cosine_scores(document.vector, index.matrix)
     order = sorted(
         range(len(index.jobs)), key=lambda row: (-float(scores[row]), index.jobs[row].identity)

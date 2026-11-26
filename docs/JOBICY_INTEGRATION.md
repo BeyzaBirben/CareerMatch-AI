@@ -110,3 +110,7 @@ Task 12 `FeedListing`, `StatusEntry` ve kaynak bağlantısıyla saklama, tazelik
 ## Task 12 kalıcı Jobicy havuzu
 
 `python scripts/sync_jobs.py --live --preset turkey-tech` ülke veya aday tercihiyle ön eleme yapmadan izinli normalleştirilmiş sonuçları saklar. Durum kimlikleri dosyadaki kontrol geçmişine göre seçilir. Task 11’in yukarıdaki ölçümleri kendi tarihlerindeki bellek içi çalıştırmalara aittir. Task 12 ölçümleri ayrı kaydedilir. [SQLite ve senkronizasyon](JOB_STORAGE.md) · [E5 önbelleği](EMBEDDING_CACHE.md)
+
+## Task 13
+
+Öneri servisinde canlı eşitleme açık seçim gerektirir. Sabit `turkey-tech` kapsamını ve depodaki bekleme süresini `SyncCoordinator` yönetir. 26 Kasım 2026 Task 13 denetiminde 136 açık gözlemden Türkiye ve uzaktan çalışma için 47 ilan sıralandı. [İlk 10 ilan ve gözlenen kanıt kapsamı](RECOMMENDATION_SERVICE.md)

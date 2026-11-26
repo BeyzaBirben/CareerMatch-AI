@@ -65,3 +65,7 @@ Canlı havuz için `python scripts/check_embedding_cache.py --real-model` komutu
 | Toplam vektör hazırlama, s | 10,944419 | 0,055898 | 0,069610 |
 
 Modelin ilk süreçte yüklenmesi 9,743615 saniye, yeni süreçte yüklenmesi 9,048597 saniyeydi. Tablodaki vektör hazırlama süreleri model yükleme ve ilan seçimi sonrasında başlar. 10,944419 / 0,055898 oranı (yaklaşık 196 kat) yalnızca bu 20 ilanın vektörlerini hazırlama adımına aittir. Aday çıkarımı sıralama karşılaştırması sırasında çalıştı. Bu deneyde aday çıkarımı ve tüm öneri akışı için ayrı süre ölçülmedi. Her iki süreçte de doğrudan hesaplanan matris ile kalıcı önbellekten alınan matrisin en büyük mutlak farkı 0 çıktı. Aynı sentetik aday için 20 ilanın kimlik sırası, semantik benzerlikleri, hibrit bileşenleri, son puanları ve kanıt değerlendirmeleri birebir eşleşti. Son bütünlük denetiminde 20 vektörün tamamı geçerliydi.
+
+## Task 13
+
+Task 13 canlı çalıştırmasında 47 ilanın 20 vektörü mevcut önbellekten geldi. 27 yeni vektör sekiz backend çağrısında hesaplandı. Aynı süreçteki tekrar 47 isabet ve sıfır ilan kodlama çağrısı üretti. Aday vektörü her iki istekte de yeniden hesaplandı. [Süreler ve tam yeniden hesaplama karşılaştırması](RECOMMENDATION_SERVICE.md)
