@@ -5,6 +5,8 @@ hedefleyen Python projesi.
 
 ## Mevcut durum
 
+Task 14 ile iki dilli Streamlit arayüzünde CV analizini, beceri ve rol onayını, Jobicy önerilerini ve ilan bazında kanıtları inceleyebilirsiniz. Yerel E5 ile çevrimdışı demo da aynı iş akışını kullanır. [Arayüz, ölçümler ve kullanım kılavuzu](docs/STREAMLIT_UI.md)
+
 Task 13 ile CV analizi ve onaylı tercihlerden öneri üretimi iki ayrı servis çağrısıdır. Varsayılan çağrı yerel ilanları sıralar. `python scripts/check_recommendations.py --demo` sentetik PDF ile bütün akışı çalıştırır. [Öneri servisi, gerçek sonuçlar ve entegrasyon](docs/RECOMMENDATION_SERVICE.md)
 
 Task 12 ile Jobicy ilanları yerel SQLite deposunda saklanır. Hibrit sıralama aynı ilan ve model için doğrulanmış E5 vektörünü yeniden kullanabilir. Yeni senkronizasyon hedefi dört saat, geçiş başlangıçları arasındaki asgari süre bir saattir. Aktiflik son Jobicy onayından altı saat sonra dolar. Geçiş, bir sonraki hedefe kadar dolacak onayları ortak istek bütçesiyle varsayılan olarak en fazla üç adet 100 kimliklik pakette yeniler. Lever ve Greenhouse panolarının izinleri açık bekliyor. [İlan deposu](docs/JOB_STORAGE.md) · [Embedding önbelleği](docs/EMBEDDING_CACHE.md)
@@ -27,7 +29,7 @@ Sanal ortamı etkinleştirmek zorunlu değildir; komutlar doğrudan ortamın Pyt
 ## Çalıştırma
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
 Tarayıcıda `http://localhost:8501` adresini açın. Durdurmak için terminalde
@@ -41,7 +43,7 @@ Tarayıcıda `http://localhost:8501` adresini açın. Durdurmak için terminalde
 ```
 
 CI, Python 3.11 üzerinde aynı kontrolleri API anahtarı ve model olmadan çalıştırır.
-UI smoke testi, Streamlit AppTest ile başlangıç sayfasını çalıştırır.
+Streamlit AppTest iki dilde gezinmeyi, CV yüklemeyi, sonuçları ve aday oturumlarını denetler.
 
 ## Paketler
 
@@ -104,7 +106,7 @@ gerektirmez. Varsayılan inceleme belgesi indirmeyi engeller. Bu aşama model e�
 `careermatch.parsing.parse_resume` belgeyi bellekte normalize metne dönüştürür.
 Boyut, dosya türü, PDF sayfa ve DOCX ZIP/XML kaynak sınırları uygulanır.
 `create_candidate_profile` metni ve uyarıları mevcut CandidateProfile'e aktarır;
-beceri, deneyim veya rol tahmin etmez. UI bağlantısı ve OCR henüz eklenmemiştir.
+beceri, deneyim veya rol tahmin etmez. Task 14 arayüzü bu ayrıştırıcıyı kullanır. Görüntü tabanlı belgeler için OCR desteği yoktur.
 
 Mevcut sanal ortamı güncellemek için `python -m pip install -e ".[dev,baseline]"` kullanın.
 API ve güvenlik sınırları: [docs/CV_PARSING.md](docs/CV_PARSING.md).
@@ -115,7 +117,7 @@ API ve güvenlik sınırları: [docs/CV_PARSING.md](docs/CV_PARSING.md).
 eğitim-only TF-IDF/kosinüs sıralaması sağlar. EN/TR metin, teknik terimler,
 Top-K, kontrollü sözcüksel açıklama ve isteğe bağlı JSON artifact desteği vardır.
 `baseline` extra NumPy, SciPy ve scikit-learn içerir; `ml` grubunu kurmak gerekmez.
-UI ve canlı sağlayıcı bağlantısı bu katmana henüz bağlanmamıştır.
+Streamlit arayüzü sözcüksel sıralamaya Task 13 öneri servisi üzerinden erişir.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/evaluate_tfidf.py

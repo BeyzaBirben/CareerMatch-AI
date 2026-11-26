@@ -2,6 +2,10 @@
 
 `CandidateService` bir PDF veya DOCX dosyasını bellekte analiz eder. `RecommendationService` kullanıcının gözden geçirdiği tercihlerle izinli ilanları sıralar. Aday, tercihlerini aynı oturumda değiştirip belge yüklemeden tekrar öneri alabilir.
 
+## Streamlit entegrasyonu
+
+Task 14 arayüzü analiz ve öneri çağrılarını ayrı kullanıcı eylemleriyle başlatır. Servisler kaynak moduna göre paylaşılır. Her oturum kendi profilini, tercihlerini, son isteğin sayaçlarını ve sonucunu tutar. Sonuçları tekrar göstermek yalnızca yerel güncellik kontrolü yapar. Aşağıdaki Task 13 ölçümleri servis doğrulamasına aittir. [Task 14 tarayıcı ölçümleri ve ekranlar](STREAMLIT_UI.md)
+
 ## Uygulama sözleşmesi
 
 Uygulama başlatılırken servisleri bir kez oluşturun. İlk kurulumda `initialize_storage()` şemayı oluşturur veya doğrular. Bu adım ağ erişimi gerektirmez. SQLite erişimi, veri bütünlüğü ve şema sorunları öneri çağrısında `storage_unavailable` olarak döner.

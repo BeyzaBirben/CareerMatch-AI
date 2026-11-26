@@ -1,4 +1,16 @@
-# Görev 01 — Proje kurulumu
+# Proje kurulumu
+
+## Task 14 arayüzünü çalıştırma
+
+Depo kökünde Python 3.11 sanal ortamını kullanın. `.[dev,baseline]` kurulumu test kodlayıcılı demo için yeterlidir. Gerçek E5 kullanımı `.[dev,baseline,embeddings]` ve onaylı yerel model dosyalarını gerektirir.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Tarayıcıdan `http://127.0.0.1:8501` adresini açın. [Adım adım arayüz kontrolü](STREAMLIT_UI.md) · [Onaylı modeli hazırlama](../README.md)
+
+## Görev 01 — Proje kurulumu
 
 Tarih: 17 Kasım 2026. Dal: `chore/project-setup`.
 Mevcut dal başlangıçta `main` ile aynı commit üzerindeydi.

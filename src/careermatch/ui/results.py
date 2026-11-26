@@ -1,0 +1,359 @@
+from collections import Counter
+from datetime import UTC, datetime
+from html import escape
+
+import streamlit as st
+from pydantic import TypeAdapter
+
+from careermatch.contracts.validation import ApplicationUrl
+from careermatch.matching.embeddings.config import MODEL_NAME, MODEL_REVISION, MODEL_ROOT
+from careermatch.services.models import RecommendationItem
+from careermatch.storage.maintenance import statistics
+from careermatch.storage.sync import SyncCoordinator
+from careermatch.ui.i18n import TEXT
+from careermatch.ui.presentation import bars, summary
+from careermatch.ui.resources import current_snapshot, ranking_service
+from careermatch.ui.session import Workflow
+
+
+def original_url(value: str) -> str | None:
+    try:
+        url = TypeAdapter(ApplicationUrl).validate_python(value)
+    except ValueError:
+        return None
+    if (
+        url.scheme == "https"
+        and url.host == "jobicy.com"
+        and url.port in (None, 443)
+        and url.path
+        and url.path.startswith("/jobs/")
+        and not url.query
+        and not url.fragment
+    ):
+        return str(url)
+    return None
+
+
+def moment(value: datetime | None, t) -> str:
+    return value.astimezone(UTC).strftime("%Y-%m-%d %H:%M:%S UTC") if value else t("unavailable")
+
+
+def number(value: float | None, t) -> str:
+    return t("unknown_value") if value is None else f"{value:.4f}"
+
+
+def visible(flow: Workflow, source: str, t) -> bool:
+    if not flow.result or not flow.result.recommendations:
+        return False
+    try:
+        current = current_snapshot(flow, ranking_service(source))
+    except (OSError, ValueError):
+        current = False
+    if not current:
+        flow.expired = True
+        st.warning(t("historical"))
+    return current
+
+
+def sync_label(outcome: str, demo: bool, t) -> str:
+    if outcome == "empty":
+        return t("sync_empty")
+    if demo and outcome == "deferred":
+        return t("sim_deferred")
+    return t(outcome) if outcome in TEXT else t("unavailable")
+
+
+def diagnostics(flow: Workflow, t) -> None:
+    result = flow.result
+    if result is None:
+        return
+    with st.expander(t("diagnostics")):
+        for key, value in (
+            ("seconds", round(result.seconds.get("recommendation_total", 0), 3)),
+            ("hits", result.cache.hits),
+            ("misses", result.cache.misses),
+            ("tfidf_initializations", result.counts.get("tfidf_initializations", 0)),
+            ("e5_initializations", result.counts.get("e5_initializations", 0)),
+            ("sim_attempts" if result.source_mode == "demo" else "attempts", result.sync.attempts),
+            (
+                "sim_sync" if result.source_mode == "demo" else "latest_sync",
+                sync_label(result.sync.outcome, result.source_mode == "demo", t),
+            ),
+        ):
+            st.text(f"{t(key)} · {value}")
+        if result.warnings:
+            st.text(" · ".join(result.warnings))
+
+
+def card(item: RecommendationItem, flow: Workflow, t) -> None:
+    demo = item.source_state == "demo"
+    with st.container(border=True):
+        st.html(f'<h3 class="cm-job-title">{item.rank}. {escape(item.title)}</h3>')
+        attribution = t("demo_source") if demo else item.provider.title()
+        st.text(f"{item.employer or t('unavailable')}  ·  {attribution}")
+        a, b = st.columns(2)
+        a.metric(t("score"), number(item.relative_score, t))
+        b.metric(t("weight"), number(item.quality.available_weight, t))
+        if item.evidence.ranking_basis == "retrieval_only":
+            st.warning(t("retrieval_only"))
+        st.text(t(item.evidence.requirement_evidence))
+        geo = t(item.geography.status) if item.geography else t("unknown_value")
+        work = t("remote_mode" if item.work_mode == "remote" else item.work_mode)
+        employment = (
+            t(item.employment_type) if item.employment_type in TEXT else item.employment_type
+        )
+        st.text(" · ".join(filter(None, (work, employment, item.metadata.geography, geo))))
+        check_label = t("sim_checked" if demo else "checked")
+        st.caption(
+            f"{t('published')} · {moment(item.published, t)}   |   "
+            f"{check_label} · {moment(item.checked_at, t)}"
+        )
+        with st.expander(t("details")):
+            st.write(f"**{t('retrieval_metrics')}**")
+            lexical, semantic, fusion = st.columns(3)
+            for column, label, value in (
+                (lexical, "lexical", item.retrieval.lexical),
+                (semantic, "semantic", item.retrieval.semantic),
+                (fusion, "retrieval", item.retrieval.score),
+            ):
+                column.caption(t(label))
+                column.text(str(value) if value is not None else t("unknown_value"))
+            st.write(f"**{t('hybrid_parts')} · {t('nominal')}**")
+            weights = item.quality.configured_weights.model_dump()
+            bars(
+                [
+                    (f"{t(k)} · {weights[k]:.0%}", v, t("unknown_value") if v is None else str(v))
+                    for k, v in item.components.model_dump().items()
+                ]
+            )
+            st.caption(t("weight_note"))
+            for key, years in (
+                ("years", flow.options.years_experience),
+                ("minimum", item.requirements.minimum_years),
+            ):
+                value_text = (
+                    t("unknown_value")
+                    if years is None
+                    else f"{years:g} {t('year_one' if years == 1 else 'year_many')}"
+                )
+                st.text(f"{t(key)} · {value_text}")
+            st.text(f"{t('roles')} · {', '.join(flow.preferences.selected_roles)}")
+            st.caption(t("role_unreported"))
+            st.text(f"{t('quality')} · {t(item.evidence.description_quality)}")
+            for key in (
+                "matched_required",
+                "missing_required",
+                "matched_preferred",
+                "missing_preferred",
+            ):
+                st.text(f"{t(key)} · {', '.join(getattr(item.skills, key)) or t('none_observed')}")
+            st.caption(f"{t('explanation')} · {flow.options.language.upper()}")
+            st.text(item.explanation)
+            st.caption(t("codes"))
+            st.text(" · ".join(item.reason_codes))
+        url = original_url(item.url)
+        if url and item.source_state == "live":
+            st.link_button(t("original"), url)
+
+
+def matches_page(flow: Workflow, source: str, t) -> None:
+    st.title(t("matches"))
+    if not flow.preferences:
+        st.info(t("need_prefs" if flow.analysis and flow.analysis.profile else "need_resume"))
+        return
+    if st.button(t("generate"), key="generate", type="primary", disabled=flow.busy):
+        flow.busy = True
+        flow.result = None
+        flow.expired = False
+        try:
+            with st.spinner(t("wait")):
+                service = ranking_service(source)
+                flow.result = service.recommend(
+                    flow.analysis.profile, flow.preferences, flow.options
+                )
+                flow.generated = service.repo.now()
+        except Exception:
+            st.error(t("internal_error"))
+        finally:
+            flow.busy = False
+    if not flow.result:
+        st.info(t("no_result"))
+        return
+    result = flow.result
+    st.caption(f"{t('snapshot')} · {moment(flow.generated, t)}")
+    if result.status != "success":
+        st.warning(t(result.status if result.status in TEXT else "internal_error"))
+    if result.sync.outcome in ("deferred", "already_running", "failed", "rate_limited"):
+        st.info(
+            t(
+                "sim_deferred"
+                if source != "live" and result.sync.outcome == "deferred"
+                else result.sync.outcome
+            )
+        )
+    if result.recommendations and not visible(flow, source, t):
+        return
+    p = result.pool
+    summary(
+        [
+            (t("sim_active" if source != "live" else "fresh_active"), p.fresh_active),
+            (t("eligible"), p.eligible),
+            (t("ranked"), p.selected),
+            (t("returned"), len(result.recommendations)),
+        ]
+    )
+    with st.expander(t("pool")):
+        st.text(f"{t('stored')} · {p.stored}")
+        st.text(
+            "   ·   ".join(
+                f"{t(k)} {getattr(p, k)}"
+                for k in ("compatible", "incompatible", "unknown", "omitted")
+            )
+        )
+    if p.omitted:
+        st.warning(f"{t('truncated')} {t('omitted')} · {p.omitted}")
+    if result.recommendations:
+        st.caption(t("relative_note"))
+    for item in result.recommendations:
+        card(item, flow, t)
+    diagnostics(flow, t)
+
+
+def gaps(items):
+    counts = {
+        key: Counter()
+        for key in (
+            "matched_required",
+            "matched_preferred",
+            "missing_required",
+            "missing_preferred",
+        )
+    }
+    assessed = 0
+    for item in items:
+        if item.skills.required is None and item.skills.preferred is None:
+            continue
+        assessed += 1
+        for key, tally in counts.items():
+            tally.update(set(getattr(item.skills, key)))
+    return assessed, counts
+
+
+def gap_page(flow: Workflow, source: str, t) -> None:
+    st.title(t("gaps"))
+    if not flow.result or not flow.result.recommendations:
+        st.info(t("no_result"))
+        return
+    if not visible(flow, source, t):
+        return
+    items = flow.result.recommendations
+    n, counts = gaps(items)
+    st.write(t("coverage", n=n, total=len(items)))
+    summary([(t("returned"), len(items)), (t("assessed"), n), (t("unassessed"), len(items) - n)])
+    if not n:
+        st.info(t("no_assessment"))
+        return
+    for first, second in (
+        ("matched_required", "missing_required"),
+        ("matched_preferred", "missing_preferred"),
+    ):
+        for column, key in zip(st.columns(2), (first, second), strict=True):
+            with column.container(border=True):
+                st.subheader(t(key))
+                tally = counts[key]
+                if tally:
+                    bars(
+                        [
+                            (name, freq, f"{freq} / {n}")
+                            for name, freq in sorted(
+                                tally.items(), key=lambda pair: (-pair[1], pair[0])
+                            )
+                        ],
+                        maximum=n,
+                    )
+                else:
+                    st.caption(t("none_observed"))
+
+
+def source_status(source: str, t) -> None:
+    try:
+        repo = ranking_service(source).repo
+        stats = statistics(repo)
+        due = SyncCoordinator(repo).due()
+    except (ValueError, OSError):
+        st.info(t("storage_unavailable"))
+        return
+    st.text(f"{t('fresh_active')} · {stats['availability']['fresh_active']}")
+    st.text(f"{t('sync_state')} · {t(due) if due in TEXT else due}")
+    state = next(iter(stats["sync_state"]), {})
+    for key in ("successful", "next_allowed"):
+        st.text(f"{t(key)} · {state.get(key) or t('unavailable')}")
+
+
+def status_page(flow: Workflow, source: str, t) -> None:
+    st.title(t("status"))
+    try:
+        service = ranking_service(source)
+        if not service.repo.db.path.is_file():
+            st.info(t("storage_unavailable"))
+            if st.button(t("init")):
+                service.initialize_storage()
+                st.rerun()
+            return
+        stats = statistics(service.repo)
+        due = SyncCoordinator(service.repo).due()
+        with service.repo.db.connection() as conn:
+            permitted = service.repo.allowed(conn, "jobicy", "display")
+    except (OSError, ValueError):
+        st.error(t("storage_unavailable"))
+        return
+    demo = source != "live"
+    st.subheader(t("demo_source") if demo else "Jobicy")
+    st.caption(t("demo_scope" if demo else "scope_body"))
+    permission = t("sim_permission" if demo else "permission")
+    st.text(
+        f"{permission} · {t('allowed' if permitted else 'disabled')}   |   "
+        f"Lever / Greenhouse · {t('disabled')}"
+    )
+    with st.container(border=True):
+        st.subheader(t("storage"))
+        summary(
+            [
+                (t("stored"), stats["jobs"]),
+                (
+                    t("sim_active" if demo else "fresh_active"),
+                    stats["availability"]["fresh_active"],
+                ),
+            ]
+            + [
+                (t(k), stats["availability"][k])
+                for k in ("closed", "stale", "unknown", "unchecked")
+            ]
+        )
+    with st.container(border=True):
+        st.subheader(t("sim_sync" if demo else "sync_history"))
+        latest = stats["latest_sync"] or "unavailable"
+        st.text(f"{t('latest_sync')} · {sync_label(latest, demo, t)}")
+        due_label = "sim_deferred" if demo and due == "deferred" else due
+        st.text(f"{t('sync_state')} · {t(due_label)}")
+        state = next(iter(stats["sync_state"]), {})
+        for key in ("attempted", "successful", "next_allowed"):
+            st.text(f"{t(key)} · {state.get(key) or t('unavailable')}")
+    with st.container(border=True):
+        st.subheader(t("resources"))
+        st.text(MODEL_NAME if source != "test" else t("test"))
+        present = (MODEL_ROOT / MODEL_REVISION / "model.safetensors").is_file()
+        st.text(f"{t('installed')} · {t('yes' if present else 'no')}")
+        with service.resources.lock:
+            for label, obj in [
+                ("TF-IDF", service.resources._baseline),
+                ("E5" if source != "test" else t("test"), service.resources._encoder),
+            ]:
+                st.text(f"{label} · {t('loaded' if obj is not None else 'idle')}")
+    with st.container(border=True):
+        st.subheader(t("job_vectors"))
+        st.text(f"{t('cache')} · {stats['cached_embeddings']}")
+    if flow.result:
+        diagnostics(flow, t)
+    else:
+        st.caption(t("no_request"))

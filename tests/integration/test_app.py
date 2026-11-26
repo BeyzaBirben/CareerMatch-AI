@@ -17,5 +17,6 @@ def test_start_page_renders_without_credentials(
 
     assert not app.exception
     assert app.title[0].value == "CareerMatch AI"
-    assert "başlangıç sayfasıdır" in app.info[0].value
-    assert "henüz uygulanmadı" in app.warning[0].value
+    assert app.radio[0].value == "overview"
+    assert app.button(key="go_start").label == "Analyze a resume"
+    assert app.session_state.flow.analysis is None
