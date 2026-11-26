@@ -15,7 +15,12 @@ from careermatch.providers.adapters import (
 from careermatch.providers.config import BoardCatalog, FetchLimits, ProviderName
 from careermatch.providers.http import JOBICY_PACER, Budget, PublicHttp, RequestPacer
 from careermatch.providers.jobicy.adapter import JobicyProvider, deduplicate_feed
-from careermatch.providers.jobicy.config import FeedQuery, JobicyConfig, TaxonomyRequest
+from careermatch.providers.jobicy.config import (
+    MAX_STATUS_IDS,
+    FeedQuery,
+    JobicyConfig,
+    TaxonomyRequest,
+)
 from careermatch.providers.jobicy.eligibility import assess_geography
 from careermatch.providers.jobicy.models import (
     AvailabilityResult,
@@ -121,6 +126,10 @@ class JobDiscoveryService:
         filters: SearchFilters | None = None,
         plan: JobSearchPlan | None = None,
         check_count: int = 0,
+        status_selection: Callable[
+            [tuple[FeedListing, ...], tuple[FeedListing, ...]], Sequence[int]
+        ]
+        | None = None,
         live: bool = False,
     ) -> FeedDiscovery:
         config = JobicyConfig.model_validate(config)
@@ -156,8 +165,14 @@ class JobDiscoveryService:
             phase = self.clock()
             eligible, geography, counts = select_feed(listings, filters, self.now())
             filter_seconds = self.clock() - phase
-            if check_count:
-                ids = [int(row.job.external_id) for row in eligible[:check_count]]
+            if status_selection is not None or check_count:
+                ids = (
+                    status_selection(listings, tuple(rows))
+                    if status_selection is not None
+                    else [int(row.job.external_id) for row in eligible[:check_count]]
+                )
+                if len(ids) > MAX_STATUS_IDS:
+                    raise ValueError("Discovery status selection exceeds the provider limit.")
                 availability = await self.registry.jobicy.statuses(ids, http, self.jobicy_pacer)
         return FeedDiscovery(
             listings=listings,

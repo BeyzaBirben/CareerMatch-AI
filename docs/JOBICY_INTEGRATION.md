@@ -106,3 +106,7 @@ Tam çevrimdışı koşuda önceki 1.103 test ve iki yeni regresyon birlikte ge�
 ## Sonraki bağlantılar
 
 Task 12 `FeedListing`, `StatusEntry` ve kaynak bağlantısıyla saklama, tazelik ve durum geçmişini tasarlayabilir. Saatlik senkronizasyon kuralına ve kapalı ilanların aktif havuzdan çıkmasına uyulmalı. Bu görev ham yanıtları, gerçek ilan açıklamalarını ve aday vektörlerini kalıcı depoya yazmaz. Mevcut kaynak, Jobicy’nin yayımladığı uzaktan çalışma ilanlarıyla sınırlıdır. Metin kısıtı ve coğrafya eşlemesi dar kurallara dayanır. İşveren veya ATS durumunun bağımsız kontrolü bu API’nin kapsamı dışındadır.
+
+## Task 12 kalıcı Jobicy havuzu
+
+`python scripts/sync_jobs.py --live --preset turkey-tech` ülke veya aday tercihiyle ön eleme yapmadan izinli normalleştirilmiş sonuçları saklar. Durum kimlikleri dosyadaki kontrol geçmişine göre seçilir. Task 11’in yukarıdaki ölçümleri kendi tarihlerindeki bellek içi çalıştırmalara aittir. Task 12 ölçümleri ayrı kaydedilir. [SQLite ve senkronizasyon](JOB_STORAGE.md) · [E5 önbelleği](EMBEDDING_CACHE.md)

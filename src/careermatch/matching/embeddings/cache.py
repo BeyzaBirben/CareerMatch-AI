@@ -1,6 +1,11 @@
 from collections import OrderedDict
 from dataclasses import dataclass, field
 from threading import RLock
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:
+    from careermatch.matching.embeddings.encoder import SemanticEncoder
+    from careermatch.schemas import CanonicalJob
 
 import numpy as np
 
@@ -11,6 +16,12 @@ from careermatch.matching.embeddings.exceptions import EmbeddingError, Embedding
 class EncodedDocument:
     vector: np.ndarray = field(repr=False)
     chunk_count: int
+
+
+class BatchJobCache(Protocol):
+    def prepare(
+        self, encoder: "SemanticEncoder", jobs: tuple["CanonicalJob", ...]
+    ) -> tuple[EncodedDocument, ...]: ...
 
 
 class JobEmbeddingCache:

@@ -90,6 +90,7 @@ class LocalE5Backend:
                 "torch",
                 "sentence-transformers",
                 "transformers",
+                "tokenizers",
                 "huggingface-hub",
                 "safetensors",
                 "numpy",

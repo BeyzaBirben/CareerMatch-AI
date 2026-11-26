@@ -75,3 +75,13 @@ Python 3.11.9 ile `python -m pytest -q` 26,09 saniyede 1.037 testi geçti. Bunla
 `python scripts/check_jobicy.py` ayarları ağsız doğrular. Ücretsiz API için anahtar gerekmez. Canlı veri ve yerel E5 doğrulaması için `python scripts/smoke_jobicy_matching.py --live --preset turkey-tech --check-count 20` kullanıldı. Mevcut onaylı model ve `embeddings` paketi gerekir. [Ayrıntılar](JOBICY_INTEGRATION.md)
 
 Python 3.11.9 ile `python -m pytest -q` 27,20 saniyede 1.103 testi geçti. Bunun 1.037’si önceki, 66’sı yeni testtir. `python -m ruff check .` ve `python -m pip check` başarılı.
+
+## Task 12 yerel depolama
+
+`configs/storage.json` içindeki `target_seconds`, `minimum_seconds`, `active_ttl_seconds` ve `max_status_batches` varsayılanları sırasıyla 14.400, 3.600, 21.600 saniye ve 3 pakettir. Her durum paketi en fazla 100 kimlik içerir ve akışla aynı istek bütçesini kullanır. Mevcut dosyadaki sonraki izinli zamanı `python scripts/check_storage.py --stats` ile görebilirsiniz. Ayar değişikliği kayıtlı bekleme süresini korur.
+
+Python 3.11 ve mevcut `.[dev,baseline]` ortamında `python scripts/check_storage.py --init` ile yapılandırılmış dosyayı oluşturun. `python scripts/sync_jobs.py --dry-run` ağ kullanmadan kapsamı ve zaman durumunu gösterir. İzinli zamanda `python scripts/sync_jobs.py --live --preset turkey-tech` senkronizasyonu başlatır. `python scripts/check_storage.py --integrity-check` dosyayı denetler. Gerçek model doğrulaması ayrıca mevcut `embeddings` bağımlılıkları ve onaylı yerel ağırlıkları kullanır. [Komutlar ve bakım](JOB_STORAGE.md) · [E5 doğrulaması](EMBEDDING_CACHE.md)
+
+26 Kasım 2026 yerel doğrulamasında Python 3.11.9 ile `python -m pytest -q` 29,44 saniyede 1.144 testi geçti. Önceki 1.105 teste 39 depolama testi eklendi. Dış bağlantıları süreç düzeyinde engelleyen ikinci koşu aynı 1.144 testi geçti ve sıfır dış ağ girişimi kaydetti. `python -m ruff check .`, `python -m pip check` ve `git diff --check` başarılıydı.
+
+Commit öncesi güncellik incelemesinde önceki 1.144 test ve 11 yeni regresyon geçti. Tam koşu 1.155 testi 43,06 saniyede tamamladı. Dış bağlantıları engelleyen ikinci koşuda 1.155 test geçti ve sıfır dış ağ girişimi kaydedildi. Bu inceleme gerçek Jobicy isteği kullanmadı.

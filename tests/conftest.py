@@ -214,3 +214,42 @@ def semantic_backend():
             return result
 
     return FakeBackend()
+
+
+@pytest.fixture
+def storage_clock():
+    from datetime import UTC, datetime
+
+    return [datetime(2026, 1, 1, tzinfo=UTC)]
+
+
+@pytest.fixture
+def storage_repo(tmp_path, storage_clock):
+    from careermatch.storage.database import Database, StorageConfig
+    from careermatch.storage.repository import JobRepository
+
+    db = Database(StorageConfig(path=tmp_path / "jobs.sqlite3", mode="demo"))
+    db.initialize()
+    return JobRepository(db, now=lambda: storage_clock[0])
+
+
+@pytest.fixture
+def storage_listing(storage_clock):
+    from careermatch.providers.jobicy.config import TURKEY_TECH
+    from careermatch.providers.jobicy.normalizer import normalize_jobicy
+    from careermatch.schemas import SourceState
+
+    def make(identifier=1, **changes):
+        raw = {
+            "id": identifier,
+            "url": f"https://jobicy.com/jobs/{identifier}-example",
+            "jobTitle": "Backend Developer",
+            "companyName": "Synthetic Studio",
+            "jobGeo": "Anywhere",
+            "jobDescription": "<p>Required skills: Python and SQL.</p>",
+        }
+        return normalize_jobicy(
+            raw | changes, TURKEY_TECH[0], storage_clock[0], SourceState.DEMO, 5000
+        )
+
+    return make

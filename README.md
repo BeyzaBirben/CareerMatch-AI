@@ -5,7 +5,7 @@ hedefleyen Python projesi.
 
 ## Mevcut durum
 
-Task 11, Jobicy’nin kamuya açık uzaktan iş ilanlarını mevcut yerel CV analizi ve hibrit sıralama katmanına bağlar. Lever ve Greenhouse panoları, kullanım izinleri doğrulandığında ayrıca etkinleştirilebilir.
+Task 12 ile Jobicy ilanları yerel SQLite deposunda saklanır. Hibrit sıralama aynı ilan ve model için doğrulanmış E5 vektörünü yeniden kullanabilir. Yeni senkronizasyon hedefi dört saat, geçiş başlangıçları arasındaki asgari süre bir saattir. Aktiflik son Jobicy onayından altı saat sonra dolar. Geçiş, bir sonraki hedefe kadar dolacak onayları ortak istek bütçesiyle varsayılan olarak en fazla üç adet 100 kimliklik pakette yeniler. Lever ve Greenhouse panolarının izinleri açık bekliyor. [İlan deposu](docs/JOB_STORAGE.md) · [Embedding önbelleği](docs/EMBEDDING_CACHE.md)
 
 Başlangıç sayfası API anahtarı, veri seti ve model indirmesi gerektirmez.
 
