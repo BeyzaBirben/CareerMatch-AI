@@ -1,0 +1,44 @@
+{
+  "split": "holdout",
+  "requirements": [
+    {
+      "id": "new-passage-id",
+      "family": "new-passage-family",
+      "language": "tr",
+      "text": "",
+      "groups": [
+        {
+          "category": "required",
+          "mentions": [
+            {
+              "skill": "",
+              "start": null,
+              "end": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "new-title-id",
+      "family": "new-title-family",
+      "text": "",
+      "primary": null,
+      "secondary": [],
+      "seniority": null,
+      "specialization": null
+    }
+  ],
+  "experience": [
+    {
+      "id": "new-experience-id",
+      "family": "new-experience-family",
+      "text": "",
+      "kind": "unknown",
+      "minimum": null,
+      "maximum": null
+    }
+  ]
+}

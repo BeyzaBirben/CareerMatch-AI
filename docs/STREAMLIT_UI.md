@@ -118,3 +118,7 @@ Son durumda 23 odaklı arayüz testi geçti. Önceki 1.212 teste dört regresyon
 ## Sınırlar ve sonraki çalışma
 
 Metin tabanlı belgeler desteklenir. OCR kapsam dışındadır. Streamlit'in yerleşik dosya seçme ve araç çubuğu metinlerinin bir bölümü tarayıcıda İngilizce kalabilir. İlan yorumu kaynak metnin kapsamına bağlıdır. Göreli puanların bağımsız doğruluk veya işe alınma olasılığı olarak yorumlanması için ölçüm yapılmadı. Task 15 bağımsız değerlendirme, rol ve şart tanıma kapsamı ile model karşılaştırmasına ayrılmıştır. Task 16 son güvenlik incelemesini ve dağıtımı kapsar.
+
+## Task 15 evaluation context
+
+The web application continues to use the legacy service profile. The [development study](FINAL_MODEL_EVALUATION.md) records the experimental model and independent review status.

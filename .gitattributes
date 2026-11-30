@@ -3,3 +3,4 @@
 *.toml text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
+configs/quality_freeze_15b1.json text eol=lf

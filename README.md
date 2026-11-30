@@ -177,4 +177,10 @@ Jobicy ilanları özgün kaynak bağlantısıyla alınır. Coğrafya, uzaktan ç
 - [Entegrasyon ve ölçülen sonuçlar](docs/JOBICY_INTEGRATION.md)
 - [Resmî API ve adil kullanım incelemesi](docs/JOBICY_API_REVIEW.md)
 
-Güncel yol haritası Task 12 SQLite, önbellek ve ilan tazeliği, Task 13 öneri servisi, Task 14 Streamlit arayüzü, Task 15 bağımsız model değerlendirmesi ve Task 16 son test, güvenlik ve teslimatı kapsar.
+Güncel yol haritası Task 12 SQLite, önbellek ve ilan tazeliği, Task 13 öneri servisi, Task 14 Streamlit arayüzü, Task 15 model karşılaştırması ve keşifsel değerlendirme ve Task 16 son test, güvenlik ve teslimatı kapsar.
+
+## Task 15 model evaluation
+
+The production default is `legacy`. Both experimental profiles remain available for research. Weighted RRF achieved the highest exploratory NDCG@5 on a small AI-assisted synthetic population with no completed human review. [Final production decision](docs/FINAL_MODEL_DECISION.md) and [academic results and limitations](docs/ACADEMIC_EVALUATION_SUMMARY.md). See the [development findings and frozen selection](docs/FINAL_MODEL_EVALUATION.md), [offline commands](docs/EVALUATION_PROTOCOL.md) and [independent annotation guide](docs/EVALUATION_ANNOTATION_GUIDE.md).
+
+The [exploratory runner guide](docs/EXPLORATORY_EVALUATION_RUNNER.md) documents offline validation, the two frozen label variants and the separate scoring command.

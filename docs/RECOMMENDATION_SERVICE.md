@@ -124,3 +124,7 @@ Son sürümle ayrı bir `--local --top-k 10 --verify-equivalence` sürecinde ü�
 Ayrıca `--local --top-k 50 --verify-equivalence` ile karşılaştırma 47 uygun ilanın tamamına genişletildi. Önbellekli ve yeniden hesaplanan sonuçlar aynı toleransla eşleşti. SQLite bütünlük kontrolü geçti. 47 vektörün tamamı kayıtlı ilanlara bağlıydı ve yabancı anahtar hatası sıfırdı.
 
 Python 3.11.9 ile `python -m pytest -q` önceki 1.155 ve yeni 39 testin tamamını 86,76 saniyede geçirdi. Dış DNS ve soket erişimini engelleyen bağımsız tam koşuda 1.194 test 76,08 saniyede geçti ve sıfır dış bağlantı girişimi gözlendi. `python -m ruff check .`, `python -m pip check` ve `git diff --check` başarılıydı. Python token denetiminde eklenen yorum sayısı sıfırdı. Senaryolar iki dilde belge analizi, aday gizliliği, eşzamanlı istekler, kısmi sağlayıcı hatası, bekleme ve kira, tazelik, coğrafya, model yükleme hatasından dönüş, kaynak kimliği ve son anda değişen ilanları kapsar.
+
+## Task 15 model selection
+
+The optional versioned profile is injected through `ModelResources`. Service outputs identify the actual profile and configured weights. See [configuration and cache behavior](MODEL_QUALITY_IMPROVEMENTS.md).
