@@ -1,0 +1,265 @@
+{
+  "version": "1.2.0",
+  "provenance": "AI-authored known development diagnostics; exclude from independent evaluation",
+  "requirements": [
+    {
+      "id": "en-proficiency",
+      "family": "diagnostic-en-proficiency",
+      "text": "Who you are:\n- Proficiency in Redis",
+      "expected": [
+        [
+          "required",
+          "Redis"
+        ]
+      ]
+    },
+    {
+      "id": "en-hands",
+      "family": "diagnostic-en-hands",
+      "text": "You have hands-on experience with Linux.",
+      "expected": [
+        [
+          "required",
+          "Linux"
+        ]
+      ]
+    },
+    {
+      "id": "en-expert",
+      "family": "diagnostic-en-expert",
+      "text": "Demonstrated expertise in Docker.",
+      "expected": [
+        [
+          "required",
+          "Docker"
+        ]
+      ]
+    },
+    {
+      "id": "en-working",
+      "family": "diagnostic-en-working",
+      "text": "Strong working knowledge of PostgreSQL.",
+      "expected": [
+        [
+          "required",
+          "PostgreSQL"
+        ]
+      ]
+    },
+    {
+      "id": "en-practical",
+      "family": "diagnostic-en-practical",
+      "text": "Practical experience using Git.",
+      "expected": [
+        [
+          "required",
+          "Git"
+        ]
+      ]
+    },
+    {
+      "id": "tr-skill",
+      "family": "diagnostic-tr-skill",
+      "text": "Redis konusunda yetkinlik.",
+      "expected": [
+        [
+          "required",
+          "Redis"
+        ]
+      ]
+    },
+    {
+      "id": "tr-practice",
+      "family": "diagnostic-tr-practice",
+      "text": "Docker ile uygulamalı deneyim.",
+      "expected": [
+        [
+          "required",
+          "Docker"
+        ]
+      ]
+    },
+    {
+      "id": "explicit",
+      "family": "diagnostic-explicit",
+      "text": "Rust experience is required.",
+      "expected": [
+        [
+          "required",
+          "Rust"
+        ]
+      ]
+    },
+    {
+      "id": "tr-benefit",
+      "family": "diagnostic-tr-benefit",
+      "text": "Yan haklar:\nSwift kursu",
+      "expected": [
+        [
+          "unclassified",
+          "Swift"
+        ]
+      ]
+    },
+    {
+      "id": "lower-go",
+      "family": "diagnostic-lower-go",
+      "text": "We go home after lunch.",
+      "expected": []
+    },
+    {
+      "id": "real-go",
+      "family": "diagnostic-real-go",
+      "text": "Required skills: Go",
+      "expected": [
+        [
+          "required",
+          "Go"
+        ]
+      ]
+    },
+    {
+      "id": "bonus",
+      "family": "diagnostic-bonus",
+      "text": "Additional skills we value:\n- Proficiency in Docker",
+      "expected": [
+        [
+          "preferred",
+          "Docker"
+        ]
+      ]
+    },
+    {
+      "id": "bare",
+      "family": "diagnostic-bare",
+      "text": "Who you are:\n- Redis",
+      "expected": [
+        [
+          "uncertain",
+          "Redis"
+        ]
+      ]
+    },
+    {
+      "id": "background",
+      "family": "diagnostic-background",
+      "text": "Responsibilities:\n- Maintain Redis queues.",
+      "expected": [
+        [
+          "unclassified",
+          "Redis"
+        ]
+      ]
+    },
+    {
+      "id": "training",
+      "family": "diagnostic-training",
+      "text": "Training:\n- Redis",
+      "expected": [
+        [
+          "learning",
+          "Redis"
+        ]
+      ]
+    },
+    {
+      "id": "negative",
+      "family": "diagnostic-negative",
+      "text": "Docker is not required.",
+      "expected": [
+        [
+          "not_required",
+          "Docker"
+        ]
+      ]
+    },
+    {
+      "id": "taxonomy",
+      "family": "diagnostic-taxonomy",
+      "text": "Required skills: Haskell and OTel",
+      "expected": [
+        [
+          "required",
+          "Haskell"
+        ],
+        [
+          "required",
+          "OpenTelemetry"
+        ]
+      ]
+    },
+    {
+      "id": "tr-neg",
+      "family": "diagnostic-tr-neg",
+      "text": "Docker bilgisi zorunlu değil.",
+      "expected": [
+        [
+          "not_required",
+          "Docker"
+        ]
+      ]
+    },
+    {
+      "id": "company",
+      "family": "diagnostic-company",
+      "text": "Our team uses SQL.",
+      "expected": [
+        [
+          "unclassified",
+          "SQL"
+        ]
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "years-known",
+      "family": "diagnostic-years-known",
+      "text": "3 years of Python experience.",
+      "kind": "specific",
+      "minimum": 3
+    },
+    {
+      "id": "years-unknown-tech",
+      "family": "diagnostic-years-unknown-tech",
+      "text": "We require 3 years of QuasarDB experience.",
+      "kind": "specific",
+      "minimum": 3
+    },
+    {
+      "id": "years-general",
+      "family": "diagnostic-years-general",
+      "text": "3 years of professional experience.",
+      "kind": "general",
+      "minimum": 3
+    },
+    {
+      "id": "years-pref",
+      "family": "diagnostic-years-pref",
+      "text": "Preferred: 5 years of professional experience.",
+      "kind": "preferred",
+      "minimum": 5
+    },
+    {
+      "id": "years-alternative",
+      "family": "diagnostic-years-alternative",
+      "text": "Degree or 4 years of professional experience.",
+      "kind": "alternative",
+      "minimum": 4
+    },
+    {
+      "id": "years-zero",
+      "family": "diagnostic-years-zero",
+      "text": "0–7 years relevant experience.",
+      "kind": "general",
+      "minimum": 0
+    },
+    {
+      "id": "years-senior",
+      "family": "diagnostic-years-senior",
+      "text": "Senior software engineer.",
+      "kind": "unknown",
+      "minimum": null
+    }
+  ]
+}

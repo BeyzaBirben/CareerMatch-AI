@@ -29,6 +29,9 @@ class SkillExtractor:
             raise SkillExtractionError(SkillErrorCode.INVALID_POLICY)
         self._matcher = SkillMatcher(self.taxonomy)
 
+    def matches(self, clean_text):
+        return self._matcher.find(clean_text, self.policy.max_mentions)
+
     def extract(self, clean_text: str) -> SkillExtractionResult:
         if not isinstance(clean_text, str):
             raise SkillExtractionError(SkillErrorCode.INVALID_TEXT)
@@ -36,7 +39,7 @@ class SkillExtractor:
             raise SkillExtractionError(SkillErrorCode.RESOURCE_LIMIT_EXCEEDED)
         if not unicodedata.is_normalized("NFC", clean_text):
             raise SkillExtractionError(SkillErrorCode.TEXT_NOT_NFC)
-        matches = self._matcher.find(clean_text, self.policy.max_mentions)
+        matches = self.matches(clean_text)
         context = TextContext(clean_text, self.taxonomy, matches)
         mentions = []
         for match in matches:

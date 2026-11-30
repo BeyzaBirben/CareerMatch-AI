@@ -38,6 +38,7 @@ def resume(language="en", text=None):
 
 
 def demo_discovery(now, *, capture=None, fail=False, failed_geo=None):
+    published = now()
     tick = [0.0]
 
     async def sleep(delay):
@@ -77,7 +78,7 @@ def demo_discovery(now, *, capture=None, fail=False, failed_geo=None):
                 "jobGeo": geo,
                 "jobDescription": desc,
                 "jobType": ["Full-Time"],
-                "pubDate": (now() - timedelta(days=20 if i == 1 else 1)).isoformat(),
+                "pubDate": (published - timedelta(days=20 if i == 1 else 1)).isoformat(),
                 "url": f"https://jobicy.com/jobs/{i}-synthetic",
             }
             for i, (title, geo, desc) in enumerate(specimens, 1)

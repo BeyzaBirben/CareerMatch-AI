@@ -180,3 +180,7 @@ Varsayılan politika korunmuştur. Küçük ve aynı geliştirici tarafından et
 Gerçek çalıştırma dosyaları Git dışındaki `data/processed/hybrid_evaluation/reliability_shared.json` ve `reliability_development.json` raporlarıdır. Her iki deney de `scripts/evaluate_hybrid_ablation.py --suite shared` veya `--suite development` ve ayrı bir `--output` yolu ile tekrarlanabilir.
 
 Güvenilirlik güncellemesinin tam test koşusunda önceki 915 test ve 20 yeni regresyon testi birlikte geçti (935 test, 79,27 saniye). Ruff, bağımlılık ve Git farkı denetimleri başarılıydı. Task 09 kapsamındaki 21 Python dosyasında yorum belirteci sayısı sıfırdı.
+
+## Task 15 follow-up
+
+The historical fixtures above remain the reproduction reference. The [Task 15 evaluation](FINAL_MODEL_EVALUATION.md) reports the new synthetic families, their distinct binary threshold, graded NDCG and family-level uncertainty.

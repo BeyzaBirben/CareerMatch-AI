@@ -117,3 +117,7 @@ Varsayılan havuz sınırı 1.000, döndürülebilen üst sınır 100 ilandır. 
 Tek ilanlı veya iki kanalın da eşit skor verdiği havuzda metin bileşeni boştur. Varsa beceri, deneyim ve rol bileşenleri kullanılabilir. Gelecekteki öneri servisi ve arayüz, göreli sıranın yanında ilan açıklamasının durumunu ve gereksinim kanıtını gösterebilir. Düz `RankedJob` dönüşümünde neden kodları ve iki dilli açıklamalar korunur. Canlı kaynaklar eksik açıklama gönderdiğinde bu durum açıkça taşınmalıdır.
 
 Deneysel `observed_weight` seçeneği yalnızca gözlenen bileşenlerin **özgün ağırlıklarıyla** hesaplanan katkılarını toplar. Eksik bileşen ham veride boş kalır ve ağırlığı diğerlerine aktarılmaz. Hiçbir bileşen değerlendirilemiyorsa sonuç yine puanlanamaz. Varsayılan `available` politikası ve ağırlıklar korunmuştur.
+
+## Task 15 experimental profile
+
+The service can explicitly select the enhanced interpreter and candidate retrieval representation. Legacy remains the default. See the [error examples and integration details](MODEL_QUALITY_IMPROVEMENTS.md) and the [development comparison](FINAL_MODEL_EVALUATION.md).

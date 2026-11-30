@@ -1,0 +1,27 @@
+{
+  "version": "owner-holdout-v1",
+  "split": "holdout",
+  "provenance": "Replace with independent authorship and adjudication procedure",
+  "jobs": [
+    {
+      "id": "new-job-id",
+      "family": "independent-job-family",
+      "language": "tr",
+      "title": "",
+      "text": ""
+    }
+  ],
+  "candidates": [
+    {
+      "id": "new-candidate-id",
+      "family": "independent-candidate-family",
+      "language": "en",
+      "role": "backend_developer",
+      "years": null,
+      "text": "",
+      "grades": {
+        "new-job-id": null
+      }
+    }
+  ]
+}

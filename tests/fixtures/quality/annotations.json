@@ -1,0 +1,1076 @@
+{
+ "split": "development",
+ "requirements": [
+  {
+   "id": "req-0",
+   "family": "passage-required-alternative-required",
+   "language": "en",
+   "text": "What you bring:\n- Python or Java\n  - SQL",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Python",
+       "start": 18,
+       "end": 24
+      },
+      {
+       "skill": "Java",
+       "start": 28,
+       "end": 32
+      }
+     ]
+    },
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "SQL",
+       "start": 37,
+       "end": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-1",
+   "family": "passage-required-required",
+   "language": "tr",
+   "text": "Genel nitelikler:\n • Docker\n • Linux",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Docker",
+       "start": 21,
+       "end": 27
+      }
+     ]
+    },
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Linux",
+       "start": 31,
+       "end": 36
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-2",
+   "family": "passage-required-unclassified",
+   "language": "en",
+   "text": "Requirements: Git\nResponsibilities:\n- Maintain Python services",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Git",
+       "start": 14,
+       "end": 17
+      }
+     ]
+    },
+    {
+     "category": "unclassified",
+     "mentions": [
+      {
+       "skill": "Python",
+       "start": 47,
+       "end": 53
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-3",
+   "family": "passage-required-unclassified",
+   "language": "tr",
+   "text": "Gerekli beceriler: Kotlin\nYan haklar:\nSwift kursu",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Kotlin",
+       "start": 19,
+       "end": 25
+      }
+     ]
+    },
+    {
+     "category": "unclassified",
+     "mentions": [
+      {
+       "skill": "Swift",
+       "start": 38,
+       "end": 43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-4",
+   "family": "passage-preferred",
+   "language": "en",
+   "text": "Experience with Docker is a plus.",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "Docker",
+       "start": 16,
+       "end": 22
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-5",
+   "family": "passage-preferred-preferred",
+   "language": "tr",
+   "text": "Tercih edilen nitelikler: PostgreSQL ve Git",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "PostgreSQL",
+       "start": 26,
+       "end": 36
+      }
+     ]
+    },
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "Git",
+       "start": 40,
+       "end": 43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-6",
+   "family": "passage-unclassified",
+   "language": "en",
+   "text": "Our team uses Redis in production.",
+   "groups": [
+    {
+     "category": "unclassified",
+     "mentions": [
+      {
+       "skill": "Redis",
+       "start": 14,
+       "end": 19
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-7",
+   "family": "passage-unclassified",
+   "language": "tr",
+   "text": "Ekibimiz veri taşıma sırasında SQL kullanır.",
+   "groups": [
+    {
+     "category": "unclassified",
+     "mentions": [
+      {
+       "skill": "SQL",
+       "start": 31,
+       "end": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-8",
+   "family": "passage-not_required",
+   "language": "en",
+   "text": "Knowledge of Kubernetes is not required.",
+   "groups": [
+    {
+     "category": "not_required",
+     "mentions": [
+      {
+       "skill": "Kubernetes",
+       "start": 13,
+       "end": 23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-9",
+   "family": "passage-not_required",
+   "language": "tr",
+   "text": "Django bilgisi zorunlu değil.",
+   "groups": [
+    {
+     "category": "not_required",
+     "mentions": [
+      {
+       "skill": "Django",
+       "start": 0,
+       "end": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-10",
+   "family": "passage-learning",
+   "language": "en",
+   "text": "You will learn React during onboarding.",
+   "groups": [
+    {
+     "category": "learning",
+     "mentions": [
+      {
+       "skill": "React",
+       "start": 15,
+       "end": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-11",
+   "family": "passage-learning",
+   "language": "tr",
+   "text": "Oryantasyonda Pytest öğreneceksiniz.",
+   "groups": [
+    {
+     "category": "learning",
+     "mentions": [
+      {
+       "skill": "Pytest",
+       "start": 14,
+       "end": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-12",
+   "family": "passage-required",
+   "language": "en",
+   "text": "Strong SQL skills are essential.",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "SQL",
+       "start": 7,
+       "end": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-13",
+   "family": "passage-required",
+   "language": "tr",
+   "text": "FastAPI bilgisi gerekli.",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "FastAPI",
+       "start": 0,
+       "end": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-14",
+   "family": "passage-preferred",
+   "language": "en",
+   "text": "Bonus points: Playwright",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "Playwright",
+       "start": 14,
+       "end": 24
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-15",
+   "family": "passage-required-required",
+   "language": "en",
+   "text": "Essential skills: Playwright and TypeScript",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Playwright",
+       "start": 18,
+       "end": 28
+      }
+     ]
+    },
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "TypeScript",
+       "start": 33,
+       "end": 43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-16",
+   "family": "passage-required-alternative",
+   "language": "en",
+   "text": "Required qualifications: AWS or Azure",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "AWS",
+       "start": 25,
+       "end": 28
+      },
+      {
+       "skill": "Microsoft Azure",
+       "start": 32,
+       "end": 37
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-17",
+   "family": "passage-required-alternative",
+   "language": "tr",
+   "text": "Aranan nitelikler: Python veya Java",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Python",
+       "start": 19,
+       "end": 25
+      },
+      {
+       "skill": "Java",
+       "start": 31,
+       "end": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-18",
+   "family": "passage-uncertain",
+   "language": "en",
+   "text": "Kubernetes or comparable orchestration experience is required.",
+   "groups": [
+    {
+     "category": "uncertain",
+     "mentions": [
+      {
+       "skill": "Kubernetes",
+       "start": 0,
+       "end": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-19",
+   "family": "passage-uncertain",
+   "language": "tr",
+   "text": "Gerekli beceriler: PostgreSQL veya eşdeğer bir veritabanı",
+   "groups": [
+    {
+     "category": "uncertain",
+     "mentions": [
+      {
+       "skill": "PostgreSQL",
+       "start": 19,
+       "end": 29
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-20",
+   "family": "passage-required-required",
+   "language": "en",
+   "text": "Minimum qualifications:\n- C++\n- JavaScript",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "C++",
+       "start": 26,
+       "end": 29
+      }
+     ]
+    },
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "JavaScript",
+       "start": 32,
+       "end": 42
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-21",
+   "family": "passage-uncertain",
+   "language": "en",
+   "text": "Required and preferred skills: Java",
+   "groups": [
+    {
+     "category": "uncertain",
+     "mentions": [
+      {
+       "skill": "Java",
+       "start": 31,
+       "end": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-22",
+   "family": "passage-uncertain",
+   "language": "tr",
+   "text": "Zorunlu ve tercih edilen nitelikler: Docker",
+   "groups": [
+    {
+     "category": "uncertain",
+     "mentions": [
+      {
+       "skill": "Docker",
+       "start": 37,
+       "end": 43
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-23",
+   "family": "passage-preferred",
+   "language": "tr",
+   "text": "Tercihen AWS bilgisine sahip olmak.",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "AWS",
+       "start": 9,
+       "end": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-24",
+   "family": "passage-required-unclassified",
+   "language": "en",
+   "text": "Rust experience is required. Benefits: a Python book allowance.",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Rust",
+       "start": 0,
+       "end": 4
+      }
+     ]
+    },
+    {
+     "category": "unclassified",
+     "mentions": [
+      {
+       "skill": "Python",
+       "start": 41,
+       "end": 47
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-25",
+   "family": "passage-preferred-preferred",
+   "language": "tr",
+   "text": "Artı nitelikler:\n- Git\n- SQL",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "Git",
+       "start": 19,
+       "end": 22
+      }
+     ]
+    },
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "SQL",
+       "start": 25,
+       "end": 28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-26",
+   "family": "passage-none",
+   "language": "en",
+   "text": "Build pipelines. No technology requirements are specified.",
+   "groups": []
+  },
+  {
+   "id": "req-27",
+   "family": "passage-none",
+   "language": "en",
+   "text": "We go to a different building for lunch.",
+   "groups": []
+  },
+  {
+   "id": "req-28",
+   "family": "passage-none",
+   "language": "tr",
+   "text": "Dağıtık sistemler ekibinde görev almak.",
+   "groups": []
+  },
+  {
+   "id": "req-29",
+   "family": "passage-preferred-required",
+   "language": "en",
+   "text": "Nice to have: Pytest\nRequired skills: Python",
+   "groups": [
+    {
+     "category": "preferred",
+     "mentions": [
+      {
+       "skill": "Pytest",
+       "start": 14,
+       "end": 20
+      }
+     ]
+    },
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Python",
+       "start": 38,
+       "end": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-30",
+   "family": "passage-required-alternative",
+   "language": "tr",
+   "text": "Adayda aranan özellikler:\n- Docker veya Kubernetes",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Docker",
+       "start": 28,
+       "end": 34
+      },
+      {
+       "skill": "Kubernetes",
+       "start": 40,
+       "end": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "req-31",
+   "family": "passage-required-learning",
+   "language": "en",
+   "text": "What we're looking for:\n- Java\nTraining:\n- React",
+   "groups": [
+    {
+     "category": "required",
+     "mentions": [
+      {
+       "skill": "Java",
+       "start": 26,
+       "end": 30
+      }
+     ]
+    },
+    {
+     "category": "learning",
+     "mentions": [
+      {
+       "skill": "React",
+       "start": 43,
+       "end": 48
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "title-0",
+   "family": "title-backend_developer",
+   "text": "Senior Backend Software Engineer",
+   "primary": "backend_developer",
+   "secondary": [],
+   "seniority": "Senior",
+   "specialization": null
+  },
+  {
+   "id": "title-1",
+   "family": "title-backend_developer",
+   "text": "Backend Software Engineer",
+   "primary": "backend_developer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-2",
+   "family": "title-software_engineer",
+   "text": "Staff Software Engineer — Storage",
+   "primary": "software_engineer",
+   "secondary": [],
+   "seniority": "Staff",
+   "specialization": "Storage"
+  },
+  {
+   "id": "title-3",
+   "family": "title-software_engineer",
+   "text": "Software Engineer — Storage",
+   "primary": "software_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": "Storage"
+  },
+  {
+   "id": "title-4",
+   "family": "title-software_engineer",
+   "text": "Software Developer",
+   "primary": "software_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-5",
+   "family": "title-data_engineer",
+   "text": "Senior Data Engineer",
+   "primary": "data_engineer",
+   "secondary": [],
+   "seniority": "Senior",
+   "specialization": null
+  },
+  {
+   "id": "title-6",
+   "family": "title-data_engineer",
+   "text": "Data Engineer",
+   "primary": "data_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-7",
+   "family": "title-python_developer",
+   "text": "Python Engineer",
+   "primary": "python_developer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-8",
+   "family": "title-frontend_developer",
+   "text": "Frontend Developer",
+   "primary": "frontend_developer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-9",
+   "family": "title-full_stack_developer",
+   "text": "Full-Stack Engineer — Backend Leaning",
+   "primary": "full_stack_developer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": "Backend Leaning"
+  },
+  {
+   "id": "title-10",
+   "family": "title-cloud_engineer",
+   "text": "Cloud Infrastructure Engineer",
+   "primary": "cloud_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-11",
+   "family": "title-machine_learning_engineer",
+   "text": "ML Engineer",
+   "primary": "machine_learning_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-12",
+   "family": "title-android_developer",
+   "text": "Senior Android Developer",
+   "primary": "android_developer",
+   "secondary": [],
+   "seniority": "Senior",
+   "specialization": null
+  },
+  {
+   "id": "title-13",
+   "family": "title-data_analyst",
+   "text": "Kıdemli Veri Analisti",
+   "primary": "data_analyst",
+   "secondary": [],
+   "seniority": "Kıdemli",
+   "specialization": null
+  },
+  {
+   "id": "title-14",
+   "family": "title-data_scientist",
+   "text": "Veri Bilimci",
+   "primary": "data_scientist",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-15",
+   "family": "title-qa_automation_engineer",
+   "text": "Lead QA Automation Engineer",
+   "primary": "qa_automation_engineer",
+   "secondary": [],
+   "seniority": "Lead",
+   "specialization": null
+  },
+  {
+   "id": "title-16",
+   "family": "title-database_developer",
+   "text": "Database Developer",
+   "primary": "database_developer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-17",
+   "family": "title-backend_developer",
+   "text": "Kıdemli Backend Developer",
+   "primary": "backend_developer",
+   "secondary": [],
+   "seniority": "Kıdemli",
+   "specialization": null
+  },
+  {
+   "id": "title-18",
+   "family": "title-platform-engineer",
+   "text": "Platform Engineer",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-19",
+   "family": "title-civil-engineer",
+   "text": "Civil Engineer",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-20",
+   "family": "title-software-account-executive",
+   "text": "Software Account Executive",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-21",
+   "family": "title-quality-inspector",
+   "text": "Quality Inspector",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-22",
+   "family": "title-lead",
+   "text": "Lead",
+   "primary": null,
+   "secondary": [],
+   "seniority": "Lead",
+   "specialization": null
+  },
+  {
+   "id": "title-23",
+   "family": "title-data-sales-engineer",
+   "text": "Data Sales Engineer",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-24",
+   "family": "title-product-designer",
+   "text": "Product Designer",
+   "primary": null,
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  },
+  {
+   "id": "title-25",
+   "family": "title-software_engineer",
+   "text": "Software Engineer",
+   "primary": "software_engineer",
+   "secondary": [],
+   "seniority": null,
+   "specialization": null
+  }
+ ],
+ "experience": [
+  {
+   "id": "exp-0",
+   "family": "experience-general-point",
+   "text": "At least 3 years of professional experience.",
+   "kind": "general",
+   "minimum": 3,
+   "maximum": null
+  },
+  {
+   "id": "exp-1",
+   "family": "experience-general-point",
+   "text": "3+ years of professional experience.",
+   "kind": "general",
+   "minimum": 3,
+   "maximum": null
+  },
+  {
+   "id": "exp-2",
+   "family": "experience-general-point",
+   "text": "Minimum of two years of experience.",
+   "kind": "general",
+   "minimum": 2,
+   "maximum": null
+  },
+  {
+   "id": "exp-3",
+   "family": "experience-general-range",
+   "text": "Three to five years of professional experience.",
+   "kind": "general",
+   "minimum": 3,
+   "maximum": 5
+  },
+  {
+   "id": "exp-4",
+   "family": "experience-general-range",
+   "text": "2–4 years of experience.",
+   "kind": "general",
+   "minimum": 2,
+   "maximum": 4
+  },
+  {
+   "id": "exp-5",
+   "family": "experience-general-point",
+   "text": "En az 3 yıl mesleki deneyim.",
+   "kind": "general",
+   "minimum": 3,
+   "maximum": null
+  },
+  {
+   "id": "exp-6",
+   "family": "experience-general-range",
+   "text": "2–4 yıl deneyim.",
+   "kind": "general",
+   "minimum": 2,
+   "maximum": 4
+  },
+  {
+   "id": "exp-7",
+   "family": "experience-general-point",
+   "text": "En az iki yıl deneyim.",
+   "kind": "general",
+   "minimum": 2,
+   "maximum": null
+  },
+  {
+   "id": "exp-8",
+   "family": "experience-preferred-point",
+   "text": "Tercihen 5 yıl deneyim.",
+   "kind": "preferred",
+   "minimum": 5,
+   "maximum": null
+  },
+  {
+   "id": "exp-9",
+   "family": "experience-preferred-point",
+   "text": "Preferred: 5 years of professional experience.",
+   "kind": "preferred",
+   "minimum": 5,
+   "maximum": null
+  },
+  {
+   "id": "exp-10",
+   "family": "experience-specific-point",
+   "text": "3 years of Python experience.",
+   "kind": "specific",
+   "minimum": 3,
+   "maximum": null
+  },
+  {
+   "id": "exp-11",
+   "family": "experience-specific-point",
+   "text": "En az iki yıl Java deneyimi.",
+   "kind": "specific",
+   "minimum": 2,
+   "maximum": null
+  },
+  {
+   "id": "exp-12",
+   "family": "experience-alternative-point",
+   "text": "Degree or 4 years of professional experience.",
+   "kind": "alternative",
+   "minimum": 4,
+   "maximum": null
+  },
+  {
+   "id": "exp-13",
+   "family": "experience-alternative-point",
+   "text": "Diploma veya 3 yıl mesleki deneyim.",
+   "kind": "alternative",
+   "minimum": 3,
+   "maximum": null
+  },
+  {
+   "id": "exp-14",
+   "family": "experience-unknown-point",
+   "text": "Senior role with no stated minimum.",
+   "kind": "unknown",
+   "minimum": null,
+   "maximum": null
+  },
+  {
+   "id": "exp-15",
+   "family": "experience-unknown-point",
+   "text": "We launched the product 3 years ago.",
+   "kind": "unknown",
+   "minimum": null,
+   "maximum": null
+  },
+  {
+   "id": "exp-16",
+   "family": "experience-unknown-point",
+   "text": "Ekip 5 yıl önce kuruldu.",
+   "kind": "unknown",
+   "minimum": null,
+   "maximum": null
+  },
+  {
+   "id": "exp-17",
+   "family": "experience-general-point",
+   "text": "Requires 1 year of work experience.",
+   "kind": "general",
+   "minimum": 1,
+   "maximum": null
+  },
+  {
+   "id": "exp-18",
+   "family": "experience-unknown-point",
+   "text": "Principal Engineer",
+   "kind": "unknown",
+   "minimum": null,
+   "maximum": null
+  },
+  {
+   "id": "exp-19",
+   "family": "experience-specific-point",
+   "text": "At least 4 years of experience with Docker.",
+   "kind": "specific",
+   "minimum": 4,
+   "maximum": null
+  }
+ ]
+}

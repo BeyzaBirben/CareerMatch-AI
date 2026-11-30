@@ -19,6 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+evaluation = ["matplotlib>=3.8,<4"]
 data = ["huggingface-hub>=0.27,<3"]
 dev = [
     "pytest>=8,<10",

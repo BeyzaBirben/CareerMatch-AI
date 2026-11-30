@@ -13,7 +13,7 @@ from careermatch.contracts.validation import (
 from careermatch.matching.hybrid.config import Weights
 from careermatch.schemas import CanonicalJob, DescriptionQuality, RankedJob
 
-Category = Literal["required", "preferred", "unclassified", "not_required", "uncertain"]
+Category = Literal["required", "preferred", "unclassified", "not_required", "uncertain", "learning"]
 Evidence = Literal[
     "user_confirmed",
     "user_accepted",

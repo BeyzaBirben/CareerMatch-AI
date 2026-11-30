@@ -92,6 +92,18 @@ class HybridRanker:
         self.interpreter = RequirementInterpreter(self.extractor)
         self.catalog = load_role_catalog(taxonomy=self.extractor.taxonomy)
 
+    def role_for(self, title: str) -> str | None:
+        try:
+            return self.catalog.resolve(title).id
+        except PlanningError:
+            return None
+
+    def evidence_input(self, candidate: CandidateProfile) -> CandidateProfile:
+        return candidate
+
+    def retrieval_input(self, candidate: CandidateProfile) -> CandidateProfile | str:
+        return candidate
+
     def build_index(
         self, jobs: Sequence[CanonicalJob], *, timings: dict | None = None
     ) -> HybridIndex:
@@ -113,10 +125,7 @@ class HybridRanker:
             if key not in interpreted:
                 interpreted[key] = self.interpreter.interpret(job)
             if job.title not in titles:
-                try:
-                    titles[job.title] = self.catalog.resolve(job.title).id
-                except PlanningError:
-                    titles[job.title] = None
+                titles[job.title] = self.role_for(job.title)
             prepared.append(PreparedJob(job, interpreted[key], titles[job.title]))
         times["job_interpretation"] = perf_counter() - start
         return HybridIndex(lexical, semantic, tuple(prepared))
@@ -133,7 +142,9 @@ class HybridRanker:
         times = timings if timings is not None else {}
         start = perf_counter()
         candidate = CandidateProfile.model_validate(candidate)
-        evidence = prepare_evidence(candidate, preferences, self.extractor, self.catalog)
+        evidence = prepare_evidence(
+            self.evidence_input(candidate), preferences, self.extractor, self.catalog
+        )
         times["candidate_evidence"] = perf_counter() - start
         start = perf_counter()
         jobs = {item.job.identity: item.job for item in index.jobs}
@@ -152,9 +163,10 @@ class HybridRanker:
         selected = {key for key, job in jobs.items() if eligible(job, evidence.filters, now)}
         if not selected:
             return evidence, []
-        left = rank_job_index(self.baseline, candidate, index.lexical, top_k=len(jobs))
+        query = self.retrieval_input(candidate)
+        left = rank_job_index(self.baseline, query, index.lexical, top_k=len(jobs))
         right = rank_semantic_job_index(
-            self.encoder, candidate, index.semantic, top_k=len(jobs), timings=times
+            self.encoder, query, index.semantic, top_k=len(jobs), timings=times
         )
         retrieval = fuse(
             [row for row in left if row.job_identity in selected],

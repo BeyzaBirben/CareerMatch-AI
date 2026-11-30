@@ -122,3 +122,7 @@ Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile d
 ## Task 13
 
 `CandidateService` oturuma ait profili çıkarır. `RecommendationService` planı, isteğe bağlı eşitlemeyi, SQLite anlık okumasını ve `HybridRanker` çağrısını birleştirir. Her süreçte paylaşılan `ModelResources` bir TF-IDF ve bir E5 örneği kullanır. Çıkarım süresince SQLite işlemi açık tutulmaz. [Servis arayüzleri ve yaşam döngüsü](RECOMMENDATION_SERVICE.md)
+
+## Task 15 evaluation path
+
+The offline evaluation package runs the versioned rankers over one judged pool and binds the selected configuration to its source, data and runtime hashes. Service integration is described in [Model quality improvements](MODEL_QUALITY_IMPROVEMENTS.md).

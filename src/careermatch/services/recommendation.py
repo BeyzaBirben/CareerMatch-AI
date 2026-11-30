@@ -125,7 +125,13 @@ class RecommendationService:
         self.resources = resources or ModelResources(self.repo)
         if self.resources.cache.repo is not self.repo:
             raise ValueError("Resources must use the same repository.")
-        self.planner = QueryPlanner()
+        if self.resources.profile == "legacy":
+            self.planner = QueryPlanner()
+        else:
+            from careermatch.matching.hybrid.enhanced import catalogs
+
+            taxonomy, catalog = catalogs(self.resources.profile)
+            self.planner = QueryPlanner(taxonomy=taxonomy, role_catalog=catalog)
         self.discovery = discovery
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="recommendations")
 

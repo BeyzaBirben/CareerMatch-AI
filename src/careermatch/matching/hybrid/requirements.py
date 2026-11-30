@@ -61,6 +61,15 @@ class RequirementInterpreter:
         self.normalizer = SkillNormalizer(extractor.taxonomy)
         self.ids = {skill.id: skill.name for skill in extractor.taxonomy.skills}
 
+    headings = HEADINGS
+    heading_pattern = HEAD
+
+    def clause_category(self, segment: str, category: Category) -> Category:
+        return category
+
+    def group_category(self, segment, group, local_kind, kind):
+        return kind
+
     def structured(self, value: str) -> str:
         return self.ids.get(value) or self.normalizer.normalize(value)
 
@@ -102,10 +111,10 @@ class RequirementInterpreter:
             segment = clause.group().lstrip("., ")
             if not segment.strip():
                 continue
-            heading = HEAD.match(segment)
+            heading = self.heading_pattern.match(segment)
             if heading:
                 section = next(
-                    key for key, group in HEADINGS.items() if heading[1].lower() in group
+                    key for key, group in self.headings.items() if heading[1].casefold() in group
                 )
             elif re.match(r"^\s*[\w ]{2,45}:\s*", segment) or re.search(
                 r"\b(?:our company|our team|we use|bizim ekip|şirketimiz|ekibimiz|"
@@ -134,13 +143,14 @@ class RequirementInterpreter:
             negative = NEGATIVE.search(segment)
             if negative:
                 local_kind = "not_required" if len(items) == 1 else "uncertain"
+            local_kind = self.clause_category(segment, local_kind)
             gaps = []
             previous = clause.start()
             for mention in items:
                 gaps.append(text[previous : mention.evidence.start])
                 previous = mention.evidence.end
             gaps.append(text[previous : clause.end()])
-            remainder = HEAD.sub("", " ".join(gaps).lstrip("., "))
+            remainder = self.heading_pattern.sub("", " ".join(gaps).lstrip("., "))
             if heading and local_kind in ("required", "preferred"):
                 for token in re.split(
                     r"[,;]|\b(?:or|and|ve|veya|ya da|ile)\b", remainder, flags=re.I
@@ -168,12 +178,17 @@ class RequirementInterpreter:
                 group = items[start:pos]
                 names = tuple(dict.fromkeys(item.name for item in group))
                 kind = local_kind
-                if not negative and any(
-                    item.status != MentionStatus.POSITIVE
-                    and not (explicit_list and item.rule_id == "ambiguous_alias")
-                    for item in group
+                if (
+                    kind not in ("learning", "not_required")
+                    and not negative
+                    and any(
+                        item.status != MentionStatus.POSITIVE
+                        and not (explicit_list and item.rule_id == "ambiguous_alias")
+                        for item in group
+                    )
                 ):
                     kind = "uncertain"
+                kind = self.group_category(segment, group, local_kind, kind)
                 if re.search(
                     r"(?:\bor|\bveya|\bya da)\s*$",
                     text[clause.start() : group[0].evidence.start],
