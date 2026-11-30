@@ -4,6 +4,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
+from importlib.metadata import PackageNotFoundError, version
 from itertools import count
 from threading import Barrier
 
@@ -189,6 +190,15 @@ def test_annotation_schema(issue):
 
 @pytest.fixture
 def engineering_run(tmp_path, monkeypatch):
+    def runtime_version(package):
+        try:
+            return version(package)
+        except PackageNotFoundError:
+            if package not in {"torch", "transformers", "sentence-transformers", "safetensors"}:
+                raise
+            return "not-installed"
+
+    monkeypatch.setattr(freeze, "version", runtime_version)
     encoder = SemanticEncoder(backend=SyntheticBackend())
     old = dict(freeze.original(), semantic=encoder.model_id)
     monkeypatch.setattr(freeze, "original", lambda: old)

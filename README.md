@@ -19,11 +19,12 @@ Python 3.11 kurulu olmalıdır. Depo kökünde Windows PowerShell ile:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline]"
+.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline,evaluation]"
 Copy-Item .env.example .env
 ```
 
 `.env` isteğe bağlıdır. Lever ve Greenhouse pano denetimi API anahtarı gerektirmez.
+CI ve tam test paketi `evaluation` grubunu kullanır. Rapor entegrasyon testleri toplanırken Matplotlib yüklenir ve grafikler başsız `Agg` arka ucuyla üretilir.
 Sanal ortamı etkinleştirmek zorunlu değildir; komutlar doğrudan ortamın Python'unu kullanır.
 
 ## Çalıştırma
