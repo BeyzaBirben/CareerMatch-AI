@@ -1,6 +1,147 @@
 from functools import partial
 
 TEXT = {
+    "OCR_REQUIRED": (
+        "Scanned pages need text extraction. Upload a searchable PDF or a DOCX with "
+        "selectable text.",
+        "Taranmış sayfalarda metin çıkarımı gerekiyor. Aranabilir PDF veya seçilebilir metin "
+        "içeren DOCX yükle.",
+    ),
+    "INVALID_TRAINING_CORPUS": (
+        "Ask the operator to restore the approved TF-IDF training file.",
+        "Yöneticiden onaylı TF-IDF eğitim dosyasını geri yüklemesini iste.",
+    ),
+    "INVALID_TFIDF_ARTIFACT": (
+        "Ask the operator to verify the approved TF-IDF model file.",
+        "Yöneticiden onaylı TF-IDF model dosyasını doğrulamasını iste.",
+    ),
+    "INCOMPATIBLE_TFIDF_ARTIFACT": (
+        "Check the TF-IDF model identity and the installed runtime versions.",
+        "TF-IDF model kimliğini ve kurulu çalışma ortamı sürümlerini kontrol et.",
+    ),
+    "TFIDF_ARTIFACT_UNAVAILABLE": (
+        "Check read access to the local TF-IDF file.",
+        "Yerel TF-IDF dosyasına okuma erişimini kontrol et.",
+    ),
+    "NO_TEXT_ON_PAGE": (
+        "A page contained no readable text.",
+        "Bir sayfada okunabilir metin bulunamadı.",
+    ),
+    "PARTIAL_TEXT_EXTRACTION": (
+        "Only part of the document text could be read.",
+        "Belge metninin yalnızca bir kısmı okunabildi.",
+    ),
+    "READING_ORDER_HEURISTIC": (
+        "Check the reading order of multi-column text.",
+        "Çok sütunlu metinlerde okuma sırasını kontrol et.",
+    ),
+    "LAYOUT_NOT_FULLY_SUPPORTED": (
+        "Some layout elements could not be read.",
+        "Bazı yerleşim öğeleri okunamadı.",
+    ),
+    "PDF_REPAIRED": (
+        "The reader repaired the PDF.",
+        "PDF okunurken onarıldı.",
+    ),
+    "EMBEDDED_CONTENT_IGNORED": (
+        "Embedded content was excluded.",
+        "Gömülü içerik dışarıda bırakıldı.",
+    ),
+    "EXTERNAL_RESOURCES_IGNORED": (
+        "External document resources were excluded.",
+        "Harici belge kaynakları dışarıda bırakıldı.",
+    ),
+    "SPARSE_TEXT": (
+        "Very little text was found. Check your extracted skills.",
+        "Çok az metin bulundu. Çıkarılan becerileri kontrol et.",
+    ),
+    "TEXT_ENCODING_ISSUES": (
+        "Some characters may have been read incorrectly.",
+        "Bazı karakterler yanlış okunmuş olabilir.",
+    ),
+    "PASSWORD_PROTECTED": (
+        "Upload an unencrypted copy.",
+        "Şifresiz bir kopya yükle.",
+    ),
+    "FILE_TOO_LARGE": (
+        "Choose a smaller document within the displayed limit.",
+        "Gösterilen sınır içinde daha küçük bir belge seç.",
+    ),
+    "PAGE_LIMIT_EXCEEDED": (
+        "Use a shorter version of the document.",
+        "Belgenin daha kısa bir sürümünü kullan.",
+    ),
+    "RESOURCE_LIMIT_EXCEEDED": (
+        "Try a shorter, simpler document.",
+        "Daha kısa ve sade bir belge kullan.",
+    ),
+    "filter_hint": (
+        "Strict filters exclude jobs with missing or incompatible information. Geographic "
+        "coverage does not verify work authorization.",
+        "Kesin filtreler, bilgisi eksik veya uyumsuz ilanları eler. Coğrafi kapsam çalışma "
+        "iznini doğrulamaz.",
+    ),
+    "lang_hint": (
+        "After changing the explanation language, confirm your preferences and generate "
+        "matches again.",
+        "Açıklama dilini değiştirdikten sonra tercihlerini onayla ve eşleşmeleri yeniden "
+        "oluştur.",
+    ),
+    "skill_empty": (
+        "No catalog skill was detected. You can still confirm a skill or select a role.",
+        "Katalogdan beceri tespit edilmedi. Yine de bir beceri onaylayabilir veya rol "
+        "seçebilirsin.",
+    ),
+    "passive_note": (
+        "While this page is connected, local job observations are checked every 15 seconds.",
+        "Sayfa bağlıyken yerel ilan gözlemleri 15 saniyede bir kontrol edilir.",
+    ),
+    "alternatives": (
+        "Supported alternatives (one option suffices)",
+        "Desteklenen alternatifler (bir seçenek yeterli)",
+    ),
+    "gap_note": (
+        "A slash joins alternative skills. A gap means the reviewed profile lacks supporting "
+        "evidence. Actual ability remains undetermined.",
+        "Eğik çizgi alternatif becerileri birleştirir. Açık, incelenen profilde destekleyici "
+        "kanıt bulunmadığını gösterir. Adayın gerçek yetkinliği belirsiz kalır.",
+    ),
+    "active_profile": (
+        "Active matching profile",
+        "Etkin eşleştirme profili",
+    ),
+    "method_study": (
+        "Frozen exploratory evaluation",
+        "Dondurulmuş keşifsel değerlendirme",
+    ),
+    "study_note": (
+        "RRF led on primary NDCG@5. Legacy led among the hybrids and retained structured "
+        "explanations. The project kept legacy for production.",
+        "Birincil NDCG@5 ölçümünde RRF öndeydi. Hibrit yöntemler arasında legacy öndeydi ve "
+        "yapılandırılmış açıklamaları korudu. Proje üretimde legacy kullanmayı sürdürdü.",
+    ),
+    "study_limits": (
+        "12 synthetic candidate families and 20 shared job families. Authorship and "
+        "annotation were AI-assisted. AI review covered 335/335 items and completed human "
+        "review covered 0/335. The benchmark lacked independence. Agreement was unmeasured "
+        "and real-world hiring effectiveness remains unknown.",
+        "12 sentetik aday ailesi ve 20 ortak ilan ailesi kullanıldı. Yazım ve etiketleme "
+        "yapay zekâ destekliydi. Yapay zekâ 335/335 öğeyi inceledi. Tamamlanan insan "
+        "incelemesi 0/335. Kıyaslama bağımsız değildi. Değerlendiriciler arası uyum "
+        "ölçülmedi ve gerçek işe alım etkisi bilinmiyor.",
+    ),
+    "effective": (
+        "Effective weight",
+        "Etkin ağırlık",
+    ),
+    "application": (
+        "Application state",
+        "Uygulama durumu",
+    ),
+    "latest_model_failure": (
+        "Model initialization failed on the latest request in this session.",
+        "Bu oturumun son isteğinde model başlatılamadı.",
+    ),
     "steps": (
         "Upload CV → Review skills → Set preferences → Find matches",
         "CV yükle → Becerileri incele → Tercihleri belirle → Eşleşmeleri bul",
@@ -12,8 +153,8 @@ TEXT = {
     "feat_jobs": ("Current remote jobs", "Güncel uzaktan işler"),
     "feat_priv": ("Candidate privacy", "Aday gizliliği"),
     "brief_cv": (
-        "Extract skill evidence from PDF or DOCX.",
-        "PDF veya DOCX belgesinden beceri kanıtlarını çıkar.",
+        "Extract skill evidence from English or Turkish PDFs and DOCX files.",
+        "Türkçe veya İngilizce PDF ve DOCX belgelerinden beceri kanıtlarını çıkar.",
     ),
     "brief_sem": (
         "Compare job and CV text with TF-IDF and multilingual E5.",
@@ -34,6 +175,14 @@ TEXT = {
     "brief_priv": (
         "Keep your profile and decisions in this session.",
         "Profilini ve kararlarını bu oturumda tut.",
+    ),
+    "NON_POSITIVE_SKILL_MENTIONS": (
+        "Review learning, negated or uncertain mentions before confirming skills.",
+        "Becerileri onaylamadan önce öğrenilen, olumsuz veya belirsiz ifadeleri incele.",
+    ),
+    "CONFLICTING_SKILL_MENTIONS": (
+        "The document contains conflicting evidence. Review the mentions before choosing.",
+        "Belgede çelişen kanıtlar var. Seçim yapmadan önce ifadeleri incele.",
     ),
     "warning_count": ("Analysis warnings", "Analiz uyarıları"),
     "suggested_count": ("Suggested roles", "Önerilen roller"),
@@ -78,8 +227,8 @@ TEXT = {
     "hybrid_parts": ("Hybrid components", "Hibrit bileşenler"),
     "nominal": ("Nominal weights", "Nominal ağırlıklar"),
     "weight_note": (
-        "Available weight sums the nominal weights of assessable components.",
-        "Kullanılabilir ağırlık, değerlendirilebilen bileşenlerin nominal ağırlıkları toplamıdır.",
+        "Available weight measures evidence coverage. It is not statistical confidence.",
+        "Kullanılabilir ağırlık kanıt kapsamını gösterir. İstatistiksel güveni ölçmez.",
     ),
     "assessed": ("Assessable jobs", "Değerlendirilebilen ilan"),
     "unassessed": ("Insufficient skill evidence", "Beceri kanıtı yetersiz"),
@@ -92,10 +241,12 @@ TEXT = {
     ),
     "pipeline": ("Matching pipeline", "Eşleştirme adımları"),
     "pipeline_steps": (
-        "CV + job description → TF-IDF + multilingual E5 → "
-        "Weighted reciprocal rank fusion → Hybrid ranking → Explainable recommendations",
-        "CV + ilan metni → TF-IDF + çok dilli E5 → "
-        "Ağırlıklı karşılıklı sıra birleşimi → Hibrit sıralama → Açıklanabilir öneriler",
+        "PDF/DOCX → Skill evidence → Confirmed roles and preferences → Eligible jobs → "
+        "TF-IDF + multilingual E5 → "
+        "Weighted reciprocal rank fusion → Hybrid ranking → Explanations and skill gaps",
+        "PDF/DOCX → Beceri kanıtları → Onaylı roller ve tercihler → Uygun ilanlar → "
+        "TF-IDF + çok dilli E5 → "
+        "Ağırlıklı karşılıklı sıra birleşimi → Hibrit sıralama → Açıklamalar ve beceri açıkları",
     ),
     "year_one": ("year", "yıl"),
     "year_many": ("years", "yıl"),
@@ -149,6 +300,7 @@ TEXT = {
     ),
     "clear": ("Clear candidate data", "Aday verilerini temizle"),
     "no_resume": ("No resume added", "CV eklenmedi"),
+    "replace_resume": ("Choose another document", "Başka bir belge seç"),
     "uploaded": ("Ready to analyze", "Analize hazır"),
     "review": ("Profile ready for review", "Profil incelemeye hazır"),
     "prepared": ("Preferences confirmed", "Tercihler onaylandı"),
@@ -197,6 +349,10 @@ TEXT = {
         "ilanları kullanılır. Havuzu son açık ilan gözlemi ve kesin filtrelerin belirler.",
     ),
     "upload": ("Choose a PDF or DOCX", "PDF veya DOCX seç"),
+    "upload_too_large": (
+        "The file exceeds the {mb} MiB application limit.",
+        "Dosya, uygulamanın {mb} MiB sınırını aşıyor.",
+    ),
     "limit": (
         "One English or Turkish resume, up to {mb} MiB.",
         "Türkçe veya İngilizce tek bir CV, en fazla {mb} MiB.",
@@ -451,10 +607,9 @@ TEXT = {
     "method_limits": (
         "SQLite stores permitted public jobs and job vectors. Geography can be "
         "uncertain, and the interpreter may miss role titles or requirements. "
-        "Independent quality evaluation is planned for Task 15.",
+        "Only fresh, eligible observations enter the ranking and skill gap summary.",
         "SQLite izinli herkese açık ilanları ve ilan vektörlerini saklar. Coğrafi kapsam "
-        "belirsiz olabilir; bazı rol adları veya şartlar tanınmayabilir. Bağımsız kalite "
-        "değerlendirmesi Task 15 için planlanmıştır.",
+        "belirsiz olabilir. Sıralama ve beceri açığı özeti güncel ve uygun ilanları kullanır.",
     ),
     "full_time": ("Full time", "Tam zamanlı"),
     "part_time": ("Part time", "Yarı zamanlı"),

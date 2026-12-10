@@ -1,0 +1,40 @@
+# Final academic delivery checklist
+
+**Decision, 2 December 2026.** The local academic prototype passed acceptance on the available Windows demonstration machine. Take the accumulated changes through owner review before staging. Public repository distribution requires a separate licensing and privacy decision. Internet-facing or sustained multi-user deployment is blocked.
+
+## Scope and acceptance evidence
+
+| Gate | Outcome |
+|---|---|
+| Host and environment | The same Windows x64 demonstration machine used in 16-F (build 26200, Intel Core i7-12700H). The active project interpreter was CPython 3.11.9. For target acceptance a separately provisioned CPU venv used the current checkout source, CPython 3.11.9, torch 2.15.0+cpu, Transformers 4.57.6, sentence-transformers 5.7.0, tokenizers 0.22.2, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.9.1 and safetensors 0.8.0. No second physical machine was tested. |
+| Browser and privacy | A loopback-only Streamlit server and two isolated real Chrome contexts completed the existing browser driver in 103.38 s, exit 0. Eight pages, English PDF and Turkish DOCX, skill confirmation, changed preferences, actual E5, detailed explanations, gaps, replacement, clearing and simulated expiry passed. Both contexts discarded obsolete cards without triggering inference. Job-only cache entries and absence of the two synthetic upload markers in storage were checked. The browser observed no external request. The test server was stopped. |
+| AppTest | The lightweight suite separately exercised navigation on every page in both languages, invalid and scanned uploads, candidate state and localized recovery. Browser observations and AppTest results have distinct scopes. |
+| Bilingual CLI | Real EN and TR calls exited 0 in 26.24 and 11.39 s. Each returned three synthetic items with legacy weights, three initial cache misses and three repeat hits. Repeated and forced-uncached items agreed. The lightweight synthetic encoder also passed in 3.67 s. |
+| Model identities | TF-IDF `16051c45f9c25ed8f900195b808411b2fde3e67f60c9a0c0ffcb542a2c0db821`. E5 revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, runtime identity `d25f6fda7060d1f1be322ba170727d0543e1df802ffb865f1348e5e774c17953`. Legacy weights are 0.50/0.35/0.10/0.05. Both research profiles and the 5.10.0 compatibility candidate retain their earlier status. |
+| Evaluation | All six aggregate primary NDCG@5 values were read from the authenticated result file and checked against the published table. Private predictions and annotations were not regenerated. Development and exploratory populations are reported separately. |
+| Documentation assets | Eight Mermaid sources rendered successfully in headless Chromium using Mermaid 11. Four selected README PNGs are byte-for-byte original viewport captures, 1440 × 1000, with no embedded metadata. The remaining images, diagnostic logs and rendered SVG checks stay in ignored artifacts. |
+| Local CI | In the separate quality venv, pip check exited 0 in 1.55 s, Ruff in 0.28 s and guarded collection in 15.28 s. The guard collected 1,350 tests. The full guarded run exited 0 in 70.44 s (pytest 69.03 s), with 1,350 passed, zero failures, zero skips and zero external attempts denied. The synthetic exploratory self-test exited 0 in 15.55 s, with 28 passed. |
+| Retained evidence | This phase changed documentation and approved images. 16-F supplied the Linux 1,350-test run, Linux real E5 results and 90.60% statement / 82.97% branch coverage on 131 production modules. Those measurements were not repeated here. Remote GitHub Actions for the accumulated changes remains pending. |
+
+## Screenshot record
+
+The 14 actual captures covered English Overview, Resume analysis, Skills & profile, Job preferences, Job matches, expanded evidence, Skill gap analysis, System status, Turkish Methodology, Turkish Overview, Turkish results, a 390-pixel mobile result view, the OCR warning and stale results. The four public-facing selections are [Overview](assets/demo/overview.png), [confirmed skills](assets/demo/skills.png), [detailed evidence](assets/demo/evidence.png) and [Turkish results](assets/demo/matches-tr.png). The job titles and fixture inputs were fictional. No screenshot contains an operational database record or a real candidate. The original 16-D captures remain separate.
+
+## Integrity and privacy
+
+The original normalized manifest digest is `019ddf6cf420a5042e01ec177b760a5172700a311812475e3f682790ef4f45e0`. The revised raw manifest digest is `cb10ef8db5efd5c1c6958b9a84a0c1bd7cf8488bd12d833bfe990c9ec496ce38`. The published raw result digest is `f8332ce76f51a97ac1e47a63db9d24382faad14f97ba414e43bcf39ab543882f`. The preserved interpreter ran the four original verification commands before edits. Opening wall times were 30.86, 4.62, 20.67 and 18.80 s in original, revised, result and relocated-resource order. Closing times for the same four commands were 9.23, 8.72, 27.09 and 18.72 s. All eight invocations exited 0. The checks compare all 310 preserved tracked files, both 22-file model trees, both private input/result inventories (8/40 files), lexical assets and the active ranking configuration. See [historical reproduction](HISTORICAL_REPRODUCIBILITY.md).
+
+The review covered tracked and proposed files, the accumulated diff, synthetic fixtures, workflows, constraints, documentation and selected image metadata. Recognized credential patterns and restricted binary/data paths were absent. Contact-like literals in changed tests are synthetic rejection/URL fixtures. Five pre-existing personal path occurrences were removed from historical documentation while retaining its experimental claims. One pre-existing owner-specific path remains in the frozen exploratory input module. Preserve the authenticated historical checkout. Before public distribution the owner must review that disclosure and the repository history or prepare a separately reviewed public export. Current-tree scanning cannot certify all past Git objects.
+
+## Owner decisions and limits
+
+- **Academic delivery.** Review the English landing page, methodology, screenshots, bilingual guide and scientific qualifications. Independent labels, agreement, unbiased cross-language overlap assessment and hiring outcomes remain open. Rehearse on the actual presentation machine if it differs.
+- **Repository publication.** Choose a project license and confirm rights for the source and documentation images. Review third-party library obligations and the pinned model terms, keep unresolved CV data and private evaluation material out of the distribution, and retain Jobicy attribution and original links. Keep unauthorized boards disabled. Review changed files explicitly before staging.
+- **Operations.** Complete an independent physical backup and verify restoration. Keep caches local to the runtime. H04 native parser isolation, H07 sustained throughput, long-running private memory, B12 migration, access controls and deployment-specific governance remain open. [Release boundaries](FINAL_RELEASE_READINESS.md)
+- **Version control.** Opening state was feature/final-hardening at 3e48f2c747c0c062d17e5403a465f6d13bf223ae with 26 modified tracked files, 27 individually counted untracked files and an empty index. The owner decides staging, commit, push and remote CI. This handover performs none of those publication actions.
+
+## Working-tree handover
+
+The closing working tree contains 32 modified tracked files and 36 individually counted untracked files across 16-A through 16-G, with the opening HEAD and an empty index. The Git whitespace check and staged-diff gate passed. Python tokenization found zero comment tokens on added lines. All local Markdown targets and referenced headings checked successfully, and the four selected PNG files matched their captured bytes. No application source, dependency, model or test was changed in 16-G.
+
+Suggested commit message: `Finalize local academic delivery and validate hardening`. Suggested pull request title: `CareerMatch AI: final hardening and academic handover`.

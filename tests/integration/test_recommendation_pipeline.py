@@ -1,10 +1,15 @@
 import asyncio
+import gc
+import json
+import weakref
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from uuid import UUID
 
+import httpx
 import pytest
 
+from careermatch.matching import TfidfBaseline, save_baseline
 from careermatch.matching.embeddings import SemanticEncoder
 from careermatch.matching.embeddings.exceptions import EmbeddingError, EmbeddingErrorCode
 from careermatch.matching.hybrid import HybridRanker
@@ -201,7 +206,16 @@ def test_timeout_fallback(setup, profile, fresh):
         assert bool(result.recommendations) == fresh
 
 
-def test_concurrent_sessions_and_privacy(setup, caplog):
+def test_concurrent_sessions_and_privacy(setup, caplog, monkeypatch):
+    messages = []
+    send = httpx.MockTransport.handle_async_request
+
+    async def capture(transport, request):
+        assert request.method == "GET" and not request.content
+        messages.append((str(request.url), tuple(request.headers.items()), request.content))
+        return await send(transport, request)
+
+    monkeypatch.setattr(httpx.MockTransport, "handle_async_request", capture)
     sentinels = (
         "SentinelPersonViolet",
         "violet@example.test",
@@ -213,11 +227,12 @@ def test_concurrent_sessions_and_privacy(setup, caplog):
     requests = []
     with setup(capture=requests) as (service, _):
         engine = CandidateService()
-        alpha = engine.analyze_resume(
-            *resume(text="Python FastAPI SQL. " + " ".join(sentinels[:4]))
-        )
+        first_bytes, first_name = resume(text="Python FastAPI SQL. " + " ".join(sentinels[:4]))
+        alpha = engine.analyze_resume(first_bytes, "VioletFile-" + first_name)
         a = alpha.profile.model_copy(update={"profile_id": UUID(sentinels[4])})
-        b = engine.analyze_resume(*resume("tr", "Docker ve Kubernetes kullandım.")).profile
+        second_marker = "SentinelSecondQuartz"
+        second_document = resume("tr", f"{second_marker} Docker ve Kubernetes kullandım.")
+        b = engine.analyze_resume(second_document[0], "QuartzFile-" + second_document[1]).profile
         pa = SearchPreferences(
             selected_roles=("Backend Developer",),
             additional_confirmed_skills=("Python",),
@@ -227,14 +242,15 @@ def test_concurrent_sessions_and_privacy(setup, caplog):
         initial = service.recommend(a, pa, RecommendationOptions(mode="live_if_due"))
         service.resources.reset()
 
-        async def both():
+        async def both(first_profile, second_profile):
             with pytest.raises(RuntimeError, match="recommend_async"):
-                service.recommend(a, pa)
+                service.recommend(first_profile, pa)
             return await asyncio.gather(
-                service.recommend_async(a, pa), service.recommend_async(b, pb)
+                service.recommend_async(first_profile, pa),
+                service.recommend_async(second_profile, pb),
             )
 
-        left, right = asyncio.run(both())
+        left, right = asyncio.run(both(a, b))
         assert initial.status == left.status == right.status == "success"
         assert sum(r.counts["encoder_initializations"] for r in (left, right)) == 1
         assert left.recommendations == initial.recommendations
@@ -249,9 +265,19 @@ def test_concurrent_sessions_and_privacy(setup, caplog):
                 ).fetchone()[0]
                 == 0
             )
-        public = str(requests) + left.model_dump_json() + right.model_dump_json() + caplog.text
+        assert messages and len(messages) == len(requests)
+        for raw in (first_bytes, second_document[0]):
+            assert raw.hex().upper() not in saved
+        public = str(messages) + left.model_dump_json() + right.model_dump_json() + caplog.text
+        assert all(name not in public + saved for name in ("VioletFile-", "QuartzFile-"))
         assert all(s not in public + saved + repr(vars(service.resources)) for s in sentinels)
+        assert second_marker not in public + saved + repr(vars(service.resources))
+        assert all(term not in str(requests).lower() for term in ("python", "docker", "backend"))
         assert requests and not left.sync.attempts and not right.sync.attempts
+        candidates = (weakref.ref(a), weakref.ref(b))
+        del a, b, alpha
+        gc.collect()
+        assert all(ref() is None for ref in candidates)
 
 
 def test_explicit_top_k_above_implicit_filter_default(setup, profile):
@@ -369,3 +395,149 @@ def test_demo_and_live_storage_cannot_mix(tmp_path):
         ModelResources(repo, demo_backend=SyntheticBackend())
     with pytest.raises(ValueError):
         repo.list_jobs()
+
+
+def test_training_only_cold_start(setup, profile, tmp_path, monkeypatch):
+    from pathlib import Path
+
+    import careermatch.matching.corpus as corpus
+    import careermatch.matching.evaluation as evaluation
+    from careermatch.services import resources
+
+    training = tmp_path / "training.json"
+    training.write_bytes(corpus.TRAINING_FILE.read_bytes())
+    monkeypatch.setattr(corpus, "TRAINING_FILE", training)
+    monkeypatch.setattr(evaluation, "load_evaluation_fixtures", pytest.fail)
+    read = Path.read_text
+
+    def without_evaluation(path, *args, **kwargs):
+        if path.name == "evaluation.json":
+            raise FileNotFoundError("Synthetic training-only installation")
+        return read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", without_evaluation)
+    monkeypatch.setattr(resources, "DEFAULT_ARTIFACT_ROOT", tmp_path)
+    with setup() as (service, _):
+        result = service.recommend(profile, PREFS, SYNC)
+        assert result.status == "success"
+        assert result.counts["tfidf_fits"] == 1
+        assert result.model_ids["tfidf"] == resources.BASELINE_ID
+
+
+@pytest.mark.parametrize(
+    ("fault", "code"),
+    [
+        ("absent", "INVALID_TRAINING_CORPUS"),
+        ("malformed", "INVALID_TRAINING_CORPUS"),
+        ("changed", "INVALID_TRAINING_CORPUS"),
+        ("duplicate", "INVALID_TRAINING_CORPUS"),
+        ("invalid_entry", "INVALID_TRAINING_CORPUS"),
+        ("wrong_split", "INVALID_TRAINING_CORPUS"),
+        ("artifact", "INVALID_TFIDF_ARTIFACT"),
+        ("wrong_model", "INVALID_TFIDF_ARTIFACT"),
+        ("wrong_corpus", "INVALID_TRAINING_CORPUS"),
+        ("runtime", "INCOMPATIBLE_TFIDF_ARTIFACT"),
+    ],
+)
+def test_lexical_integrity_failure_and_retry(setup, profile, tmp_path, monkeypatch, fault, code):
+    from careermatch.matching import corpus, tfidf_baseline
+    from careermatch.services import resources
+
+    approved = corpus.load_approved_training_corpus()
+    contents = corpus.TRAINING_FILE.read_bytes()
+    training = tmp_path / "training.json"
+    artifact = tmp_path / (resources.BASELINE_ID + ".json")
+    monkeypatch.setattr(corpus, "TRAINING_FILE", training)
+    monkeypatch.setattr(resources, "DEFAULT_ARTIFACT_ROOT", tmp_path)
+    payload = json.loads(contents)
+    if fault == "changed":
+        payload["documents"][0] += " synthetic change"
+    elif fault == "duplicate":
+        payload["documents"].append(payload["documents"][0])
+    elif fault == "invalid_entry":
+        payload["documents"][0] = None
+    elif fault == "wrong_split":
+        payload["split"] = "test"
+    if fault != "absent":
+        training.write_bytes(contents)
+    if fault in {"changed", "duplicate", "invalid_entry", "wrong_split"}:
+        training.write_text(json.dumps(payload), encoding="utf-8")
+    elif fault == "malformed":
+        training.write_bytes(b"{")
+    elif fault == "artifact":
+        artifact.write_bytes(b"{")
+    elif fault in {"wrong_model", "wrong_corpus"}:
+        if fault == "wrong_corpus":
+            approved = approved.model_copy(update={"documents": ("test document",)})
+        model = TfidfBaseline({"ngram_range": (1, 1)}).fit(approved)
+        save_baseline(model, root=tmp_path).rename(artifact)
+
+    with setup() as (service, _):
+        with monkeypatch.context() as patch:
+            if fault == "runtime":
+                patch.setattr(tfidf_baseline, "version", lambda name: "0.0.0")
+            failed = service.recommend(profile, PREFS, SYNC)
+        assert failed.status == "model_unavailable" and not failed.recommendations
+        assert code in failed.warnings
+        if artifact.exists():
+            if fault == "artifact":
+                assert artifact.read_bytes() == b"{"
+            assert failed.counts["tfidf_fits"] == 0
+            artifact.unlink()
+        training.write_bytes(contents)
+        recovered = service.recommend(profile, PREFS)
+        assert recovered.status == "success"
+        assert recovered.model_ids["tfidf"] == resources.BASELINE_ID
+
+
+@pytest.mark.parametrize("language", ["en", "tr"])
+def test_approved_loaded_and_fitted_rankings(setup, tmp_path, monkeypatch, language):
+    from careermatch.matching import corpus
+    from careermatch.services import resources
+
+    monkeypatch.setattr(resources, "DEFAULT_ARTIFACT_ROOT", tmp_path)
+    candidate = CandidateService().analyze_resume(*resume(language), language=language).profile
+    with setup() as (service, _):
+        first = service.recommend(candidate, PREFS, SYNC.model_copy(update={"language": language}))
+        assert first.status == "success" and first.counts["tfidf_fits"] == 1
+        baseline = service.resources.ranker(language, {}, {}, {}).baseline
+        save_baseline(baseline, root=tmp_path)
+        service.resources.reset()
+        monkeypatch.setattr(corpus, "TRAINING_FILE", tmp_path / "absent.json")
+        local = SYNC.model_copy(update={"mode": "local", "language": language})
+        loaded = service.recommend(candidate, PREFS, local)
+        assert loaded.status == "success" and loaded.counts["tfidf_fits"] == 0
+        assert loaded.model_ids == first.model_ids
+        assert loaded.recommendations == first.recommendations
+
+
+def test_concurrent_profiles_share_only_compatible_job_vectors(setup, profile):
+    with setup() as (service, _):
+        initial = service.recommend(profile, PREFS, SYNC)
+        other = RecommendationService(
+            service.repo,
+            resources=ModelResources(
+                service.repo, profile="experimental-1.1.0", demo_backend=SyntheticBackend()
+            ),
+        )
+        second = CandidateService().analyze_resume(*resume("tr"), language="tr").profile
+
+        async def run():
+            return await asyncio.gather(
+                service.recommend_async(profile, PREFS, SYNC.model_copy(update={"mode": "local"})),
+                other.recommend_async(second, PREFS, {"language": "tr"}),
+            )
+
+        try:
+            left, right = asyncio.run(run())
+            assert left.status == right.status == "success"
+            assert left.recommendations == initial.recommendations
+            assert left.model_ids["matching_profile"] == "legacy"
+            assert right.model_ids["matching_profile"] == "experimental-1.1.0"
+            identities = {row.identity for row in initial.recommendations}
+            assert identities == {row.identity for row in right.recommendations}
+            assert left.cache.hits == right.cache.hits == len(identities)
+            assert left.model_ids["semantic"] == right.model_ids["semantic"]
+            assert left.counts["candidate_encodings"] == right.counts["candidate_encodings"] == 1
+        finally:
+            other.close()

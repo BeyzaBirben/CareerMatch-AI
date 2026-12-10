@@ -326,7 +326,7 @@ filtreleri aktarılmalıdır. Bu görevde sorgu planlama başlatılmadı.
 
 ## 17. Gerçek sonuçlar ve değişen dosyalar
 
-Çalıştırma ortamı: Python 3.11.9. Interpreter: `C:\Users\Beyza\Desktop\CareerMatch-AI\CareerMatch-AI\.venv\Scripts\python.exe`. Yeni bağımlılık kurulmadı.
+Çalıştırma ortamı: Python 3.11.9. Interpreter: `.venv/Scripts/python.exe`. Yeni bağımlılık kurulmadı.
 
 Taksonomi sürümü 1.0.0: 101 kanonik beceri, 211 eşleştirme adı (kanonik adlar dahil).
 

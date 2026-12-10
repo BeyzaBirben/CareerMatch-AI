@@ -42,17 +42,27 @@ def number(value: float | None, t) -> str:
     return t("unknown_value") if value is None else f"{value:.4f}"
 
 
-def visible(flow: Workflow, source: str, t) -> bool:
-    if not flow.result or not flow.result.recommendations:
-        return False
+@st.fragment(run_every=15)
+def check_visible_result(flow: Workflow, source: str) -> None:
+    if flow is not st.session_state.flow or st.session_state.page not in ("matches", "gaps"):
+        return
     try:
         current = current_snapshot(flow, ranking_service(source))
     except (OSError, ValueError):
         current = False
     if not current:
         flow.expired = True
+        st.rerun()
+
+
+def visible(flow: Workflow, source: str, t) -> bool:
+    if not flow.expired:
+        check_visible_result(flow, source)
+    if flow.expired:
         st.warning(t("historical"))
-    return current
+        return False
+    st.caption(t("passive_note"))
+    return True
 
 
 def sync_label(outcome: str, demo: bool, t) -> str:
@@ -97,6 +107,7 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
         if item.evidence.ranking_basis == "retrieval_only":
             st.warning(t("retrieval_only"))
         st.text(t(item.evidence.requirement_evidence))
+        st.caption(t("weight_note"))
         geo = t(item.geography.status) if item.geography else t("unknown_value")
         work = t("remote_mode" if item.work_mode == "remote" else item.work_mode)
         employment = (
@@ -126,7 +137,10 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
                     for k, v in item.components.model_dump().items()
                 ]
             )
-            st.caption(t("weight_note"))
+            effective = item.quality.effective_weights.model_dump()
+            st.caption(t("effective") + " · " + " / ".join(
+                f"{t(k)} {number(v, t)}" for k, v in effective.items()
+            ))
             for key, years in (
                 ("years", flow.options.years_experience),
                 ("minimum", item.requirements.minimum_years),
@@ -147,6 +161,8 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
                 "missing_preferred",
             ):
                 st.text(f"{t(key)} · {', '.join(getattr(item.skills, key)) or t('none_observed')}")
+            if item.skills.satisfied_alternatives:
+                st.text(f"{t('alternatives')} · {', '.join(item.skills.satisfied_alternatives)}")
             st.caption(f"{t('explanation')} · {flow.options.language.upper()}")
             st.text(item.explanation)
             st.caption(t("codes"))
@@ -183,6 +199,9 @@ def matches_page(flow: Workflow, source: str, t) -> None:
     st.caption(f"{t('snapshot')} · {moment(flow.generated, t)}")
     if result.status != "success":
         st.warning(t(result.status if result.status in TEXT else "internal_error"))
+    for warning in result.warnings:
+        if warning in TEXT:
+            st.warning(t(warning))
     if result.sync.outcome in ("deferred", "already_running", "failed", "rate_limited"):
         st.info(
             t(
@@ -235,7 +254,15 @@ def gaps(items):
             continue
         assessed += 1
         for key, tally in counts.items():
-            tally.update(set(getattr(item.skills, key)))
+            names = set(getattr(item.skills, key))
+            if key.startswith("matched_") and names and item.skills.satisfied_alternatives:
+                category = key.removeprefix("matched_")
+                names = {
+                    " / ".join(unit.skills)
+                    for unit in item.requirements.units
+                    if unit.category == category and names.intersection(unit.skills)
+                }
+            tally.update(names)
     return assessed, counts
 
 
@@ -249,6 +276,7 @@ def gap_page(flow: Workflow, source: str, t) -> None:
     items = flow.result.recommendations
     n, counts = gaps(items)
     st.write(t("coverage", n=n, total=len(items)))
+    st.caption(t("gap_note"))
     summary([(t("returned"), len(items)), (t("assessed"), n), (t("unassessed"), len(items) - n)])
     if not n:
         st.info(t("no_assessment"))
@@ -292,6 +320,8 @@ def source_status(source: str, t) -> None:
 
 def status_page(flow: Workflow, source: str, t) -> None:
     st.title(t("status"))
+    st.subheader(t("application"))
+    st.text(t(flow.stage))
     try:
         service = ranking_service(source)
         if not service.repo.db.path.is_file():
@@ -341,6 +371,9 @@ def status_page(flow: Workflow, source: str, t) -> None:
             st.text(f"{t(key)} · {state.get(key) or t('unavailable')}")
     with st.container(border=True):
         st.subheader(t("resources"))
+        st.text(f"{t('active_profile')} · {service.resources.profile}")
+        if flow.result and flow.result.status == "model_unavailable":
+            st.warning(t("latest_model_failure"))
         st.text(MODEL_NAME if source != "test" else t("test"))
         present = (MODEL_ROOT / MODEL_REVISION / "model.safetensors").is_file()
         st.text(f"{t('installed')} · {t('yes' if present else 'no')}")

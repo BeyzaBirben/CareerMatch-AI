@@ -45,6 +45,8 @@ class CandidateService:
                 if code == "NO_EXTRACTABLE_TEXT"
                 else "invalid_resume",
                 message="Belge okunamadı." if language == "tr" else "Unable to read the resume.",
-                warnings=(code,),
+                warnings=(code, *(w.value for w in exc.warnings))
+                if isinstance(exc, ResumeParsingError)
+                else (code,),
                 seconds={"analysis": perf_counter() - start},
             )

@@ -10,6 +10,7 @@ from careermatch.services import RecommendationOptions, RecommendationResult, Re
 class Workflow:
     generation: int = 0
     upload: tuple[bytes, str] | None = None
+    upload_too_large: bool = False
     analysis: ResumeAnalysis | None = None
     edits: dict = field(default_factory=dict)
     preferences: SearchPreferences | None = None
@@ -75,6 +76,8 @@ class Workflow:
             return "matches" if self.result.recommendations else "empty"
         if self.preferences:
             return "prepared"
-        if self.analysis and self.analysis.profile:
-            return "review"
+        if self.analysis:
+            return "review" if self.analysis.profile else "replace_resume"
+        if self.upload_too_large:
+            return "replace_resume"
         return "uploaded" if self.upload else "no_resume"

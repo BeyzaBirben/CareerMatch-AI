@@ -122,3 +122,10 @@ Metin tabanlı belgeler desteklenir. OCR kapsam dışındadır. Streamlit'in yer
 ## Task 15 evaluation context
 
 The web application continues to use the legacy service profile. The [development study](FINAL_MODEL_EVALUATION.md) records the experimental model and independent review status.
+
+
+## Task 16-D frontend validation
+
+Image-only resumes carry the parser's OCR warning through the service to the upload page. Connected Matches and Skill gap pages check the saved local snapshot every 15 seconds. Invalidating a snapshot preserves the candidate and confirmed preferences. The user explicitly requests a new ranking. Methodology now reports the frozen exploratory aggregates and their review limitations.
+
+The [frontend validation](FINAL_FRONTEND_UX_VALIDATION.md) and [Chrome verification record](FINAL_BROWSER_TEST_RESULTS.md) describe the current eight-page workflow, controlled clock, browser commands and ignored final screenshot directory. Earlier screenshot counts and commands above refer to the Task 14 run.

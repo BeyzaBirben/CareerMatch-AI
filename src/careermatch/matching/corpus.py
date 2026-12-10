@@ -1,5 +1,6 @@
 import hashlib
 import json
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
@@ -9,6 +10,9 @@ from careermatch.contracts.base import ContractModel
 from careermatch.matching.exceptions import MatchingError, MatchingErrorCode
 from careermatch.matching.models import CorpusMetadata, MatchingLimits
 from careermatch.matching.preprocessing import prepare_text
+
+TRAINING_FILE = Path(__file__).resolve().parents[3] / "tests/fixtures/tfidf/training.json"
+TRAINING_FILE_SHA256 = "8445a4d943f6c5587393665e4e3aa8f15f7457ef1fec88fca1671402f7b6846e"
 
 
 class TrainingCorpus(ContractModel):
@@ -24,6 +28,24 @@ class TrainingCorpus(ContractModel):
         if value is not True:
             raise PydanticCustomError("corpus_approval", "Explicit corpus approval is required.")
         return True
+
+
+def load_approved_training_corpus() -> TrainingCorpus:
+    try:
+        with TRAINING_FILE.open("rb") as stream:
+            data = stream.read(512 * 1024 + 1)
+        if hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() != TRAINING_FILE_SHA256:
+            raise MatchingError(MatchingErrorCode.INVALID_CORPUS)
+        payload = json.loads(data)
+        return TrainingCorpus(
+            corpus_id="synthetic_tfidf_v1",
+            source="synthetic",
+            split=payload["split"],
+            approved=payload["synthetic_only"],
+            documents=payload["documents"],
+        )
+    except (OSError, ValueError, KeyError, TypeError):
+        raise MatchingError(MatchingErrorCode.INVALID_CORPUS) from None
 
 
 def validated_texts(

@@ -1,187 +1,89 @@
 # CareerMatch AI
 
-Türkçe ve İngilizce CV'leri iş ilanlarıyla açıklanabilir biçimde eşleştirmeyi
-hedefleyen Python projesi.
+CareerMatch AI helps a candidate explore jobs in English or Turkish. Upload a text-bearing CV, confirm which skills and roles to use, then inspect why an eligible posting appeared and which requirements have supporting evidence. The local academic prototype combines a Streamlit interface, PDF/DOCX parsing, sparse retrieval, pretrained multilingual embeddings and SQLite. The candidate controls the search.
 
-## Mevcut durum
+![English Overview with the two local demo entry points](docs/assets/demo/overview.png)
 
-Task 14 ile iki dilli Streamlit arayüzünde CV analizini, beceri ve rol onayını, Jobicy önerilerini ve ilan bazında kanıtları inceleyebilirsiniz. Yerel E5 ile çevrimdışı demo da aynı iş akışını kullanır. [Arayüz, ölçümler ve kullanım kılavuzu](docs/STREAMLIT_UI.md)
+## What problem does it address?
 
-Task 13 ile CV analizi ve onaylı tercihlerden öneri üretimi iki ayrı servis çağrısıdır. Varsayılan çağrı yerel ilanları sıralar. `python scripts/check_recommendations.py --demo` sentetik PDF ile bütün akışı çalıştırır. [Öneri servisi, gerçek sonuçlar ve entegrasyon](docs/RECOMMENDATION_SERVICE.md)
+A keyword search can miss a related job described in another language. Semantic similarity alone can rank a posting highly even when the text provides little evidence about a specific requirement. CareerMatch retrieves with both approaches, checks freshness and permissions, then shows the relative score alongside its available evidence. Its research question is whether structured matching improves ranking on a shared, fully judged pool. Its engineering objective is to make the result inspectable without sending the CV to an inference service.
 
-Task 12 ile Jobicy ilanları yerel SQLite deposunda saklanır. Hibrit sıralama aynı ilan ve model için doğrulanmış E5 vektörünü yeniden kullanabilir. Yeni senkronizasyon hedefi dört saat, geçiş başlangıçları arasındaki asgari süre bir saattir. Aktiflik son Jobicy onayından altı saat sonra dolar. Geçiş, bir sonraki hedefe kadar dolacak onayları ortak istek bütçesiyle varsayılan olarak en fazla üç adet 100 kimliklik pakette yeniler. Lever ve Greenhouse panolarının izinleri açık bekliyor. [İlan deposu](docs/JOB_STORAGE.md) · [Embedding önbelleği](docs/EMBEDDING_CACHE.md)
+```mermaid
+flowchart LR
+  CV[PDF or DOCX] --> A[Local analysis]
+  A --> C[Candidate confirms skills and preferences]
+  C --> H[Hybrid ranker]
+  J[Authorized or synthetic jobs] --> S[Fresh eligible SQLite pool]
+  S --> H
+  H --> E[Ranked jobs with evidence and gaps]
+```
 
-Başlangıç sayfası API anahtarı, veri seti ve model indirmesi gerektirmez.
+TF-IDF and multilingual E5 rank the same eligible jobs. Weighted reciprocal rank fusion combines their ranks. The production `legacy` profile combines retrieval, skill, experience and role evidence. Each card reports which components were available. Job vectors can persist across requests. Candidate uploads and candidate vectors stay outside the job database. [AI methodology](docs/AI_METHODOLOGY.md) · [System architecture](docs/ARCHITECTURE.md)
 
-## Kurulum
+![Confirmed skills for a fictional English candidate](docs/assets/demo/skills.png)
 
-Python 3.11 kurulu olmalıdır. Depo kökünde Windows PowerShell ile:
+![Expanded job evidence showing retrieval scores and effective weights](docs/assets/demo/evidence.png)
+
+![Turkish results page showing relative score and available evidence](docs/assets/demo/matches-tr.png)
+
+## Run locally
+
+Start in a checkout containing the final hardening changes. Use Python 3.11 and a fresh virtual environment. On Windows PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline,evaluation]"
-Copy-Item .env.example .env
+.\.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple pip==26.3 setuptools==84.2.1 wheel
+python -m pip install -c constraints/lexical.txt -e ".[dev,baseline,evaluation]"
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-`.env` isteğe bağlıdır. Lever ve Greenhouse pano denetimi API anahtarı gerektirmez.
-CI ve tam test paketi `evaluation` grubunu kullanır. Rapor entegrasyon testleri toplanırken Matplotlib yüklenir ve grafikler başsız `Agg` arka ucuyla üretilir.
-Sanal ortamı etkinleştirmek zorunlu değildir; komutlar doğrudan ortamın Python'unu kullanır.
+On Linux, create the environment with `python3.11 -m venv .venv` and activate it with `. .venv/bin/activate`. Overview opens without model files. For a quick command-line demonstration using a deterministic test encoder, run `python scripts/check_recommendations.py --demo --verify-equivalence`.
 
-## Çalıştırma
+For **real CPU inference**, create a separate Python 3.11 environment, activate it, repeat the bootstrap command, then run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
+python -m pip install -c constraints/windows-cpu-py311.txt -e ".[baseline,embeddings]"
+python -m pip check
+python scripts/download_embedding_model.py
+python scripts/smoke_embedding_model.py
+python scripts/check_recommendations.py --demo --real-model --language tr --verify-equivalence
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Tarayıcıda `http://localhost:8501` adresini açın. Durdurmak için terminalde
-`Ctrl+C` kullanın.
+The explicit acquisition step obtains the reviewed E5 revision. In the browser select **Explore offline demo** for fictional postings and local E5. The repository includes synthetic training inputs. Acquisition of private research material is unnecessary. [Operator guide and troubleshooting](docs/SETUP.md) · [Six-minute bilingual demonstration](docs/DEMO_GUIDE.md)
 
-## Doğrulama
+## What the evaluation showed
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m ruff check .
-```
+In the frozen exploratory study, 12 fictional candidate families ranked the same 20 jobs. Weighted RRF had the highest observed family-macro NDCG@5 (0.825296), followed by E5 (0.818807) and legacy (0.799853). Two experimental hybrids led on development data but fell below legacy here. The best exact requirement-group F1 was about 0.2326. All 335 reference decisions received AI-assisted review and zero received completed human review. The study supports comparison on this pool. Hiring outcomes and agreement with independent human reviewers remain unmeasured. [Six-method results, language directions and uncertainty](docs/ACADEMIC_EVALUATION_SUMMARY.md) · [Model decision](docs/FINAL_MODEL_DECISION.md)
 
-CI, Python 3.11 üzerinde aynı kontrolleri API anahtarı ve model olmadan çalıştırır.
-Streamlit AppTest iki dilde gezinmeyi, CV yüklemeyi, sonuçları ve aday oturumlarını denetler.
+On the tested Windows CPU, the warm median for 20 jobs was 87.2 ms over 20 cached requests. Three initialized full recomputations had a median of 260.2 ms. At the 500-job selection ceiling, three warm requests had a median of 465 ms with Top-K 10. These are service timings. Browser startup, cold models and sustained concurrency have separate costs. [Performance measurements](docs/FINAL_PERFORMANCE_SCALABILITY.md)
 
-## Paketler
-
-Temel kurulum Streamlit, Pydantic, pydantic-settings, httpx, PyMuPDF,
-python-docx ve lxml içerir. Geliştirme araçları `dev` grubundadır.
-`pdf` extra adı uyumluluk için korunur; parser paketleri artık temel kuruluma dahildir.
-Sonraki görevler için `ml` ve `storage` grupları isteğe bağlıdır.
-Paket kurulumu tek başına embedding modeli indirmez.
-
-## Dosya yapısı
+## Quality and privacy
 
 ```text
-app.py
-src/careermatch/
-  config.py
-  services/
-  providers/
-  storage/
-  evaluation/
-tests/
-  unit/
-  integration/
-  e2e/
-  fixtures/
-configs/
-scripts/
-docs/
-data/
-  samples/
-.github/workflows/ci.yml
+python -m pip check
+python -m ruff check .
+python -m scripts.run_offline_tests --collect-only -q
+python -m scripts.run_offline_tests -q
+python scripts/evaluate_exploratory.py self-test
 ```
 
-Mimari: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-Görev sonuçları: [docs/SETUP.md](docs/SETUP.md).
+The local lightweight suite has 1,350 tests. The 16-F Windows/Linux checks passed. Windows production-code coverage was 90.60% of statements and 82.97% of branches across 131 files. PDF/DOCX extraction uses PyMuPDF, python-docx and lxml. Pydantic validates contracts, HTTPX handles provider traffic, scikit-learn/SciPy implement lexical retrieval, and PyTorch with sentence-transformers runs E5 locally. [Current acceptance record](docs/FINAL_DELIVERY_CHECKLIST.md)
 
-## Veri ve gizli bilgiler
+Jobicy integration retains source attribution, link and status checks. Lever and Greenhouse require authorized boards. External availability should always be checked at the original listing. The original CV dataset has unresolved licensing and provenance and is excluded from delivery. The pinned E5 model card declares MIT. Dependency and provider terms apply separately. No project-level license was found. Public distribution requires an explicit owner decision. [Dataset review](docs/DATASET_LICENSE_REVIEW.md) · [Model review](docs/EMBEDDING_MODEL_REVIEW.md) · [Provider review](docs/JOBICY_API_REVIEW.md)
 
-`.env`, gerçek CV dosyaları, `data/raw/`, `data/processed/`, SQLite veritabanları
-ve `artifacts/` Git dışında tutulur. `data/samples/` yalnızca sentetik veya
-paylaşım izni doğrulanmış örnekler içindir.
+## Repository and reading guide
 
-CV veri setinin kullanım koşulları çözülmeyi bekliyor. Varsayılan sağlayıcı kataloğunda canlı erişim kapalı. TF-IDF ve hibrit değerlendirmede sentetik vakalar kullanılır.
+| Start here | Purpose |
+|---|---|
+| [User guide](docs/USER_GUIDE.md) and [demo guide](docs/DEMO_GUIDE.md) | Walk through the eight pages, safe recovery and two fictional candidates. |
+| [Project summary](docs/FINAL_PROJECT_SUMMARY.md) and [architecture](docs/ARCHITECTURE.md) | Engineering contribution, source inventory, data flow, limitations and future work. |
+| [Methodology](docs/AI_METHODOLOGY.md) and [academic evaluation](docs/ACADEMIC_EVALUATION_SUMMARY.md) | Formulas, model selection and limits of the synthetic evidence. |
+| [Setup](docs/SETUP.md), [CI and reproducibility](docs/FINAL_REPRODUCIBILITY_CI.md) and [dependency security](docs/FINAL_DEPENDENCY_SECURITY.md) | Install, test, distinguish runtime identities and reproduce historical verification. |
+| [Release readiness](docs/FINAL_RELEASE_READINESS.md) and [delivery checklist](docs/FINAL_DELIVERY_CHECKLIST.md) | Local acceptance, public-deployment blockers and owner decisions. |
 
-## Görev 02 — Dataset denetimi
+`app.py` launches the UI. `src/careermatch/` contains application packages, `configs/` contains shareable policies, `constraints/` pins reviewed runtime components, `scripts/` contains explicit acquisition, demonstration and evaluation entry points, and `tests/fixtures/` contains public synthetic fixtures. Local weights, job databases, raw research results and browser traces stay outside Git.
 
-Ayrı CSV yükleme, toplu kalite denetimi, sınırlı embedding incelemesi ve opsiyonel
-indirme CLI'si eklendi. Tam veri lisansı/kökeni çözümlenmediği için indirme yapılmadı.
-Sentetik testler gerçek veri bulgusu değildir.
-
-- [Denetim raporu](docs/DATASET_AUDIT.md)
-- [Lisans incelemesi](docs/DATASET_LICENSE_REVIEW.md)
-- [Kullanım politikası](docs/DATASET_USAGE_POLICY.md)
-- [Komutlar ve yeniden üretim](docs/DATASET_AUDIT_COMMANDS.md)
-
-Gerçek veriyi indirmek için opsiyonel `data` grubu tanımlıdır; ağsız testler bunu
-gerektirmez. Varsayılan inceleme belgesi indirmeyi engeller. Bu aşama model eğitmez.
-
-## Görev 04 — PDF/DOCX CV okuma
-
-`careermatch.parsing.parse_resume` belgeyi bellekte normalize metne dönüştürür.
-Boyut, dosya türü, PDF sayfa ve DOCX ZIP/XML kaynak sınırları uygulanır.
-`create_candidate_profile` metni ve uyarıları mevcut CandidateProfile'e aktarır;
-beceri, deneyim veya rol tahmin etmez. Task 14 arayüzü bu ayrıştırıcıyı kullanır. Görüntü tabanlı belgeler için OCR desteği yoktur.
-
-Mevcut sanal ortamı güncellemek için `python -m pip install -e ".[dev,baseline]"` kullanın.
-API ve güvenlik sınırları: [docs/CV_PARSING.md](docs/CV_PARSING.md).
-
-## Görev 07 — TF-IDF eşleştirme
-
-`careermatch.matching` mevcut CandidateProfile ve CanonicalJob sözleşmeleriyle
-eğitim-only TF-IDF/kosinüs sıralaması sağlar. EN/TR metin, teknik terimler,
-Top-K, kontrollü sözcüksel açıklama ve isteğe bağlı JSON artifact desteği vardır.
-`baseline` extra NumPy, SciPy ve scikit-learn içerir; `ml` grubunu kurmak gerekmez.
-Streamlit arayüzü sözcüksel sıralamaya Task 13 öneri servisi üzerinden erişir.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/evaluate_tfidf.py
-```
-
-Komut yalnızca ayrı sentetik eğitim/test fixture'larını kullanır ve Git dışında
-değerlendirme raporu üretir. Mevcut raporu ezmez; tekrar için yeni --output seçin.
-Tasarım, gerçek metrikler, ölçülen sınırlar ve kullanım:
-[docs/TFIDF_BASELINE.md](docs/TFIDF_BASELINE.md).
-
-## Görev 08 — Yerel semantik eşleştirme
-
-`careermatch.matching.embeddings` frozen multilingual E5 Small ile EN/TR
-query/passage retrieval sağlar. Model kullanıcı CV'sini dış servise göndermez.
-Normal import, UI veya testler model indirmez; kurulum ve edinme açık adımlardır.
-Hafif TF-IDF kurulumu korunur. Semantik CPU kurulumu için:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,baseline,embeddings]"
-.\.venv\Scripts\python.exe scripts/download_embedding_model.py
-.\.venv\Scripts\python.exe scripts/smoke_embedding_model.py
-.\.venv\Scripts\python.exe scripts/evaluate_embeddings.py
-```
-
-Model ve raporlar Git dışında tutulur. Mevcut raporlar ezilmez; yeniden çalıştırma
-için yeni --output adı verin. Standart CI ağır ML paketleri gerektirmeyen fake
-backend testlerini çalıştırır; gerçek model için ayrı manuel workflow vardır.
-[Semantik kullanım ve gerçek ölçümler](docs/SEMANTIC_EMBEDDINGS.md),
-[model/lisans incelemesi](docs/EMBEDDING_MODEL_REVIEW.md),
-[TF-IDF karşılaştırması](docs/MODEL_COMPARISON.md).
-
-
-## Hibrit ilan sıralaması
-
-Task 09, mevcut TF-IDF ve yerel E5 sıralarını RRF ile birleştirir. Kullanıcının beceri onayları, ilan gereksinimleri, bilinen deneyim ve açık rol tercihi nihai puana ayrı bileşenler olarak girer. Her sonuçta bilgi kapsamı, beceri açıkları ve Türkçe veya İngilizce açıklama bulunur.
-
-- [HybridRanker kullanımı ve puanlama politikası](docs/HYBRID_RANKING.md)
-- [Gerçek E5 kıyası, ablasyonlar ve ölçülen gecikme](docs/HYBRID_EVALUATION.md)
-
-## Task 10 — Şirket ilan panoları
-
-Lever ve Greenhouse adaptörleri, izinli panolardan alınan ilanları geçici bellekte `CanonicalJob` kayıtlarına dönüştürür. Yerel filtreler ve mevcut hibrit sıralayıcı bu kayıtlarla çalışabilir. Jooble REST erişimi sağlanamadığı için şirket panosu API'leriyle devam edildi.
-
-- [Sağlayıcı kurulumu ve doğrulama komutları](docs/PUBLIC_JOB_PROVIDERS.md)
-- [Katalog, resmî API belgeleri ve izin durumu](docs/PUBLIC_JOB_API_REVIEW.md)
-
-## Task 11 — Jobicy canlı uzaktan ilan akışı
-
-Jobicy ilanları özgün kaynak bağlantısıyla alınır. Coğrafya, uzaktan çalışma ve ilan durumu yerelde doğrulanır. Onaylı E5 ve mevcut hibrit sıralayıcı ile canlı doğrulamada 20 aktif ilan işlendi.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/check_jobicy.py
-.\.venv\Scripts\python.exe scripts/smoke_jobicy_matching.py --live --preset turkey-tech --check-count 20
-```
-
-- [Entegrasyon ve ölçülen sonuçlar](docs/JOBICY_INTEGRATION.md)
-- [Resmî API ve adil kullanım incelemesi](docs/JOBICY_API_REVIEW.md)
-
-Güncel yol haritası Task 12 SQLite, önbellek ve ilan tazeliği, Task 13 öneri servisi, Task 14 Streamlit arayüzü, Task 15 model karşılaştırması ve keşifsel değerlendirme ve Task 16 son test, güvenlik ve teslimatı kapsar.
-
-## Task 15 model evaluation
-
-The production default is `legacy`. Both experimental profiles remain available for research. Weighted RRF achieved the highest exploratory NDCG@5 on a small AI-assisted synthetic population with no completed human review. [Final production decision](docs/FINAL_MODEL_DECISION.md) and [academic results and limitations](docs/ACADEMIC_EVALUATION_SUMMARY.md). See the [development findings and frozen selection](docs/FINAL_MODEL_EVALUATION.md), [offline commands](docs/EVALUATION_PROTOCOL.md) and [independent annotation guide](docs/EVALUATION_ANNOTATION_GUIDE.md).
-
-The [exploratory runner guide](docs/EXPLORATORY_EVALUATION_RUNNER.md) documents offline validation, the two frozen label variants and the separate scoring command.
+Priority future work includes independent human annotation, stronger contextual requirement extraction and resource-isolated parsing. Public or sustained multi-user deployment remains blocked.

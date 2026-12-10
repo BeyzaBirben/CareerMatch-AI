@@ -1,9 +1,10 @@
 from threading import RLock
 from time import perf_counter
 
+from careermatch.matching.corpus import load_approved_training_corpus
 from careermatch.matching.embeddings import SemanticEncoder
 from careermatch.matching.embeddings.backend import EmbeddingBackend
-from careermatch.matching.evaluation import load_evaluation_fixtures
+from careermatch.matching.exceptions import MatchingError, MatchingErrorCode
 from careermatch.matching.hybrid import HybridRanker
 from careermatch.matching.hybrid.config import HybridRankingConfig, Weights
 from careermatch.matching.persistence import DEFAULT_ARTIFACT_ROOT, load_baseline
@@ -13,6 +14,9 @@ from careermatch.storage.embedding_cache import SQLiteJobCache
 from careermatch.storage.repository import JobRepository
 
 BASELINE_ID = "16051c45f9c25ed8f900195b808411b2fde3e67f60c9a0c0ffcb542a2c0db821"
+
+CORPUS_ID = "a75a89cfed068e307cac311b733351faae07ad7ce559e2b9466286b14c463c4a"
+RESEARCH_WEIGHTS = Weights(retrieval=0.40, skills=0.40, experience=0.15, role=0.05)
 
 
 class ModelResources:
@@ -27,10 +31,12 @@ class ModelResources:
         if profile not in ("legacy", "experimental-1.1.0", "experimental-1.2.0"):
             raise ValueError("Unknown matching profile")
         self.profile = profile
-        if profile == "experimental-1.2.0" and weights is None:
-            weights = Weights(retrieval=0.40, skills=0.40, experience=0.15, role=0.05)
-        self.weights = Weights.model_validate(weights) if weights is not None else Weights()
-        if profile == "legacy" and self.weights != Weights():
+        selected = Weights() if profile == "legacy" else RESEARCH_WEIGHTS
+        self.weights = selected if weights is None else Weights.model_validate(weights)
+        self.weights_source = "named_default"
+        if weights is not None:
+            self.weights_source = "explicit_selected" if self.weights == selected else "custom"
+        if profile == "legacy" and self.weights != selected:
             raise ValueError("Legacy profile uses its reference weights")
         if demo_backend is not None and repo.db.config.mode != "demo":
             raise ValueError("Injected encoders require isolated demo storage.")
@@ -57,14 +63,20 @@ class ModelResources:
                 start = perf_counter()
                 path = DEFAULT_ARTIFACT_ROOT / (BASELINE_ID + ".json")
                 counts["tfidf_initializations"] += 1
-                if path.exists():
-                    baseline = load_baseline(path)
-                    if baseline.metadata.model_id != BASELINE_ID:
-                        raise ValueError("Incompatible lexical artifact.")
-                else:
-                    corpus, _, _ = load_evaluation_fixtures()
+                try:
+                    path.lstat()
+                except FileNotFoundError:
+                    corpus = load_approved_training_corpus()
                     counts["tfidf_fits"] += 1
                     baseline = TfidfBaseline().fit(corpus)
+                    mismatch = MatchingErrorCode.INCOMPATIBLE_VERSION
+                else:
+                    baseline = load_baseline(path, trusted_root=DEFAULT_ARTIFACT_ROOT)
+                    mismatch = MatchingErrorCode.INVALID_ARTIFACT
+                if baseline.metadata.corpus.fingerprint != CORPUS_ID:
+                    raise MatchingError(MatchingErrorCode.INVALID_CORPUS)
+                if baseline.metadata.model_id != BASELINE_ID:
+                    raise MatchingError(mismatch)
                 self._baseline = baseline
                 times["tfidf_initialization"] = perf_counter() - start
             if self._encoder is None:
@@ -90,6 +102,7 @@ class ModelResources:
                 )
             ids.update(
                 matching_profile=self.profile,
+                weights_source=self.weights_source,
                 tfidf=self._baseline.metadata.model_id,
                 corpus=self._baseline.metadata.corpus.fingerprint,
                 semantic=self._encoder.model_id,

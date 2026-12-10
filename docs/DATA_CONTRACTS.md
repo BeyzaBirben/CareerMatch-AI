@@ -323,7 +323,7 @@ yeterli kabul edilmemiş, ek hata arındırma uygulanmıştır.
 
 Ortam: Python 3.11.9, Pydantic 2.14.3, pytest 9.2.0, Ruff 0.17.5.
 
-Kullanılan interpreter: `C:\Users\Beyza\Desktop\CareerMatch-AI\CareerMatch-AI\.venv\Scripts\python.exe`.
+Kullanılan interpreter: `.venv/Scripts/python.exe`.
 
 Komut: `python -m pytest -q`; çıkış: 0.
 
