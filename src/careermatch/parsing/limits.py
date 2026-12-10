@@ -1,6 +1,7 @@
 import math
 from dataclasses import dataclass, fields
 
+from careermatch.config import DEFAULT_UPLOAD_MIB, MAX_PARSER_UPLOAD_MIB
 from careermatch.parsing.exceptions import ParseErrorCode, UploadValidationError
 
 MIB = 1024 * 1024
@@ -8,7 +9,7 @@ MIB = 1024 * 1024
 
 @dataclass(frozen=True)
 class ParsingLimits:
-    max_upload_bytes: int = 5 * MIB
+    max_upload_bytes: int = DEFAULT_UPLOAD_MIB * MIB
     max_pages: int = 30
     max_characters: int = 200_000
     max_pdf_objects: int = 20_000
@@ -23,7 +24,7 @@ class ParsingLimits:
 
     def __post_init__(self) -> None:
         upper_bounds = {
-            "max_upload_bytes": 20 * MIB,
+            "max_upload_bytes": MAX_PARSER_UPLOAD_MIB * MIB,
             "max_pages": 100,
             "max_characters": 2_000_000,
             "max_pdf_objects": 100_000,

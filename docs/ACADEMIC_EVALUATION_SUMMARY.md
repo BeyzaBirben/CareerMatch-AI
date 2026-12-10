@@ -2,6 +2,12 @@
 
 CareerMatch-AI asked whether skill-aware hybrid scoring improves CV-to-job ranking over lexical or semantic similarity and whether the system gives understandable results on newly retrieved jobs. The ranking answer depends on the population and the depth of the list. The service demonstrated that it can expose evidence for provider listings. User comprehension and recruitment effectiveness remain open questions. [Final production decision](FINAL_MODEL_DECISION.md)
 
+## Reading the measures
+
+Precision@K divides the number of binary-relevant jobs in the first K by K. Recall@K divides that count by all binary-relevant jobs for the family. Reciprocal rank is the inverse position of the first binary-relevant job, or zero when absent. MRR averages it over families. NDCG@K discounts graded gain with rank and divides by the ideal discounted gain for the same judgments. Sparse relevance limits even perfect-order precision. Directional results filter the same rankings by candidate and job language.
+
+For extraction, precision is the fraction of predicted groups that match the reference, recall is the fraction of reference groups found, and F1 is their harmonic mean. The unit is an exact requirement group. Role accuracy compares the predicted primary role with the reference title label. Experience measures distinguish interpretation kind from numerical evidence. Paired bootstrap intervals resample candidate families with the same draws for both methods. Their scope is sampling variation within this small synthetic population. The sensitivity comparison changes reference labels while keeping the predictions fixed.
+
 ## Historical baselines
 
 Tasks 07 and 08 used 24 TF-IDF training documents and ten shared synthetic evaluation cases. Some pools contained three or fewer jobs. Under the historical positive-grade convention, TF-IDF and E5 each returned P@3 of 0.533333 and R@3 of 0.900000. E5 improved MRR from 0.733333 to 0.850000 and NDCG@3 from 0.777522 to 0.863093. The historical hybrid scored 0.850000 and 0.861377 on the same two measures. [Shared baseline experiment](MODEL_COMPARISON.md)

@@ -50,3 +50,16 @@ data/local/
 *.sqlite3-shm
 *.sqlite3-journal
 *.sqlite3.bak
+.codex/
+graphify-out/
+coverage.xml
+coverage.json
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+exploratory-frozen-v1/
+exploratory-results-v1/
+CareerMatchPrivate/
+*.sqlite-journal
+*.db-journal

@@ -34,10 +34,16 @@ def test_api_key_is_redacted(monkeypatch: pytest.MonkeyPatch) -> None:
     assert "synthetic-test-key" not in settings.model_dump_json()
 
 
-@pytest.mark.parametrize("value", ["0", "-1", "invalid"])
+@pytest.mark.parametrize("value", ["0", "-1", "1.5", "21", "invalid"])
 def test_invalid_upload_limits_are_rejected(
     monkeypatch: pytest.MonkeyPatch, value: str
 ) -> None:
     monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", value)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize(("setting", "expected"), [("1", 1), ("5", 5), ("8", 5), ("20", 5)])
+def test_effective_upload_limit(monkeypatch, setting, expected):
+    monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", setting)
+    assert Settings(_env_file=None).effective_upload_mib == expected

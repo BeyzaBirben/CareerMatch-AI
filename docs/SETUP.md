@@ -1,4 +1,68 @@
-# Proje kurulumu
+# Local installation and operations
+
+Use a trusted checkout containing the final hardening changes. The normal application needs the repository configuration and synthetic lexical training fixture. Private evaluation inputs are required only for owner-side historical verification. Use a new Python 3.11 venv for each configuration. All commands below run from the checkout root.
+
+## Choose an environment
+
+On Windows run `py -3.11 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. On Linux run `python3.11 -m venv .venv` and `. .venv/bin/activate`. For the real model use a separate directory, for example .venv-cpu outside the checkout. Confirm the selected interpreter with `python -V` and `python -m pip --version`. Bootstrap each new environment:
+
+```text
+python -m pip install --index-url https://pypi.org/simple pip==26.3 setuptools==84.2.1 wheel
+```
+
+| Purpose | Install and verify |
+|---|---|
+| Core Overview and document analysis | `python -m pip install -e .`, then `python -m pip check`. Start Streamlit below. Overview needs neither provider synchronization nor model files. |
+| Lightweight development, synthetic reporting and rehearsals | `python -m pip install -c constraints/lexical.txt -e ".[dev,baseline,evaluation]"`. Run pip check, Ruff and the guarded suite. Use the test encoder for model-free demo results. |
+| Approved CPU recommendations | In the separate CPU venv run the four setup commands below. The approved Python patch on the demonstration machine was 3.11.9. Linux 3.11.18 has separate 16-F evidence. |
+| Historical verification | Use the restored historical interpreter, detached source and owner-controlled inputs. The current venv is for the application. |
+
+```text
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu
+python -m pip install -c constraints/windows-cpu-py311.txt -e ".[baseline,embeddings]"
+python -m pip check
+python scripts/download_embedding_model.py
+```
+
+Acquisition requires explicit network access to the reviewed public model revision. With approved assets available, run `python scripts/smoke_embedding_model.py`. The loader verifies the local files at startup. Run `python -m streamlit run app.py --server.address 127.0.0.1` and open the displayed loopback address. Choose the source explicitly. Each offline demo uses temporary job storage and mocked discovery.
+
+```text
+python scripts/check_recommendations.py --demo --verify-equivalence
+python scripts/check_recommendations.py --demo --real-model --verify-equivalence --language en
+python scripts/check_recommendations.py --demo --real-model --verify-equivalence --language tr
+```
+
+The first command works in the lightweight environment. The latter two require the real model. The approved lexical fallback prepares TF-IDF from the fixed training-only fixture and verifies its identity. It never needs a private candidate. These constraints pin identity-sensitive components. Fully resolved versions differ by platform. [Version inventory](FINAL_DEPENDENCY_SECURITY.md) · [Validated installation matrix](FINAL_REPRODUCIBILITY_CI.md)
+
+## Testing and historical verification
+
+In the lightweight venv run `python -m pip check`, `python -m ruff check .`, `python -m scripts.run_offline_tests --collect-only -q`, `python -m scripts.run_offline_tests -q` and `python scripts/evaluate_exploratory.py self-test`. The last command runs synthetic tests. To authenticate existing historical results use the four preserved verification commands. For relocated inputs, run the active wrapper with explicit trusted paths:
+
+```powershell
+& $historicalPython -I -B scripts/verify_restored_result.py --checkout $historicalCheckout --package $restoredInputs --result $restoredResult
+```
+
+The variables identify owner-supplied resources. Keep them outside public configuration. [Recovery procedure](HISTORICAL_REPRODUCIBILITY.md)
+
+## Troubleshooting
+
+| Symptom | Operator action |
+|---|---|
+| Missing imports or wrong library versions | Verify the active interpreter, reinstall the appropriate declared extras and constraints in a fresh environment, and run pip check. Preserve the historical venv. |
+| Local E5 unavailable | Check the approved dependency versions, run explicit acquisition for the pinned revision, then run the smoke test. Use the lightweight test encoder for rehearsal while repairing the real environment. |
+| Invalid TF-IDF artifact or training corpus | Restore the approved artifact or the original public training fixture and numerical versions. Rerun the isolated demo and check its model identity. |
+| Storage cannot initialize | Check that the selected local directory is writable and the schema is compatible. Try the isolated temporary demo. Back up operator data before maintenance. |
+| Port occupied | Add `--server.port 8502` or another unused local port, keeping `--server.address 127.0.0.1`. |
+| Invalid, oversized or scanned upload | Use a supported text-bearing PDF/DOCX within the displayed limit. Re-export a searchable copy or provide DOCX. |
+| No jobs or stale results | Inspect filters, geographic eligibility, authorization and last status observation. Reconfirm and regenerate when a fresh pool is available. |
+| Provider unavailable | Inspect System status and retry after the configured interval. Local eligibility and permission checks still apply. Use the synthetic source for an offline presentation. |
+
+## Earlier setup records
+
+### Original setup record
+
+Python 3.11 ile temiz kurulum, onaylı CPU sürümleri, çevrimdışı testler ve tarihsel sonuç doğrulaması için [16-F kurulum rehberini](FINAL_REPRODUCIBILITY_CI.md) kullanın.
+
 
 ## Task 14 arayüzünü çalıştırma
 

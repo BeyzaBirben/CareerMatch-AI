@@ -245,3 +245,16 @@ def test_original_zip_names_with_null_characters_are_rejected(
     with pytest.raises(ResumeParsingError) as raised:
         parse_resume(data, "resume.docx")
     assert raised.value.code == ParseErrorCode.UNSAFE_ARCHIVE
+
+
+def test_explicit_library_limit_with_no_operator_override(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("CAREERMATCH_UPLOAD_LIMIT_MB", raising=False)
+    content = b"%PDF-" + bytes(5 * 1024 * 1024) + b"%%EOF"
+    with pytest.raises(ResourceLimitError):
+        validate_upload(content, "sample.pdf")
+    limits = ParsingLimits(max_upload_bytes=len(content))
+    assert validate_upload(content, "sample.pdf", limits=limits).content == content
+    monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", "1")
+    with pytest.raises(ResourceLimitError):
+        validate_upload(content, "sample.pdf", limits=limits)

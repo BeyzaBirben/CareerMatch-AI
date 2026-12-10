@@ -15,11 +15,13 @@ Use the repository root on the evaluation workstation, Python 3.11.9, the projec
 
 The separate CLI has fixed input and output locations and accepts one command. Failure returns a nonzero exit code. Keep private text out of shell commands and logs.
 
+OWNER_PRIVATE_ROOT denotes the owner-provided private directory. For restored copies use the [portable verification procedure](FINAL_REPRODUCIBILITY_CI.md).
+
 | Purpose | Path |
 |---|---|
-| Read-only frozen package | C:\Users\Beyza\OneDrive\Belgeler\CareerMatchPrivate\exploratory-frozen-v1 |
-| Create-once detailed result | C:\Users\Beyza\OneDrive\Belgeler\CareerMatchPrivate\exploratory-results-v1\result.json |
-| Validated CSV, PNG and SVG report | C:\Users\Beyza\OneDrive\Belgeler\CareerMatchPrivate\exploratory-results-v1\report |
+| Read-only frozen package | OWNER_PRIVATE_ROOT/exploratory-frozen-v1 |
+| Create-once detailed result | OWNER_PRIVATE_ROOT/exploratory-results-v1/result.json |
+| Validated CSV, PNG and SVG report | OWNER_PRIVATE_ROOT/exploratory-results-v1/report |
 | Independent study, separate review gate | artifacts/model-evaluation/holdout.json |
 
 For C.7, after owner authorization, use the following sequence. Preserve an existing result. A second run targeting it fails.

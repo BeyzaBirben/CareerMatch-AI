@@ -1,0 +1,35 @@
+# Candidate user guide
+
+Start the local server from the approved CPU environment with `python -m streamlit run app.py --server.address 127.0.0.1`. Open the loopback URL printed by Streamlit. Use **Language / Dil** in the sidebar to choose English or Türkçe. Job titles and quoted source evidence retain their original language. [Installation and source modes](SETUP.md)
+
+| English navigation | Türkçe | What to do |
+|---|---|---|
+| Overview | Genel bakış | Choose **Explore offline demo** to try real local E5 on fictional jobs. The sidebar also offers a test-encoder demo suitable for lightweight installation. |
+| Resume analysis | CV analizi | Upload a text-bearing PDF or DOCX and choose **Analyze resume** / **CV’yi analiz et**. Read the status and warnings before continuing. |
+| Skills & profile | Beceriler ve profil | Inspect detected skills by category and the evidence in the document. Accept the skills you want to use, explicitly confirm additional skills you can support and exclude misleading detections. |
+| Job preferences | İş tercihleri | Choose target roles, supply known general experience, set country or city, Remote only, employment type, listing age, result count and explanation language. Confirm the preferences. |
+| Job matches | İş eşleşmeleri | Generate matches. Review the returned pool, cards, source state, available weight, component evidence and explanation. |
+| Skill gap analysis | Beceri açığı analizi | Compare matched required and preferred skills with requirements lacking candidate evidence. Only assessable jobs contribute to the corresponding counts. |
+| System status | Sistem durumu | Inspect the selected source, database state, stored listings and synchronization status. Demo synchronization is simulated. |
+| Methodology | Yöntem | Read how lexical and semantic ranks, evidence availability and relative scores are combined. |
+
+## Upload and correct a profile
+
+The effective upload limit is at most 5 MiB and may be lower under the operator's settings. Defaults include 30 PDF pages and 200,000 extracted characters. A password-protected file, unsupported type, malformed archive or oversized upload can be rejected. A scanned image may open as a PDF yet contain no extractable text. Supply a searchable PDF or a DOCX containing selectable text. The application has no OCR. Replace a failed upload with a valid document and analyze again. Prior results are invalidated when the candidate changes.
+
+A detection records what the parser found. A candidate confirmation records what the candidate chose to use. Exclude incidental technologies and check learning or ambiguous mentions. Leave unknown experience blank. An explicitly known zero can affect scoring differently.
+
+## Read a result
+
+A score of 1.0000 ranks a job strongly on the available components in this pool. Read **available weight** alongside it. For example, 0.5000 available weight can mean that retrieval alone supported the result. Expand the card to see retrieval scores, configured/effective weights, required and preferred groups, reasons and limitations. A missing skill means this profile supplied insufficient evidence. Alternative groups count once.
+
+The requested count is a maximum. Eligibility, permission, geography and freshness can reduce it. Remote work can still be restricted to particular countries. Check the original authorized listing via the displayed source link before acting. Synthetic demo postings are examples. Their titles and source-like IDs do not establish a currently open vacancy.
+
+## Change, clear or recover
+
+* Edit and reconfirm preferences before regenerating results. A changed pool or an expired observation can remove displayed cards and gaps. Generate again with the retained profile when fresh eligible jobs are available.
+* Replace the upload to start a new analysis. **Clear candidate data** / **Aday verilerini temizle** clears that browser session's candidate state. Other sessions and the job-only cache have separate lifetimes.
+* If the local E5 model is unavailable, ask the operator to verify the approved revision. For a lightweight rehearsal select the test encoder. Its synthetic scores have no model-evaluation interpretation.
+* An empty pool, unavailable provider, expired listing and inaccessible database have different remedies. Check System status, active filters, source permissions and freshness. The operator guide covers storage and model recovery. The isolated demo works without external job discovery.
+
+CareerMatch supports candidate exploration. It does not submit applications, verify credentials, predict hiring probability or certify an employer's availability. [Six-minute walkthrough](DEMO_GUIDE.md)

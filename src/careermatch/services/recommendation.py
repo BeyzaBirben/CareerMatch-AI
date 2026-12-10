@@ -301,6 +301,9 @@ class RecommendationService:
         with self.resources.lock:
             try:
                 ranker = self.resources.ranker(language, counts, times, ids)
+            except MatchingError as exc:
+                warnings.append(exc.code.value)
+                return summary, (), "model_unavailable"
             except (ValueError, OSError, RuntimeError):
                 return summary, (), "model_unavailable"
             jobs = tuple(entry.stored.listing.job for entry in pool.entries)

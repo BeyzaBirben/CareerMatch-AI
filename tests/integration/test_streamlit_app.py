@@ -109,6 +109,16 @@ def test_real_upload_and_explicit_analysis(language):
     assert at.error
 
 
+def test_source_and_language_in_same_browser_update():
+    at = app()
+    at.selectbox(key="language").set_value("tr")
+    at.selectbox(key="source_0").set_value("demo").run()
+    assert not at.exception
+    assert at.session_state.mode == "demo"
+    assert at.selectbox(key="source_1").value == "demo"
+    assert at.title[0].value == translator("tr")("resume")
+
+
 def test_generate_reuse_language_and_invalidation():
     at = app()
     prepare(at)
@@ -116,6 +126,7 @@ def test_generate_reuse_language_and_invalidation():
     f = at.session_state.flow
     first = f.result
     assert first and first.recommendations and first.model_ids["backend"] == "demo"
+    assert any(c.value == translator("en")("matches") for c in at.sidebar.caption)
     assert f.options.years_experience is None and first.pool.selected == 3
     assert any(e.label == "Relative ranking score" for e in at.metric)
     assert any("textual relevance" in w.value for w in at.warning)
@@ -363,3 +374,110 @@ def test_negative_semantic_value_and_alternative_group():
     page(at, "gaps")
     chart = "".join(node.value for node in at.get("html") if 'class="cm-bars"' in node.value)
     assert "Python / Java</span><strong>1 / 1" in chart
+
+
+@pytest.mark.parametrize("language", ["tr", "en"])
+def test_oversized_replacement_clears_only_its_session(language, monkeypatch):
+    monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", "1")
+    left, right = app(), app()
+    for session, marker in ((left, "VioletOwner"), (right, "AmberOwner")):
+        page(session, "resume")
+        upload(session, text=f"{marker} develops software with Python and SQL.")
+        click(session, "Analyze resume")
+    left.selectbox(key="language").set_value(language).run()
+    assert any(translator(language)("limit", mb=1) in item.value for item in left.caption)
+    left.file_uploader[0].set_value(("PrivateName.pdf", bytes(1048577), "application/pdf")).run()
+    assert not left.exception
+    flow = left.session_state.flow
+    assert flow.upload is flow.analysis is flow.result is flow.preferences is None
+    assert flow.edits == {}
+    assert left.error and "PrivateName" not in left.error[0].value
+    assert "AmberOwner" in right.session_state.flow.analysis.profile.clean_text
+
+
+def test_invalid_operator_setting_hides_value(monkeypatch):
+    token = "SyntheticSensitiveSetting"
+    monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", token)
+    at = app()
+    assert not at.exception and at.error
+    assert "configuration" in at.error[0].value and token not in at.error[0].value
+
+
+@pytest.mark.parametrize("language", ["en", "tr"])
+def test_image_only_replacement_preserves_ocr_guidance(language, pdf_factory):
+    at = app()
+    prepare(at)
+    click(at, "Generate matches")
+    at.selectbox(key="language").set_value(language).run()
+    page(at, "resume")
+    at.file_uploader[0].set_value(("scan.pdf", pdf_factory(image_only=True), "application/pdf"))
+    at.run()
+    t = translator(language)
+    click(at, t("analyze"))
+    flow = at.session_state.flow
+    assert flow.analysis.status == "insufficient_resume_text" and flow.analysis.profile is None
+    assert "OCR_REQUIRED" in flow.analysis.warnings and flow.result is flow.preferences is None
+    assert any(t("OCR_REQUIRED") in message.value for message in at.warning)
+    assert any(t("replace_resume") == c.value for c in at.sidebar.caption)
+
+
+@pytest.mark.parametrize("change", ["boundary", "closed", "revoked", "edited", "removed"])
+def test_snapshot_checks_local_observations(change, tmp_path, monkeypatch):
+    from careermatch.providers.jobicy.models import StatusEntry
+    from careermatch.services import CandidateService, ModelResources
+    from careermatch.ui.session import Workflow
+    from scripts.benchmark_storage import SyntheticBackend, listing
+    from scripts.recommendation_demo import demo_discovery
+
+    repo = JobRepository(Database(StorageConfig(path=tmp_path / "isolated.sqlite3", mode="demo")))
+    fixed = repo.now()
+    monkeypatch.setattr(repo, "now", lambda: fixed)
+    svc = RecommendationService(
+        repo, resources=ModelResources(repo, demo_backend=SyntheticBackend()),
+        discovery=demo_discovery(repo.now),
+    )
+    try:
+        svc.initialize_storage()
+        flow = Workflow(analysis=CandidateService().analyze_resume(*resume()))
+        flow.edit("roles", ["Backend Developer"])
+        flow.confirm(language="en", default_k=10, demo=True)
+        flow.result = svc.recommend(flow.analysis.profile, flow.preferences, flow.options)
+        row = flow.result.recommendations[0]
+        job_id = int(row.identity.split(":")[1])
+        assert current_snapshot(flow, svc)
+        if change == "boundary":
+            fixed = row.fresh_until - timedelta(microseconds=1)
+            assert current_snapshot(flow, svc)
+            fixed = row.fresh_until
+        elif change == "closed":
+            fixed += timedelta(seconds=1)
+            repo.observe([StatusEntry(id=job_id, status="closed", checked_at=fixed)])
+        elif change == "revoked":
+            repo.revoke_and_purge("jobicy")
+        elif change == "edited":
+            fixed += timedelta(seconds=1)
+            repo.upsert([listing(job_id, fixed, "Changed synthetic job text")])
+        else:
+            repo.delete_job(row.identity)
+        assert not current_snapshot(flow, svc)
+        assert flow.preferences.selected_roles and flow.analysis.profile
+    finally:
+        svc.close()
+
+
+@pytest.mark.parametrize("code", [
+    "INVALID_TRAINING_CORPUS", "INVALID_TFIDF_ARTIFACT", "INCOMPATIBLE_TFIDF_ARTIFACT",
+])
+def test_lexical_failure_recovery_message(code):
+    at = app()
+    prepare(at)
+    click(at, "Generate matches")
+    flow = at.session_state.flow
+    flow.result = flow.result.model_copy(update={
+        "status": "model_unavailable", "recommendations": (), "warnings": (code,),
+    })
+    at.run()
+    assert any(translator("en")(code) == w.value for w in at.warning)
+    at.selectbox(key="language").set_value("tr").run()
+    assert any(translator("tr")(code) == w.value for w in at.warning)
+    assert not at.metric

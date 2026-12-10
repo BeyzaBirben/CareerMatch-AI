@@ -1,14 +1,15 @@
 from collections import Counter
 
 import streamlit as st
+from pydantic import ValidationError
 
 from careermatch.config import Settings
 from careermatch.contracts.enums import EmploymentType
 from careermatch.matching.embeddings.config import MODEL_NAME
 from careermatch.matching.hybrid.config import HybridRankingConfig
-from careermatch.parsing.limits import MIB, ParsingLimits
+from careermatch.parsing.limits import MIB
 from careermatch.services import RecommendationConfig
-from careermatch.ui.i18n import translator
+from careermatch.ui.i18n import TEXT, translator
 from careermatch.ui.presentation import bars, summary
 from careermatch.ui.resources import candidate_service
 from careermatch.ui.results import gap_page, matches_page, source_status, status_page
@@ -17,6 +18,7 @@ from careermatch.ui.session import Workflow
 PAGES = ("overview", "resume", "profile", "preferences", "matches", "gaps", "status", "about")
 STYLE = """
 <style>
+[data-testid="stCaptionContainer"] {opacity:.85}
 .cm-hero {background:#16334e;color:#fff;padding:clamp(16px,2.5vw,32px);
 border-radius:16px;margin:0 0 4px;border-left:6px solid #56cab6}
 .cm-hero h2 {font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.06;
@@ -38,7 +40,7 @@ padding:6px 10px;font-weight:600}.cm-pipeline li+li:before {content:"→ ";color
 .cm-features article,.cm-summary div {padding:12px 15px;border:1px solid #ccd8e4;
 border-radius:10px;background:#fff}
 .cm-features article {border-top:3px solid #237e77}
-.cm-summary {grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));margin:0}
+.cm-summary {grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));margin:0;padding:0}
 .cm-summary dt {color:#43576b;font-size:.88rem}.cm-summary dd {margin:0;color:#16334e;
 font-size:1.45rem;font-weight:650;font-variant-numeric:tabular-nums}
 .cm-bars {display:grid;gap:.55rem}.cm-bars div {display:grid;grid-template-columns:1fr auto;
@@ -70,8 +72,7 @@ def reset() -> None:
             del st.session_state[key]
 
 
-def switch(source: str | None = None) -> None:
-    key = f"source_{st.session_state.view_epoch}"
+def switch(source: str | None = None, *, key: str | None = None) -> None:
     selected = source if source is not None else st.session_state[key]
     if source is None and selected == st.session_state.mode:
         return
@@ -79,7 +80,7 @@ def switch(source: str | None = None) -> None:
         reset()
     st.session_state.mode = selected
     if source is not None:
-        st.session_state[key] = selected
+        st.session_state[f"source_{st.session_state.view_epoch}"] = selected
     navigate("resume")
 
 
@@ -113,8 +114,12 @@ def overview(t) -> None:
     st.caption(t("scope_body"))
 
 
-def uploaded(key: str) -> None:
+def uploaded(key: str, limit_mib: int) -> None:
     value = st.session_state.get(key)
+    if value is not None and value.size > limit_mib * MIB:
+        reset()
+        st.session_state.flow.upload_too_large = True
+        return
     content = (value.getvalue(), value.name) if value is not None else None
     st.session_state.flow = st.session_state.flow.replace(content)
 
@@ -128,20 +133,22 @@ def sample(language: str) -> None:
 
 def resume_page(flow: Workflow, source: str, language: str, t) -> None:
     st.title(t("resume"))
-    mb = ParsingLimits().max_upload_bytes // MIB
+    mb = Settings().effective_upload_mib
     key = f"upload_{st.session_state.uploader_epoch}_{st.session_state.view_epoch}"
     st.file_uploader(
         t("upload"),
         type=["pdf", "docx"],
         key=key,
         on_change=uploaded,
-        args=(key,),
+        args=(key, mb),
         help=t("limit", mb=mb),
     )
     st.caption(t("limit", mb=mb))
     if source != "live":
         st.button(t("sample"), on_click=sample, args=(language,))
-    if not flow.upload:
+    if flow.upload_too_large:
+        st.error(t("upload_too_large", mb=mb))
+    elif not flow.upload:
         st.info(t("no_resume"))
     if flow.upload:
         st.caption(t("selected" if flow.analysis else "uploaded"))
@@ -165,8 +172,12 @@ def resume_page(flow: Workflow, source: str, language: str, t) -> None:
             go(t, "profile", "profile", True)
         else:
             st.error(t(flow.analysis.status))
+        for warning in flow.analysis.warnings:
+            if warning in TEXT:
+                st.warning(t(warning))
         if flow.analysis.warnings:
-            st.text(" · ".join(flow.analysis.warnings))
+            with st.expander(t("codes")):
+                st.text(" · ".join(flow.analysis.warnings))
     st.caption(t("privacy"))
 
 
@@ -197,6 +208,8 @@ def profile_page(flow: Workflow, language: str, t) -> None:
         if names:
             metrics.append((t(state), len(names)))
     summary(metrics)
+    if not extraction.detected_skills:
+        st.info(t("skill_empty"))
     st.caption(t("skill_hint"))
     field(flow, t, "accepted", st.multiselect, [], options=extraction.detected_skills)
     field(flow, t, "excluded", st.multiselect, [], options=all_skills)
@@ -219,7 +232,10 @@ def profile_page(flow: Workflow, language: str, t) -> None:
             signature = (m.name, m.status)
             if signature not in seen:
                 seen.add(signature)
-                st.text(f"{m.name} · {t(m.status.value)} · {m.matched_expression}")
+                text = flow.analysis.profile.clean_text
+                start, end = m.evidence.start, m.evidence.end
+                excerpt = text[max(0, start - 28) : end + 28].strip()
+                st.text(f"{m.name} · {t(m.status.value)} · {excerpt}")
     st.subheader(t("suggested"))
     suggestions = flow.analysis.suggested_roles
     if suggestions:
@@ -259,6 +275,7 @@ def preferences_page(flow: Workflow, source: str, language: str, t) -> None:
             field(flow, t, "country", st.text_input, "", max_chars=120)
         with b:
             field(flow, t, "city", st.text_input, "", max_chars=120)
+        st.caption(t("filter_hint"))
         st.subheader(t("job_terms"))
         field(flow, t, "remote", st.checkbox, True)
         field(
@@ -286,6 +303,7 @@ def preferences_page(flow: Workflow, source: str, language: str, t) -> None:
             options=["en", "tr"],
             format_func=lambda v: "English" if v == "en" else "Türkçe",
         )
+    st.caption(t("lang_hint"))
     if source == "live":
         st.caption(t("local_note"))
         with st.expander(t("sync_state")):
@@ -324,12 +342,34 @@ def methodology(t) -> None:
             if heading == "semantic":
                 st.text(MODEL_NAME)
             if heading == "score":
-                weights = HybridRankingConfig().weights.model_dump()
+                config = HybridRankingConfig()
+                st.text(
+                    f"RRF · TF-IDF {config.lexical:.2f} · E5 {config.semantic:.2f}"
+                    f" · k={config.rrf_k}"
+                )
+                st.caption(f"{t('active_profile')} · legacy")
+                weights = config.weights.model_dump()
                 bars([(t(k), v, f"{v:.0%}") for k, v in weights.items()])
+
+    st.subheader(t("method_study"))
+    st.write(t("study_note"))
+    bars(
+        [(name, value, f"{value:.6f}") for name, value in (
+            ("TF-IDF", 0.738797), ("E5", 0.818807), ("RRF", 0.825296),
+            ("legacy", 0.799853), ("experimental-1.1.0", 0.751052),
+            ("experimental-1.2.0", 0.769575),
+        )]
+    )
+    st.caption(t("study_limits"))
 
 
 def main() -> None:
-    st.set_page_config(page_title=Settings().app_name, page_icon="🎯", layout="wide")
+    try:
+        settings = Settings()
+    except ValidationError:
+        st.error("Invalid application configuration. / Uygulama yapılandırması geçersiz.")
+        return
+    st.set_page_config(page_title=settings.app_name, page_icon="🎯", layout="wide")
     if "flow" not in st.session_state:
         st.session_state.flow = Workflow()
         st.session_state.uploader_epoch = 0
@@ -355,15 +395,17 @@ def main() -> None:
             t("nav"), PAGES, format_func=t, key=nav_key, on_change=select_page, args=(nav_key,)
         )
         source = st.selectbox(
-            t("source"), ["live", "demo", "test"], key=source_key, format_func=t, on_change=switch
+            t("source"), ["live", "demo", "test"], key=source_key, format_func=t,
+            on_change=switch, kwargs={"key": source_key},
         )
         flow = st.session_state.flow
-        st.caption(t(flow.stage))
+        stage = st.empty()
         st.button(t("clear"), on_click=reset)
     if source != "live":
         st.info(t("demo_notice" if source == "demo" else "test_notice"))
     with st.container(key=f"screen_{page}_{language}"):
         render_page(page, flow, source, language, t)
+    stage.caption(t(flow.stage))
 
 
 def render_page(page, flow, source, language, t) -> None:
@@ -379,6 +421,8 @@ def render_page(page, flow, source, language, t) -> None:
         matches_page(flow, source, t)
     elif page == "gaps":
         gap_page(flow, source, t)
+        if flow.expired:
+            go(t, "matches", "matches", True)
     elif page == "status":
         status_page(flow, source, t)
     else:

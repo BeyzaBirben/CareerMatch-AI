@@ -89,9 +89,7 @@ from careermatch.parsing import ParsingLimits
 limits = ParsingLimits(max_upload_bytes=3 * 1024 * 1024, max_pages=10)
 ```
 
-Mevcut Settings.upload_limit_mb ile bağlanırken byte dönüşümü açıkça yapılmalıdır.
-Streamlit ve ayar arayüzü bu görevde değiştirilmedi; gelecekte UI ve parser
-sınırları birlikte yapılandırılmalıdır.
+16-B ile uygulama ve CandidateService varsayılan olarak 5 MiB kabul eder. Daha düşük bir sınır için ortamda veya .env dosyasında CAREERMATCH_UPLOAD_LIMIT_MB=1 gibi bir tam sayı kullanın. 1–5 etkin sınırdır. Geriye uyumluluk için 6–20 değerleri okunur ve uygulamada 5 MiB ile sınırlanır. Diğer değerler doğrulamada reddedilir. Streamlit aktarım tavanı ayrıca .streamlit/config.toml içinde 5 olarak kalır. Uygulama sınırı düşükse sunucuya ulaşan dosya, iş akışına alınmadan reddedilir. Operatör ayarı yokken doğrudan kütüphane çağrıları açıkça verilen ParsingLimits sınırlarını kullanabilir. Operatör ayarı mevcutsa bu çağrılar da etkin sınırı aşamaz.
 
 ## 5. PDF stratejisi
 
@@ -298,7 +296,7 @@ Görev 05, taksonomi ve beceri çıkarımıdır. ParsedResume ve CandidateProfil
 
 Ortam: Python 3.11.9, PyMuPDF 1.28.2, python-docx 1.2.0, lxml 6.1.3.
 
-Kullanılan interpreter: `C:\Users\Beyza\Desktop\CareerMatch-AI\CareerMatch-AI\.venv\Scripts\python.exe`.
+Kullanılan yorumlayıcı proje içindeki `.venv\Scripts\python.exe` dosyasıydı.
 
 Bağımlılıklar mevcut proje sanal ortamına kuruldu: `python -m pip install "PyMuPDF>=1.24,<2" "python-docx>=1.2,<2"`. lxml python-docx ile kuruldu; üç paket pyproject.toml içinde doğrudan belirtilmiştir.
 

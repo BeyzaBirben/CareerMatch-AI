@@ -6,7 +6,9 @@ from typing import BinaryIO
 from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile
 
 from lxml import etree
+from pydantic import ValidationError
 
+from careermatch.config import Settings
 from careermatch.parsing.exceptions import (
     ParseErrorCode,
     ParseWarning,
@@ -14,7 +16,7 @@ from careermatch.parsing.exceptions import (
     ResumeParsingError,
     UploadValidationError,
 )
-from careermatch.parsing.limits import ParsingLimits
+from careermatch.parsing.limits import MIB, ParsingLimits
 from careermatch.parsing.models import ValidatedUpload
 from careermatch.schemas import CVFileType
 
@@ -45,9 +47,16 @@ def validate_filename(filename: str) -> CVFileType:
 
 
 def read_upload(content: bytes | BinaryIO, limits: ParsingLimits) -> bytes:
+    try:
+        settings = Settings()
+    except ValidationError:
+        raise UploadValidationError(ParseErrorCode.INVALID_LIMITS) from None
+    maximum = limits.max_upload_bytes
+    if "upload_limit_mb" in settings.model_fields_set:
+        maximum = min(maximum, settings.effective_upload_mib * MIB)
     if isinstance(content, (bytes, bytearray, memoryview)):
         content_size = content.nbytes if isinstance(content, memoryview) else len(content)
-        if content_size > limits.max_upload_bytes:
+        if content_size > maximum:
             raise ResourceLimitError(ParseErrorCode.FILE_TOO_LARGE)
         result = bytes(content)
     elif callable(getattr(content, "read", None)):
@@ -59,7 +68,7 @@ def read_upload(content: bytes | BinaryIO, limits: ParsingLimits) -> bytes:
             except (AttributeError, OSError, ValueError):
                 position = None
             chunks = []
-            remaining = limits.max_upload_bytes + 1
+            remaining = maximum + 1
             while remaining:
                 chunk = content.read(min(64 * 1024, remaining))
                 if not isinstance(chunk, bytes):
@@ -85,7 +94,7 @@ def read_upload(content: bytes | BinaryIO, limits: ParsingLimits) -> bytes:
         raise UploadValidationError(ParseErrorCode.INVALID_INPUT)
     if not result:
         raise UploadValidationError(ParseErrorCode.EMPTY_FILE)
-    if len(result) > limits.max_upload_bytes:
+    if len(result) > maximum:
         raise ResourceLimitError(ParseErrorCode.FILE_TOO_LARGE)
     return result
 

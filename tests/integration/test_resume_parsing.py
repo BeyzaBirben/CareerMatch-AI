@@ -91,3 +91,44 @@ def test_raw_file_bytes_are_not_kept_in_parsing_results(pdf_factory: Callable[..
     assert "content" not in type(parsed).model_fields
     assert "filename" not in type(parsed).model_fields
     assert not any(isinstance(value, bytes) for value in vars(parsed).values())
+
+
+@pytest.mark.parametrize("kind", ["pdf", "docx"])
+def test_operator_limit_exact_and_over(kind, pdf_factory, docx_factory, monkeypatch):
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    from careermatch.parsing import ParsingLimits
+    from careermatch.services import CandidateService
+
+    limit = 1024 * 1024
+    monkeypatch.setenv("CAREERMATCH_UPLOAD_LIMIT_MB", "1")
+    filename = "synthetic." + kind
+    if kind == "pdf":
+        source = pdf_factory()
+        start = source.rindex(b"startxref")
+        content = source[:start] + b" " * (limit - len(source)) + source[start:]
+    else:
+        source = docx_factory()
+
+        def padded(size):
+            buffer = BytesIO(source)
+            with ZipFile(buffer, "a") as archive:
+                archive.writestr("padding.bin", bytes(size))
+            return buffer.getvalue()
+
+        content = padded(limit - len(padded(0)))
+    assert len(content) == limit
+    assert parse_resume(BytesIO(content), filename).clean_text
+    service = CandidateService()
+    assert service.analyze_resume(content, filename).status == "ready"
+    monkeypatch.setattr(
+        "careermatch.parsing.service.extract_" + kind,
+        lambda *_: pytest.fail("Oversized upload reached document extraction"),
+    )
+    with pytest.raises(ResumeParsingError) as error:
+        limits = ParsingLimits(max_upload_bytes=limit * 2)
+        parse_resume(BytesIO(content + b" "), filename, limits=limits)
+    assert error.value.code == ParseErrorCode.FILE_TOO_LARGE
+    rejected = service.analyze_resume(content + b" ", filename)
+    assert rejected.profile is None and rejected.warnings == ("FILE_TOO_LARGE",)

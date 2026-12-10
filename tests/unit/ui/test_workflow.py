@@ -64,3 +64,22 @@ def test_sync_history_uses_operation_specific_labels():
     assert sync_label("deferred", True, tr) == tr("sim_deferred")
     assert sync_label("deferred", False, tr) == tr("deferred")
     assert sync_label("interrupted", False, translator("en")) == "Interrupted"
+
+
+def test_gap_counts_supported_alternatives_as_one_requirement():
+    item = SimpleNamespace(
+        requirements=SimpleNamespace(units=(
+            SimpleNamespace(category="required", skills=("Python", "Java")),
+            SimpleNamespace(category="preferred", skills=("SQL",)),
+        )),
+        skills=SimpleNamespace(
+            required=1.0, preferred=1.0, satisfied_alternatives=("Python / Java",),
+            matched_required=("Python", "Java"), matched_preferred=("SQL",),
+            missing_required=(), missing_preferred=(),
+        ),
+    )
+    assessed, counts = gaps([item])
+    assert assessed == 1
+    assert counts["matched_required"] == {"Python / Java": 1}
+    assert counts["matched_preferred"] == {"SQL": 1}
+    assert not counts["missing_required"] and gaps(())[0] == 0
