@@ -129,3 +129,30 @@ def test_bounded_structured_fields_and_unknown_text_label(job, interpreter):
     profile = interpreter.interpret(job("Required Skills: Python, AuroraIR"))
     assert profile.unknown == ("AuroraIR",)
     assert "UNKNOWN_JOB_SKILL" in profile.warnings
+
+
+@pytest.mark.parametrize(
+    ("description", "expected"),
+    [
+        (
+            "Required Skills: Python, Machine Learning and Deep Learning",
+            [
+                ("required", "Python"),
+                ("required", "Machine Learning"),
+                ("required", "Deep Learning"),
+            ],
+        ),
+        (
+            "Preferred Qualifications: Git and Machine Learning",
+            [("preferred", "Git"), ("preferred", "Machine Learning")],
+        ),
+        ("Requirements: Kubernetes is not required.", [("not_required", "Kubernetes")]),
+        ("Requirements: Currently learning Python.", [("uncertain", "Python")]),
+        ("Gereksinimler: Pandas bilgim eksik.", [("uncertain", "Pandas")]),
+    ],
+)
+def test_skill_context_preserves_requirement_scope(job, interpreter, description, expected):
+    units = interpreter.interpret(job(description)).units
+    assert [(unit.category, unit.skills) for unit in units] == [
+        (category, (name,)) for category, name in expected
+    ]
