@@ -1,5 +1,6 @@
 import bisect
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from careermatch.skills.matching import AliasMatch
@@ -18,18 +19,36 @@ NEGATIVE_PREFIX = re.compile(
 NEGATIVE_SUFFIX = re.compile(
     r"\b(?:deneyimim|deneyimi|bilgim|bilgisi)\s+(?:yok|bulunmuyor)\b|"
     r"\b(?:bilmiyorum|bilmiyor|kullanmadım|kullanmadim|çalışmadım|calismadim|"
-    r"gerekmiyor|desteklenmiyor|gerekli değil|eksik)\b|"
+    r"gerekmiyor|desteklenmiyor|gerekli değil)\b|"
     r"\bnot\s+(?:required|supported|used|known|available)\b|"
-    r"\b(?:missing|unsupported)\b|^\W*none\b",
+    r"\bunsupported\b|^\W*none\b|"
+    r"\b(?:bilgim|bilgisi|deneyimim|deneyimi|tecrübem|yetkinliğim)\s+eksik\b|"
+    r"^\s*(?:(?:experience|knowledge|skills?)\s+)?(?:(?:is|are)\s+)?missing"
+    r"(?=\s*(?:$|[.,!?;)]|from my skill ?set\b))|"
+    r"^\s*eksik(?=\s*(?:$|[.,!?;)]))",
     re.IGNORECASE,
 )
-LEARNING = re.compile(
-    r"\b(?:learning|studying|interested|aspire|aspiring|want to learn|plan to learn|"
-    r"öğreniyorum|öğrenmek|öğrenmeyi|ilgileniyorum|hedefliyorum)\b",
+COORDINATION = re.compile(r"(?:[^\S\n]|[,/&+]|\b(?:and|or|ve|veya|ile|ya da)\b)*", re.I)
+LEARNING_PREFIX = re.compile(
+    r"\blearning\s*[:\-]?\s*$|"
+    r"\b(?:currently|now|am|started|began|continue|keep|actively|still|been|I'm)\s+learning\b|"
+    r"\blearning\s+(?:about|to use|how to use)\b|"
+    r"\b(?:studying|interested|aspire|aspiring|want to learn|plan to learn|"
+    r"öğrenmek istediğim|öğrenmeyi planladığım)\b",
+    re.IGNORECASE,
+)
+LEARNING_SUFFIX = re.compile(
+    r"\b(?:öğreniyorum|öğrenmek|öğrenmeyi|ilgileniyorum|hedefliyorum)\b|"
+    r"^\s*[(\-:]\s*(?:currently\s+)?(?:learning|studying)\b",
     re.IGNORECASE,
 )
 UNCERTAIN = re.compile(
     r"\b(?:maybe|might|possibly|perhaps|uncertain|not sure|belki|olabilir|emin değilim)\b",
+    re.IGNORECASE,
+)
+INSTRUMENTAL_USAGE = re.compile(
+    r"^\s+(?:ile|kullanarak)\s+.*\b(?:çalıştım|geliştirdim|inceledim|taradım|temizledim|"
+    r"işledim|oluşturdum|analiz ettim|doldurdum)\b",
     re.IGNORECASE,
 )
 USAGE = re.compile(
@@ -45,9 +64,30 @@ class ContextDecision:
     rule: str
 
 
+def _predicate_contexts(
+    text: str, matches: tuple[AliasMatch, ...]
+) -> Iterator[tuple[int, tuple[int, int, int, int]]]:
+    first = 0
+    while first < len(matches):
+        stop = first + 1
+        while stop < len(matches) and COORDINATION.fullmatch(
+            text, matches[stop - 1].end, matches[stop].start
+        ):
+            stop += 1
+        start = matches[first].start
+        end = matches[stop - 1].end
+        left = matches[first - 1].end if first else 0
+        right = matches[stop].start if stop < len(matches) else len(text)
+        bounds = (max(left, start - 100), start, end, min(right, end + 100))
+        for match in matches[first:stop]:
+            yield match.start, bounds
+        first = stop
+
+
 class TextContext:
     def __init__(self, text: str, taxonomy: SkillTaxonomy, matches: tuple[AliasMatch, ...]) -> None:
         self._text = text
+        self._predicates = dict(_predicate_contexts(text, matches))
         self._ranges = []
         start = 0
         for separator in CLAUSE_BREAK.finditer(text):
@@ -91,10 +131,13 @@ class TextContext:
         start, end = self._ranges[index]
         prefix = self._text[max(start, match.start - 100) : match.start]
         suffix = self._text[match.end : min(end, match.end + 100)]
-        negative_prefix = re.sub(r"\bnot\s+(?:only|sure)\b", "", prefix, flags=re.IGNORECASE)
-        if NEGATIVE_PREFIX.search(negative_prefix) or NEGATIVE_SUFFIX.search(suffix):
+        left, first, last, right = self._predicates[match.start]
+        before = self._text[max(start, left) : first]
+        after = self._text[last : min(end, right)]
+        negative_prefix = re.sub(r"\bnot\s+(?:only|sure)\b", "", before, flags=re.IGNORECASE)
+        if NEGATIVE_PREFIX.search(negative_prefix) or NEGATIVE_SUFFIX.search(after):
             return ContextDecision(MentionStatus.NEGATED, "negated_context")
-        if LEARNING.search(prefix) or LEARNING.search(suffix):
+        if LEARNING_PREFIX.search(before) or LEARNING_SUFFIX.search(after):
             return ContextDecision(MentionStatus.LEARNING, "learning_context")
         if UNCERTAIN.search(prefix) or UNCERTAIN.search(suffix) or suffix.lstrip().startswith("?"):
             return ContextDecision(MentionStatus.AMBIGUOUS, "uncertain_context")
@@ -118,7 +161,7 @@ class TextContext:
             re.search(r"\b" + re.escape(term) + r"\b", surrounding, re.IGNORECASE)
             for term in match.skill.context_terms
         )
-        usage = bool(USAGE.search(prefix))
+        usage = bool(USAGE.search(prefix) or INSTRUMENTAL_USAGE.search(after))
         if list_context:
             return ContextDecision(MentionStatus.POSITIVE, "skill_list")
         if usage or technical_term:
