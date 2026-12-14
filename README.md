@@ -54,6 +54,8 @@ python -m streamlit run app.py --server.address 127.0.0.1
 
 The explicit acquisition step obtains the reviewed E5 revision. In the browser select **Explore offline demo** for fictional postings and local E5. The repository includes synthetic training inputs. Acquisition of private research material is unnecessary. [Operator guide and troubleshooting](docs/SETUP.md) · [Six-minute bilingual demonstration](docs/DEMO_GUIDE.md)
 
+For a controlled test, open **Test & Diagnostics Report** on **Job matches** and download the [diagnostic ZIP](docs/DIAGNOSTIC_REPORT_EXPORT.md). Use a fictional test code. Structured skills and preferences can identify a person even when CV text is omitted.
+
 ## What the evaluation showed
 
 In the frozen exploratory study, 12 fictional candidate families ranked the same 20 jobs. Weighted RRF had the highest observed family-macro NDCG@5 (0.825296), followed by E5 (0.818807) and legacy (0.799853). Two experimental hybrids led on development data but fell below legacy here. The best exact requirement-group F1 was about 0.2326. All 335 reference decisions received AI-assisted review and zero received completed human review. The study supports comparison on this pool. Hiring outcomes and agreement with independent human reviewers remain unmeasured. [Six-method results, language directions and uncertainty](docs/ACADEMIC_EVALUATION_SUMMARY.md) · [Model decision](docs/FINAL_MODEL_DECISION.md)

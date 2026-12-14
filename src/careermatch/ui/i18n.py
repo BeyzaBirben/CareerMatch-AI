@@ -1,6 +1,21 @@
 from functools import partial
 
 TEXT = {
+    "report": ("Test & Diagnostics Report", "Test ve Tanılama Raporu"),
+    "report_id": ("Test ID (no names)", "Test kodu (isim kullanma)"),
+    "report_download": ("Download diagnostic report (.zip)", "Tanılama raporunu indir (.zip)"),
+    "report_geo": ("Include country and city preferences", "Ülke ve şehir tercihlerini ekle"),
+    "report_jobs": ("Include synthetic demo descriptions", "Örnek ilan açıklamalarını ekle"),
+    "report_private": (
+        "Skills and preferences can identify people. Use fictional data and share privately. "
+        "Live descriptions are excluded. Downloaded files cannot be revoked.",
+        "Beceriler ve tercihler kişiyi tanımlayabilir. Kurgusal veri kullan ve gizli paylaş. "
+        "Canlı ilan metinleri eklenmez. İndirilen dosyalar geri alınamaz.",
+    ),
+    "report_update": (
+        "Export requires Streamlit with on-demand downloads.",
+        "Rapor için istek anında indirme destekleyen bir Streamlit sürümü gerekir.",
+    ),
     "OCR_REQUIRED": (
         "Scanned pages need text extraction. Upload a searchable PDF or a DOCX with "
         "selectable text.",

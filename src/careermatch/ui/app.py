@@ -11,6 +11,7 @@ from careermatch.parsing.limits import MIB
 from careermatch.services import RecommendationConfig
 from careermatch.ui.i18n import TEXT, translator
 from careermatch.ui.presentation import bars, summary
+from careermatch.ui.report import report_panel
 from careermatch.ui.resources import candidate_service
 from careermatch.ui.results import gap_page, matches_page, source_status, status_page
 from careermatch.ui.session import Workflow
@@ -156,9 +157,16 @@ def resume_page(flow: Workflow, source: str, language: str, t) -> None:
     if st.button(
         t("analyze"), type="primary", disabled=not flow.upload or flow.analysis is not None
     ):
-        with st.spinner(t("analyzing")):
-            flow.analysis = candidate_service().analyze_resume(*flow.upload, language=language)
+        flow.report_epoch += 1
+        flow.analysis_failed = False
+        try:
+            with st.spinner(t("analyzing")):
+                flow.analysis = candidate_service().analyze_resume(*flow.upload, language=language)
+        except Exception:
+            flow.analysis_failed = True
         st.rerun()
+    if flow.analysis_failed:
+        st.error(t("internal_error"))
     if flow.analysis:
         if flow.analysis.profile:
             st.success(t("ready"))
@@ -178,6 +186,10 @@ def resume_page(flow: Workflow, source: str, language: str, t) -> None:
         if flow.analysis.warnings:
             with st.expander(t("codes")):
                 st.text(" · ".join(flow.analysis.warnings))
+    if flow.analysis_failed or flow.upload_too_large or (
+        flow.analysis and not flow.analysis.profile
+    ):
+        report_panel(flow, source, t)
     st.caption(t("privacy"))
 
 
