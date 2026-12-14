@@ -1,37 +1,18 @@
-from collections import Counter
 from datetime import UTC, datetime
 from html import escape
 
 import streamlit as st
-from pydantic import TypeAdapter
 
-from careermatch.contracts.validation import ApplicationUrl
 from careermatch.matching.embeddings.config import MODEL_NAME, MODEL_REVISION, MODEL_ROOT
 from careermatch.services.models import RecommendationItem
 from careermatch.storage.maintenance import statistics
 from careermatch.storage.sync import SyncCoordinator
+from careermatch.ui.evidence import gaps, original_url
 from careermatch.ui.i18n import TEXT
 from careermatch.ui.presentation import bars, summary
+from careermatch.ui.report import report_panel
 from careermatch.ui.resources import current_snapshot, ranking_service
 from careermatch.ui.session import Workflow
-
-
-def original_url(value: str) -> str | None:
-    try:
-        url = TypeAdapter(ApplicationUrl).validate_python(value)
-    except ValueError:
-        return None
-    if (
-        url.scheme == "https"
-        and url.host == "jobicy.com"
-        and url.port in (None, 443)
-        and url.path
-        and url.path.startswith("/jobs/")
-        and not url.query
-        and not url.fragment
-    ):
-        return str(url)
-    return None
 
 
 def moment(value: datetime | None, t) -> str:
@@ -179,8 +160,7 @@ def matches_page(flow: Workflow, source: str, t) -> None:
         return
     if st.button(t("generate"), key="generate", type="primary", disabled=flow.busy):
         flow.busy = True
-        flow.result = None
-        flow.expired = False
+        flow.invalidate()
         try:
             with st.spinner(t("wait")):
                 service = ranking_service(source)
@@ -189,11 +169,16 @@ def matches_page(flow: Workflow, source: str, t) -> None:
                 )
                 flow.generated = service.repo.now()
         except Exception:
-            st.error(t("internal_error"))
+            flow.result = None
+            flow.request_failed = True
         finally:
             flow.busy = False
     if not flow.result:
-        st.info(t("no_result"))
+        if flow.request_failed:
+            st.error(t("internal_error"))
+            report_panel(flow, source, t)
+        else:
+            st.info(t("no_result"))
         return
     result = flow.result
     st.caption(f"{t('snapshot')} · {moment(flow.generated, t)}")
@@ -236,34 +221,7 @@ def matches_page(flow: Workflow, source: str, t) -> None:
     for item in result.recommendations:
         card(item, flow, t)
     diagnostics(flow, t)
-
-
-def gaps(items):
-    counts = {
-        key: Counter()
-        for key in (
-            "matched_required",
-            "matched_preferred",
-            "missing_required",
-            "missing_preferred",
-        )
-    }
-    assessed = 0
-    for item in items:
-        if item.skills.required is None and item.skills.preferred is None:
-            continue
-        assessed += 1
-        for key, tally in counts.items():
-            names = set(getattr(item.skills, key))
-            if key.startswith("matched_") and names and item.skills.satisfied_alternatives:
-                category = key.removeprefix("matched_")
-                names = {
-                    " / ".join(unit.skills)
-                    for unit in item.requirements.units
-                    if unit.category == category and names.intersection(unit.skills)
-                }
-            tally.update(names)
-    return assessed, counts
+    report_panel(flow, source, t, ranking_service(source))
 
 
 def gap_page(flow: Workflow, source: str, t) -> None:

@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 import streamlit as st
 
 from careermatch.services import CandidateService, ModelResources, RecommendationService
-from careermatch.services.pool import read_pool
 from careermatch.storage.database import Database, StorageConfig
 from careermatch.storage.repository import JobRepository
+from careermatch.ui.evidence import current_pool
 from careermatch.ui.session import Workflow
 
 
@@ -44,10 +44,4 @@ def ranking_service(source: str) -> RecommendationService:
 
 
 def current_snapshot(flow: Workflow, service: RecommendationService) -> bool:
-    if flow.expired or flow.result is None or flow.result.plan is None:
-        return False
-    now = service.repo.now()
-    if any(item.fresh_until <= now for item in flow.result.recommendations):
-        return False
-    latest = read_pool(service.repo, flow.result.plan.filters, service.config.pool_budget, {})
-    return latest.summary.selected_fingerprint == flow.result.pool.selected_fingerprint
+    return current_pool(flow, service) is not None

@@ -25,6 +25,12 @@ A score of 1.0000 ranks a job strongly on the available components in this pool.
 
 The requested count is a maximum. Eligibility, permission, geography and freshness can reduce it. Remote work can still be restricted to particular countries. Check the original authorized listing via the displayed source link before acting. Synthetic demo postings are examples. Their titles and source-like IDs do not establish a currently open vacancy.
 
+## Download a diagnostic report
+
+After generating matches, expand **Test & Diagnostics Report** / **Test ve Tanılama Raporu** below the results. Enter a nonpersonal code such as `01_Backend_EN`, press Enter and select **Download diagnostic report (.zip)** / **Tanılama raporunu indir (.zip)**. Country and city require opt-in. Only synthetic demo descriptions are eligible. Open `summary.md` first.
+
+For a failed analysis use the same section on **Resume analysis** / **CV analizi**. Empty and failed searches still have a report on **Job matches**. If the snapshot expired, generate matches again. Share only with authorized reviewers. Structured skills and preferences can identify someone. Clearing a session cannot recall a download. [Archive contents, permissions and troubleshooting](DIAGNOSTIC_REPORT_EXPORT.md)
+
 ## Change, clear or recover
 
 * Edit and reconfirm preferences before regenerating results. A changed pool or an expired observation can remove displayed cards and gaps. Generate again with the retained profile when fresh eligible jobs are available.

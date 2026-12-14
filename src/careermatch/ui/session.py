@@ -20,8 +20,17 @@ class Workflow:
     expired: bool = False
     busy: bool = False
     needs_confirmation: bool = False
+    analysis_failed: bool = False
+    request_failed: bool = False
+    report_epoch: int = 0
+
+    def invalidate(self) -> None:
+        self.report_epoch += 1
+        self.result = self.generated = None
+        self.expired = self.request_failed = False
 
     def replace(self, upload: tuple[bytes, str] | None = None) -> "Workflow":
+        self.report_epoch += 1
         return Workflow(generation=self.generation + 1, upload=upload)
 
     def edit(self, key: str, value: object) -> None:
@@ -29,8 +38,7 @@ class Workflow:
             self.needs_confirmation |= self.preferences is not None
             self.edits[key] = value
             self.preferences = self.options = None
-            self.result = self.generated = None
-            self.expired = False
+            self.invalidate()
 
     def confirm(self, *, language: str, default_k: int, demo: bool) -> None:
         v = self.edits
@@ -61,8 +69,7 @@ class Workflow:
             language=prefs.query_language,
         )
         if (prefs, options) != (self.preferences, self.options):
-            self.result = self.generated = None
-            self.expired = False
+            self.invalidate()
         self.preferences, self.options = prefs, options
         self.needs_confirmation = False
 
@@ -78,6 +85,6 @@ class Workflow:
             return "prepared"
         if self.analysis:
             return "review" if self.analysis.profile else "replace_resume"
-        if self.upload_too_large:
+        if self.upload_too_large or self.analysis_failed:
             return "replace_resume"
         return "uploaded" if self.upload else "no_resume"
