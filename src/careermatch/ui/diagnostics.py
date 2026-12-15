@@ -29,8 +29,9 @@ MODEL_KEYS = (
 TIMINGS = (
     "planning synchronization_due_check synchronization repository_read filter_and_select "
     "tfidf_initialization encoder_initialization lexical_index semantic_index job_interpretation "
-    "candidate_evidence candidate_encoding retrieval structured_matching hybrid_score sorting "
-    "explanation_and_output hybrid_rank final_validation recommendation_total"
+    "candidate_evidence candidate_encoding retrieval structured_matching hybrid_score "
+    "ordering_policy sorting explanation_and_output hybrid_rank final_validation "
+    "recommendation_total"
 ).split()
 POOL_FIELDS = {
     "stored",
@@ -64,6 +65,12 @@ ITEM_FIELDS = {
     "fresh_until",
     "relative_score",
     "score_interpretation",
+    "ordering_policy",
+    "ordering_policy_version",
+    "ordering_policy_parameters",
+    "ordering_score",
+    "legacy_rank",
+    "ordering_reasons",
     "explanation",
     "evidence_limitation",
 }
@@ -157,6 +164,7 @@ def preferences(flow, source, geo):
         "max_age_days": filters.max_age_days if filters else None,
         "top_k": o.top_k if o else None,
         "language": o.language if o else None,
+        "ordering_policy": o.ordering_policy if o else None,
         "request_mode": o.mode if o else None,
         "live_refresh_authorized": source == "live" and o.mode == "live_if_due" if o else None,
     }
@@ -282,6 +290,20 @@ def recommendation(item: RecommendationItem, ids):
                 "absolute_suitability",
             },
         ),
+        qualification_evidence=item.qualification_evidence.model_dump(
+            mode="json",
+            include={
+                "tier",
+                "has_assessable_qualification",
+                "positive_signals",
+                "negative_signals",
+                "unsupported_signals",
+                "unassessable_signals",
+                "unassessable_components",
+            },
+        )
+        if item.qualification_evidence
+        else None,
     )
     row["requirements"]["unknown_count"] = len(item.requirements.unknown)
     technology_tenure = item.requirements.experience_scope == "specific" or any(
@@ -376,6 +398,11 @@ def diagnostics(flow, ids):
         "pool": result.pool.model_dump(include=POOL_FIELDS)
         if result and result.pool.selected_fingerprint
         else None,
+        "ordering_policy": (
+            result.recommendations[0].ordering_policy
+            if result and result.recommendations
+            else flow.options.ordering_policy if flow.options else "legacy"
+        ),
         "ranked": result.pool.selected if ranked else 0 if status in EMPTY else None,
         "returned": len(result.recommendations) if result else None,
         "warning_codes": codes(result.warnings) if result else [],
@@ -540,6 +567,7 @@ def build_report(
         "source": source,
         "explanation_language": prefs["language"],
         "matching_profile": system["matching_profile"],
+        "ordering_policy": details["diagnostics.json"]["ordering_policy"],
         "freshness": "current" if items else "no_recommendations",
         "omitted": omitted,
         "geographic_preferences_included": "country" in prefs,

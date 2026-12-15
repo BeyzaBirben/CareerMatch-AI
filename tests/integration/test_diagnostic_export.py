@@ -427,3 +427,65 @@ def test_bilingual_requirement_snapshot_exports_structured_evidence(service):
     per_job = files["skill_gaps.json"]["frequencies"]["matched_required"]
     assert per_job == {"Python / JavaScript": {"numerator": 1, "denominator": 1}}
     assert "EXCERPT_SENTINEL" not in json.dumps(files)
+
+
+def test_ordering_policy_and_qualification_evidence_export_without_recomputation(
+    service, monkeypatch
+):
+    service.repo.upsert(
+        [
+            listing(72, NOW, "Responsibilities: build backend web services for remote clients."),
+            listing(
+                73,
+                NOW,
+                "Requirements:\n- Python and SQL.\n- Minimum 4 years of professional experience.",
+            ),
+        ]
+    )
+    service.repo.observe(
+        [
+            StatusEntry(id=72, status="active", checked_at=NOW),
+            StatusEntry(id=73, status="active", checked_at=NOW),
+        ]
+    )
+    flow = candidate("en", 2)
+    flow.options = flow.options.model_copy(
+        update={"mode": "local", "ordering_policy": "evidence_aware"}
+    )
+    flow.result = service.recommend(flow.analysis.profile, flow.preferences, flow.options)
+    flow.generated = NOW
+    assert flow.result.status == "success"
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Export triggered inference or ranking")
+
+    monkeypatch.setattr(service, "recommend", forbidden)
+    monkeypatch.setattr(RequirementInterpreter, "interpret", forbidden)
+    monkeypatch.setattr(type(service.resources._encoder), "encode_jobs", forbidden)
+
+    payload = download(flow, "test", service, "ordering-policy")()
+    files = unpack(payload)
+    assert files["manifest.json"]["ordering_policy"] == "evidence_aware"
+    assert files["preferences.json"]["ordering_policy"] == "evidence_aware"
+    assert files["diagnostics.json"]["ordering_policy"] == "evidence_aware"
+    assert "ordering_policy" in files["diagnostics.json"]["seconds"]
+    assert any(
+        row["ordering_policy"] == "evidence_aware"
+        and row["ordering_policy_version"] == "evidence_aware_v1"
+        and row["ordering_policy_parameters"] == {"prior": 0.5, "shrinkage": 0.3}
+        and row["legacy_rank"] is not None
+        and row["qualification_evidence"]["tier"] in (
+            "structured_qualification_evidence",
+            "text_and_role_only",
+            "retrieval_only",
+        )
+        for row in files["recommendations.json"]
+    )
+    with ZipFile(BytesIO(payload)) as raw_zip:
+        csv_rows = list(
+            csv.DictReader(
+                StringIO(raw_zip.read("recommendations.csv").decode("utf-8"), newline="")
+            )
+        )
+    assert len(csv_rows) == len(flow.result.recommendations)
+    assert all(row["ordering_policy"] == "evidence_aware" for row in csv_rows)

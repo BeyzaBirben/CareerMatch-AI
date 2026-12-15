@@ -129,3 +129,7 @@ The service can explicitly select the enhanced interpreter and candidate retriev
 ## Güncel gereksinim yorumu
 
 Legacy 17-F yorumu zorunlu ve tercih edilen grupları aday kanıtıyla aynı grup puanı üzerinden karşılaştırır. Açık genel alt sınır önceki deneyim formülüne girer. Tercih, belirsizlik ve teknolojiye özgü süre tek başına genel deneyim puanı oluşturmaz. Kanıt değiştiğinde göreli puan ve sıra değişebilir. [Aynı sentetik havuzdaki karşılaştırma](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## Kanıt duyarlı sıralama politikaları
+
+Görev 17-G, mevcut `legacy` göreli hibrit puanını (`0.50 / 0.35 / 0.10 / 0.05`) değiştirmeden korur ve varsayılan sıralamayı `legacy` olarak sürdürür. `QualificationEvidence` eksik kanıtı olumsuz yeterlilikten ayırır; isteğe bağlı deneysel `evidence_aware`, `coverage_adjusted` ve `evidence_grouped` sıralama politikaları ayrı `ordering_score` ve `legacy_rank` alanlarıyla izlenir. [Kanıt duyarlı sıralama doğrulaması](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

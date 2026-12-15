@@ -42,6 +42,10 @@ COLUMNS = (
     "requirements.warnings",
     "retrieval.warnings",
     "reason_codes",
+    "ordering_policy",
+    "ordering_score",
+    "legacy_rank",
+    "qualification_evidence.tier",
 )
 
 
@@ -72,7 +76,7 @@ def comparison(rows):
         for column in COLUMNS:
             value = row
             for part in column.split("."):
-                value = value[part]
+                value = value.get(part) if isinstance(value, dict) else None
             values.append(cell(value))
         writer.writerow(values)
     return stream.getvalue()
@@ -138,7 +142,8 @@ def summary(report_id, details):
             for key, values in gap["frequencies"].items()
         ],
         "## Runtime",
-        f"Profile · {system['matching_profile']} · Backend · {models['backend']}"
+        f"Profile · {system['matching_profile']} · Policy · {d.get('ordering_policy', 'legacy')}"
+        f" · Backend · {models['backend']}"
         f" · Revision · {models['revision']}",
         f"TF-IDF · {models['tfidf']} · Semantic · {models['semantic']}",
         f"Service seconds · {d['seconds']['recommendation_total']}"

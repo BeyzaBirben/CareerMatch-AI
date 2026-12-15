@@ -50,3 +50,7 @@ Weighted RRF had the highest exploratory NDCG@5, while legacy led the three expl
 ## Güncel Legacy ilan kanıtı
 
 17-F, başlık ve madde sınırlarını yerel koşullarla birleştirir. Aday gereksinimi, tercih, şirket teknolojisi ve belirsiz ifadeler ayrı yorumlanır. Genel sayısal deneyim, tercih edilen deneyim ve teknolojiye özgü süre farklı kanıt olarak taşınır. Tarihsel metrikler özgün kaynak sürümlerine aittir. [İki dilli sentetik karşılaştırma](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## Kanıt sınıflandırması ve sıralama politikası
+
+Görev 17-G, düşük kapsamlı ilanlarda metin getirim ağırlığının yükselmesi etkisini ölçmek için `QualificationEvidence` taksonomisini ve üç deneysel sıralama politikasını (`evidence_aware`, `coverage_adjusted`, `evidence_grouped`) değerlendirdi. Sabit yerel E5 sentetik karşılaştırmasında en yüksek NDCG@5 ve NDCG@10 değerlerini `legacy` koruduğu için üretim varsayılanı `legacy` olarak bırakıldı. [Sentetik sıralama karşılaştırması](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

@@ -557,3 +557,67 @@ def test_match_details_show_resolved_and_unassessable_evidence(language, tmp_pat
         assert "Python / JavaScript</span><strong>1 / 1" in chart
     finally:
         service.close()
+
+
+def test_ordering_policy_preference_invalidates_and_preserves_eight_pages(tmp_path, monkeypatch):
+    import careermatch.ui.results as views
+
+    now = datetime(2026, 12, 15, tzinfo=UTC)
+    repo = JobRepository(
+        Database(StorageConfig(path=tmp_path / "ordering.sqlite3", mode="demo")),
+        now=lambda: now,
+    )
+    service = RecommendationService(
+        repo, resources=ModelResources(repo, demo_backend=SyntheticBackend())
+    )
+    service.initialize_storage()
+    monkeypatch.setattr(views, "ranking_service", lambda source: service)
+    repo.upsert(
+        [
+            listing(81, now, "Join our backend engineering team building web services."),
+            listing(
+                82,
+                now,
+                "Requirements:\n- Python and SQL.\n- Minimum 4 years of experience.",
+            ),
+        ]
+    )
+    repo.observe(
+        [
+            StatusEntry(id=81, status="active", checked_at=now),
+            StatusEntry(id=82, status="active", checked_at=now),
+        ]
+    )
+    try:
+        assert len(PAGES) == 8
+        at = app()
+        prepare(at)
+        page(at, "preferences")
+        policy_box = next(
+            box for box in at.selectbox if box.label == translator("en")("ordering_policy")
+        )
+        assert policy_box.value == "legacy"
+        at.number_input[0].set_value(2.0).run()
+        policy_box = next(
+            box for box in at.selectbox if box.label == translator("en")("ordering_policy")
+        )
+        policy_box.set_value("evidence_aware").run()
+        assert at.session_state.flow.result is None
+        click(at, "Confirm preferences")
+        assert at.session_state.flow.options.ordering_policy == "evidence_aware"
+        page(at, "matches")
+        click(at, "Generate matches")
+        rows = [node.value for node in at.text]
+        captions = [node.value for node in at.caption]
+        assert any(
+            translator("en")("qualification_tier_structured_qualification_evidence") in row
+            for row in rows
+        )
+        assert any(translator("en")("ordering_score_label") in cap for cap in captions)
+        assert any(translator("en")("experience_shortfall_label") in cap for cap in captions)
+
+        other = app()
+        prepare(other)
+        assert other.session_state.flow.options.ordering_policy == "legacy"
+    finally:
+        service.close()

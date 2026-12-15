@@ -379,3 +379,7 @@ Bir sonraki bağımlı adım Görev 04 — CV parsing. Başlatılmadı. Commit, 
 ## Yapılandırılmış ilan deneyimi
 
 `JobRequirements.experience` kapsamı, koşul türünü, yıl cinsinden alt ve üst sınırları, kaynak birimini ve tanınan teknoloji adlarını taşır. `minimum_years` ve `experience_scope` mevcut puanlama sözleşmesidir. Kaynak açıklamada kullanılan metin aralığı iç kullanımda kalır. `interpretation_version=bilingual-1` yeni Legacy yorumunu tanımlar. [Kanıt ve sıfır deneyim politikası](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## Yeterlilik kanıtı ve sıralama politikası sözleşmesi
+
+`QualificationEvidence` beş kanıt düzeyini (`structured_qualification_evidence`, `limited_qualification_evidence`, `text_and_role_only`, `retrieval_only`, `unscorable`), `positive_signals`, bilinen uyumsuzluklar için `negative_signals`, profilde desteklenmeyen şartlar için `unsupported_signals`, `unassessable_signals` ve eksik bileşenleri taşır; eksik CV kanıtı `negative_signals` içine yazılmaz. `HybridMatch` ve `RecommendationItem`, özgün `final_score` / `relative_score` alanlarını koruyarak `ordering_policy`, `ordering_policy_version`, `ordering_policy_parameters`, `ordering_score`, `legacy_rank` ve `ordering_reasons` ek alanlarını içerir. [Kanıt taksonomisi ve sıralama sözleşmesi](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

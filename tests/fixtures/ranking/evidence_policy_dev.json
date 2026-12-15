@@ -1,0 +1,201 @@
+{
+  "metadata": {
+    "dataset": "evidence_policy_dev_v1",
+    "purpose": "Development fixture for comparing evidence-aware ordering policy variants and parameters.",
+    "authorship": "AI-assisted synthetic engineering fixtures and relevance labels; 0 independent human reviews.",
+    "grade_definitions": {
+      "0": "Unrelated or clearly unsuitable under the stated evidence.",
+      "1": "Weak or limited relationship.",
+      "2": "Relevant with meaningful compatibility or plausible suitability.",
+      "3": "Strongly supported relevance and compatibility."
+    }
+  },
+  "jobs": [
+    {
+      "id": "dev-1",
+      "lang": "en",
+      "title": "Backend Developer",
+      "description": "Join our engineering squad building distributed payment workflows and API gateways for remote commerce teams.\nResponsibilities:\n- Design resilient backend services and observability dashboards.\n- Collaborate with product managers across European time zones.",
+      "scenario": "strong_text_no_requirements",
+      "quality": "full"
+    },
+    {
+      "id": "dev-2",
+      "lang": "en",
+      "title": "Backend Developer",
+      "description": "We build internal logistics scheduling services.\nRequirements:\n- Proficiency in Python or Java.\n- Strong knowledge of SQL and PostgreSQL.\n- Minimum 2 years of professional experience.\nBonus points:\n- Docker.",
+      "scenario": "moderate_text_strong_compatibility",
+      "quality": "full"
+    },
+    {
+      "id": "dev-3",
+      "lang": "en",
+      "title": "Backend Developer",
+      "description": "High-throughput API platform for developer infrastructure.\nRequired qualifications:\n- Must have experience with Go, Kubernetes and Terraform.\n- At least 4 years of professional experience.",
+      "scenario": "strong_text_missing_mandatory",
+      "quality": "full"
+    },
+    {
+      "id": "dev-4",
+      "lang": "en",
+      "title": "Senior Backend Engineer",
+      "description": "Core API reliability role.\nWhat you bring:\n- Python and PostgreSQL.\n- Docker.\nAbout us:\nOur team maintains public developer portals.",
+      "scenario": "senior_title_no_numeric_experience",
+      "quality": "full"
+    },
+    {
+      "id": "dev-5",
+      "lang": "en",
+      "title": "Backend Developer",
+      "description": "Enterprise ledger systems.\nRequirements:\n- Python and SQL.\n- Minimum 6 years of software development experience.",
+      "scenario": "high_numeric_minimum",
+      "quality": "full"
+    },
+    {
+      "id": "dev-6",
+      "lang": "en",
+      "title": "Frontend Developer",
+      "description": "Requirements: React and TypeScript. At least 1 year of experience.",
+      "scenario": "sparse_relevant",
+      "quality": "full"
+    },
+    {
+      "id": "dev-7",
+      "lang": "en",
+      "title": "Frontend Developer",
+      "description": "Our company builds multi-cloud telemetry pipelines and developer dashboards with extensive operational documentation.\nRequired qualifications:\n- Python, Go and Kubernetes.\n- Minimum 5 years of professional experience.\nPreferred qualifications:\n- JavaScript.",
+      "scenario": "detailed_irrelevant",
+      "quality": "full"
+    },
+    {
+      "id": "dev-8",
+      "lang": "tr",
+      "title": "Veri Analisti",
+      "description": "İş tanımı:\nMüşteri yolculuğu raporlamaları ve haftalık iş zekası sunumları hazırlayan ekibimize katılın.\nHakkımızda:\nUzaktan çalışan ürün ve operasyon ekipleriyle düzenli analiz toplantıları yürütürüz.",
+      "scenario": "tr_strong_text_no_requirements",
+      "quality": "full"
+    },
+    {
+      "id": "dev-9",
+      "lang": "tr",
+      "title": "Veri Analisti",
+      "description": "Teknik gereksinimler:\n- SQL ve Pandas bilgisi zorunludur.\n- En az 2 yıl deneyim.\nArtı özellikler:\n- Python bilgisi.",
+      "scenario": "tr_strong_compatibility",
+      "quality": "full"
+    },
+    {
+      "id": "dev-10",
+      "lang": "tr",
+      "title": "Mobil Uygulama Geliştirici",
+      "description": "Aranan nitelikler:\n- Flutter ve Dart bilgisi.\n- Deneyim şartı aranmaz.\nTercihen:\n- SQLite.",
+      "scenario": "tr_zero_experience_required",
+      "quality": "full"
+    },
+    {
+      "id": "dev-11",
+      "lang": "tr",
+      "title": "Backend Geliştirici",
+      "description": "Olmazsa olmazlar:\n- Python ile en az 3 yıl deneyim.\n- FastAPI veya Django.\nTercih edilen nitelikler:\n- Docker.",
+      "scenario": "tr_tech_specific_tenure",
+      "quality": "full"
+    },
+    {
+      "id": "dev-12",
+      "lang": "tr",
+      "title": "Lead Junior Software Engineer",
+      "description": "Genel nitelikler:\n- SQL ve Docker.\n- Ekibimiz 2021 yılında kurulmuştur.",
+      "scenario": "tr_conflicting_seniority_ambiguous",
+      "quality": "full"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "dev-en-backend",
+      "lang": "en",
+      "role": "Backend Developer",
+      "years": 2,
+      "text": "Fictional backend developer. Built Python, FastAPI, SQL, PostgreSQL and Docker services.",
+      "grades": {
+        "dev-1": 2,
+        "dev-2": 3,
+        "dev-3": 0,
+        "dev-4": 2,
+        "dev-5": 1,
+        "dev-6": 0,
+        "dev-7": 1,
+        "dev-8": 0,
+        "dev-9": 1,
+        "dev-10": 0,
+        "dev-11": 2,
+        "dev-12": 1
+      },
+      "uncertain": ["dev-1", "dev-4", "dev-11", "dev-12"]
+    },
+    {
+      "id": "dev-en-frontend-jr",
+      "lang": "en",
+      "role": "Frontend Developer",
+      "years": 1,
+      "text": "Junior frontend engineer building web interfaces with React, TypeScript, JavaScript and CSS.",
+      "grades": {
+        "dev-1": 0,
+        "dev-2": 0,
+        "dev-3": 0,
+        "dev-4": 0,
+        "dev-5": 0,
+        "dev-6": 3,
+        "dev-7": 1,
+        "dev-8": 0,
+        "dev-9": 0,
+        "dev-10": 0,
+        "dev-11": 0,
+        "dev-12": 0
+      },
+      "uncertain": ["dev-7"]
+    },
+    {
+      "id": "dev-tr-data",
+      "lang": "tr",
+      "role": "Data Analyst",
+      "years": 3,
+      "text": "Veri analisti olarak SQL, Python ve Pandas ile iş zekası raporları ve veri analizleri geliştirdim.",
+      "grades": {
+        "dev-1": 0,
+        "dev-2": 1,
+        "dev-3": 0,
+        "dev-4": 1,
+        "dev-5": 0,
+        "dev-6": 0,
+        "dev-7": 0,
+        "dev-8": 2,
+        "dev-9": 3,
+        "dev-10": 0,
+        "dev-11": 1,
+        "dev-12": 1
+      },
+      "uncertain": ["dev-8", "dev-12"]
+    },
+    {
+      "id": "dev-tr-mobile-0",
+      "lang": "tr",
+      "role": "Mobile Developer",
+      "years": 0,
+      "text": "Yeni mezun mobil geliştirici. Flutter, Dart ve SQLite kullanarak mobil uygulamalar geliştirdim.",
+      "grades": {
+        "dev-1": 0,
+        "dev-2": 0,
+        "dev-3": 0,
+        "dev-4": 0,
+        "dev-5": 0,
+        "dev-6": 0,
+        "dev-7": 0,
+        "dev-8": 0,
+        "dev-9": 0,
+        "dev-10": 3,
+        "dev-11": 0,
+        "dev-12": 0
+      },
+      "uncertain": []
+    }
+  ]
+}
