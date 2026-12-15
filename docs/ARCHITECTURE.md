@@ -258,3 +258,7 @@ Mevcut hibrit sıralayıcı için uyumluluk sentetik PDF/DOCX entegrasyonu ile d
 ## Task 15 evaluation path
 
 The offline evaluation package runs the versioned rankers over one judged pool and binds the selected configuration to its source, data and runtime hashes. Service integration is described in [Model quality improvements](MODEL_QUALITY_IMPROVEMENTS.md).
+
+## Task 17-H bounded job interpretation cache
+
+`ModelResources` owns a bounded, thread-safe, process-local LRU `JobInterpretationCache` (`1024` entries, `8 MiB` serialized payload ceiling) storing immutable job-only interpretations (`JobRequirements`, `RoleEvidence`, `SeniorityEvidence`) keyed by a deterministic SHA-256 content/version/taxonomy/catalog identity. Candidate state, ranking policy, explanation language, and live availability remain uncached and are evaluated per request inside the single ranking worker. See [RW07 interpretation cache validation](REAL_WORLD_JOB_INTERPRETATION_CACHE_VALIDATION.md).

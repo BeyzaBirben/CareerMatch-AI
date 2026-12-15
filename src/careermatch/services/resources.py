@@ -7,6 +7,7 @@ from careermatch.matching.embeddings.backend import EmbeddingBackend
 from careermatch.matching.exceptions import MatchingError, MatchingErrorCode
 from careermatch.matching.hybrid import HybridRanker
 from careermatch.matching.hybrid.config import HybridRankingConfig, Weights
+from careermatch.matching.hybrid.interpretation_cache import JobInterpretationCache
 from careermatch.matching.persistence import DEFAULT_ARTIFACT_ROOT, load_baseline
 from careermatch.matching.tfidf_baseline import TfidfBaseline
 from careermatch.services.models import Language
@@ -27,6 +28,7 @@ class ModelResources:
         demo_backend: EmbeddingBackend | None = None,
         profile: str = "legacy",
         weights: Weights | None = None,
+        interpretation_cache: JobInterpretationCache | None = None,
     ):
         if profile not in ("legacy", "experimental-1.1.0", "experimental-1.2.0"):
             raise ValueError("Unknown matching profile")
@@ -41,15 +43,25 @@ class ModelResources:
         if demo_backend is not None and repo.db.config.mode != "demo":
             raise ValueError("Injected encoders require isolated demo storage.")
         self.cache = SQLiteJobCache(repo)
+        self.interpretation_cache = (
+            interpretation_cache
+            if interpretation_cache is not None
+            else JobInterpretationCache()
+        )
         self._backend = demo_backend
         self.lock = RLock()
         self.reset()
+
+    def invalidate_source(self, provider: str, *, reason: str = "permission_revoked") -> int:
+        with self.lock:
+            return self.interpretation_cache.invalidate_source(provider, reason=reason)
 
     def reset(self) -> None:
         with self.lock:
             self._baseline = None
             self._encoder = None
             self._rankers = {}
+            self.interpretation_cache.clear(reason="resource_reset")
 
     def ranker(
         self,
@@ -99,6 +111,7 @@ class ModelResources:
                     self._baseline,
                     self._encoder,
                     HybridRankingConfig(language=language, weights=self.weights),
+                    interpretation_cache=self.interpretation_cache,
                 )
             ids.update(
                 matching_profile=self.profile,

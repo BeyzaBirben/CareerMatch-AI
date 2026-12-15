@@ -59,11 +59,16 @@ def diagnostics(flow: Workflow, t) -> None:
     result = flow.result
     if result is None:
         return
+    interp = result.interpretation_cache
     with st.expander(t("diagnostics")):
         for key, value in (
             ("seconds", round(result.seconds.get("recommendation_total", 0), 3)),
             ("hits", result.cache.hits),
             ("misses", result.cache.misses),
+            ("interp_hits", interp.hits),
+            ("interp_misses", interp.misses),
+            ("interp_calls", interp.interpreter_calls),
+            ("interp_seconds", round(result.seconds.get("job_interpretation", 0), 4)),
             ("tfidf_initializations", result.counts.get("tfidf_initializations", 0)),
             ("e5_initializations", result.counts.get("e5_initializations", 0)),
             ("sim_attempts" if result.source_mode == "demo" else "attempts", result.sync.attempts),
@@ -490,6 +495,12 @@ def status_page(flow: Workflow, source: str, t) -> None:
     with st.container(border=True):
         st.subheader(t("job_vectors"))
         st.text(f"{t('cache')} · {stats['cached_embeddings']}")
+    snap = service.resources.interpretation_cache.snapshot()
+    with st.container(border=True):
+        st.subheader(t("job_interpretation_cache"))
+        st.text(f"{t('interp_entries')} · {snap.entries} / {snap.max_entries}")
+        st.text(f"{t('interp_payload')} · {snap.payload_bytes} / {snap.max_bytes}")
+        st.text(f"{t('interp_evictions')} · {snap.total_evictions}")
     if flow.result:
         diagnostics(flow, t)
     else:

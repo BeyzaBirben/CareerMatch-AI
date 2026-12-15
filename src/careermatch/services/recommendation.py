@@ -7,6 +7,7 @@ from time import perf_counter
 from careermatch.matching.embeddings.exceptions import EmbeddingError
 from careermatch.matching.exceptions import MatchingError
 from careermatch.matching.hybrid.evidence_policy import enrich_qualification_seniority
+from careermatch.matching.hybrid.interpretation_cache import InterpretationCacheMetrics
 from careermatch.matching.hybrid.models import HybridMatch
 from careermatch.planning import QueryPlanner, SearchPreferences
 from careermatch.providers import JobDiscoveryService, ProviderRegistry, load_board_catalog
@@ -210,6 +211,11 @@ class RecommendationService:
         ids = {}
         sync = SyncReport("local_only")
         cache = CacheMetrics()
+        interp_cache = InterpretationCacheMetrics(
+            cache_version=self.resources.interpretation_cache.cache_version,
+            max_entries=self.resources.interpretation_cache.max_entries,
+            max_bytes=self.resources.interpretation_cache.max_bytes,
+        )
         summary = PoolSummary()
         plan = None
         language = "en"
@@ -226,6 +232,7 @@ class RecommendationService:
                 recommendations=items,
                 counts=counts,
                 cache=cache,
+                interpretation_cache=interp_cache,
                 model_ids=ids,
                 seconds=times | {"recommendation_total": perf_counter() - start},
                 warnings=tuple(warnings),
@@ -282,6 +289,7 @@ class RecommendationService:
                 counts,
                 times,
                 cache,
+                interp_cache,
                 ids,
                 warnings,
             )
@@ -299,6 +307,23 @@ class RecommendationService:
         except Exception:
             return finish("internal_error")
 
+    def _purge_revoked_cache(self, interp_cache: InterpretationCacheMetrics) -> None:
+        cached_providers = self.resources.interpretation_cache.providers()
+        if not cached_providers:
+            return
+        with self.repo.db.connection() as conn:
+            for provider in cached_providers:
+                if not all(
+                    self.repo.allowed(conn, provider, op) for op in ("process", "display")
+                ):
+                    removed = self.resources.interpretation_cache.invalidate_source(
+                        provider, reason="permission_revoked"
+                    )
+                    if removed:
+                        interp_cache.invalidations += removed
+                        if "permission_revoked" not in interp_cache.invalidation_reasons:
+                            interp_cache.invalidation_reasons += ("permission_revoked",)
+
     def _rank(
         self,
         profile,
@@ -309,9 +334,11 @@ class RecommendationService:
         counts,
         times,
         cache,
+        interp_cache,
         ids,
         warnings,
     ):
+        self._purge_revoked_cache(interp_cache)
         filters = prepared.filters
         pool = read_pool(self.repo, filters, self.config.pool_budget, times)
         summary = pool.summary
@@ -338,9 +365,18 @@ class RecommendationService:
             except (ValueError, OSError, RuntimeError):
                 return summary, (), "model_unavailable"
             jobs = tuple(entry.stored.listing.job for entry in pool.entries)
+            seniority_labels = {
+                entry.identity: entry.stored.listing.metadata.seniority
+                for entry in pool.entries
+            }
             try:
                 counts["index_builds"] += 1
-                index = ranker.build_index(jobs, timings=times)
+                index = ranker.build_index(
+                    jobs,
+                    timings=times,
+                    seniority_labels=seniority_labels,
+                    interpretation_metrics=interp_cache,
+                )
                 start = perf_counter()
                 ranked = ranker.rank(
                     profile,
@@ -355,6 +391,7 @@ class RecommendationService:
             except StorageError:
                 latest = read_pool(self.repo, filters, self.config.pool_budget, {})
                 if pool.versions != latest.versions:
+                    self._purge_revoked_cache(interp_cache)
                     return latest.summary, (), "pool_changed"
                 raise
             except (EmbeddingError, MatchingError) as exc:
@@ -371,6 +408,7 @@ class RecommendationService:
         latest = read_pool(self.repo, filters, self.config.pool_budget, {})
         times["final_validation"] = perf_counter() - step
         if pool.versions != latest.versions:
+            self._purge_revoked_cache(interp_cache)
             return latest.summary, (), "pool_changed"
         entries = {entry.identity: entry for entry in latest.entries}
         return (

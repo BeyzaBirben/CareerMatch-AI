@@ -621,3 +621,31 @@ def test_ordering_policy_preference_invalidates_and_preserves_eight_pages(tmp_pa
         assert other.session_state.flow.options.ordering_policy == "legacy"
     finally:
         service.close()
+
+
+@pytest.mark.parametrize("language", ["en", "tr"])
+def test_ui_bilingual_interpretation_cache_status_and_candidate_clear_preserves_cache(language):
+    at = app()
+    prepare(at)
+    at.selectbox(key="language").set_value(language).run()
+    t = translator(language)
+    click(at, t("generate"))
+    first = at.session_state.flow.result
+    assert first.interpretation_cache.requested == 3
+    text_rows = [node.value for node in at.text]
+    assert any(t("interp_hits") in row for row in text_rows)
+    assert any(t("interp_misses") in row for row in text_rows)
+    assert any(t("interp_calls") in row for row in text_rows)
+    assert any(t("hits") in row for row in text_rows)
+    page(at, "status")
+    subheaders = [node.value for node in at.subheader]
+    assert t("job_vectors") in subheaders
+    assert t("job_interpretation_cache") in subheaders
+    assert any(t("interp_entries") in node.value for node in at.text)
+    service = ranking_service("test")
+    before_entries = service.resources.interpretation_cache.snapshot().entries
+    assert before_entries >= 3
+    click(at, t("clear"))
+    assert at.session_state.flow.analysis is None
+    assert service.resources.interpretation_cache.snapshot().entries == before_entries
+    assert len(PAGES) == 8

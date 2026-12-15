@@ -7,6 +7,7 @@ from careermatch.contracts.base import ContractModel
 from careermatch.contracts.titles import RoleEvidence, SeniorityCompatibility, SeniorityEvidence
 from careermatch.contracts.validation import NonNegativeFloat
 from careermatch.matching.hybrid.config import OrderingPolicy
+from careermatch.matching.hybrid.interpretation_cache import InterpretationCacheMetrics
 from careermatch.matching.hybrid.models import (
     Components,
     EvidenceAssessment,
@@ -128,6 +129,9 @@ class RecommendationResult(SessionResult):
     recommendations: tuple[RecommendationItem, ...] = Field(default=(), repr=False)
     plan: JobSearchPlan | None = Field(default=None, exclude=True, repr=False)
     cache: CacheMetrics = Field(default_factory=CacheMetrics)
+    interpretation_cache: InterpretationCacheMetrics = Field(
+        default_factory=InterpretationCacheMetrics
+    )
     counts: dict[str, int]
     seconds: dict[str, float]
     model_ids: dict[str, str]
