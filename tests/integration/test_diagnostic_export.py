@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 import pytest
 
+from careermatch.matching.hybrid import HybridRanker
 from careermatch.matching.hybrid.models import Requirement
 from careermatch.providers.jobicy.models import StatusEntry
 from careermatch.services import CandidateService, ModelResources, RecommendationService
@@ -99,6 +100,7 @@ def test_snapshot_and_scores(service, language, years):
     assert datetime.fromisoformat(m["generated_at"]).utcoffset() == timedelta(0)
     prefs = files["preferences.json"]
     assert prefs["years_experience"] == years
+    assert prefs["seniority_levels"] == []
     assert "country" not in prefs and "city" not in prefs and prefs["language"] == language
     c = files["candidate_analysis.json"]
     assert c["accepted"] == ["Python", "SQL"] and c["additional_confirmed"] == ["Java"]
@@ -115,7 +117,11 @@ def test_snapshot_and_scores(service, language, years):
         assert row["quality"] == job.quality.model_dump()
         assert row["retrieval"] == job.retrieval.model_dump(mode="json")
         assert row["explanation"] == job.explanation
-        assert row["recognized_role"] is None
+        assert row["recognized_role"] == job.role_evidence.display_name
+        assert row["role_evidence"]["role_id"] == job.role_evidence.role_id
+        assert row["role_evidence"]["status"] == job.role_evidence.status
+        assert row["seniority"]["status"] == job.seniority.status
+        assert row["seniority_compatibility"] == "unrestricted"
         assert row["role_code"] in job.reason_codes
         assert row["model_ids"] == flow.result.model_ids
     assert rows[0]["quality"]["configured_weights"] != rows[0]["quality"]["effective_weights"]
@@ -125,6 +131,8 @@ def test_snapshot_and_scores(service, language, years):
     assert d["cache"]["hit_rate"] == 0 and d["sync"]["attempts"] == 4
     assert d["seconds"]["recommendation_total"] == flow.result.seconds["recommendation_total"]
     assert d["ranked"] == 3 and d["pool"]["stored"] == 6
+    assert d["pool"]["seniority_unknown"] == 3
+    assert d["pool"]["seniority_excluded"] == 0
     system = files["system_status.json"]
     assert system["storage"]["availability"]["closed"] == 1 and system["encoder_initialized"]
     assert not system["permissions"]["lever"]["display"]
@@ -149,6 +157,7 @@ def test_no_recomputation_or_candidate_data(service, monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(CandidateService, "analyze_resume", forbidden)
     monkeypatch.setattr(service, "recommend", forbidden)
+    monkeypatch.setattr(HybridRanker, "interpret_job_role", forbidden)
     monkeypatch.setattr(service, "_sync", forbidden)
     monkeypatch.setattr(service.resources, "ranker", forbidden)
     monkeypatch.setattr(type(service.resources._encoder), "encode_jobs", forbidden)

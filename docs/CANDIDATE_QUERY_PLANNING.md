@@ -184,6 +184,10 @@ Alt düzey fonksiyonlar güvenli PlanningError üretir; QueryPlanner.plan tercih
 hatalarını invalid_preferences durumuna dönüştürür. Bozuk katalog veya geçersiz
 CandidateProfile sessizce eksik bilgi durumuna çevrilmez.
 
+### İlan kıdemi tercihi
+
+`SearchFilters.seniority_levels`, adayın onayladığı isteğe bağlı ilan havuzu filtresidir. Boş seçim bütün kıdem durumlarını kapsar. `unknown` yalnızca çözümlenemeyen kıdemi dahil eder. Çelişkili kanıt, etkin bir kıdem filtresinde dışarıda kalır. Sorgu ifadesine kıdem ekleyen mevcut `SearchPreferences.seniority` seçeneğinin işlevi ayrıdır. İlan havuzu tercihi sorgu terimi üretmez ve aday deneyiminden türetilmez. [Rol ve kıdem doğrulaması](REAL_WORLD_ROLE_SENIORITY_VALIDATION.md)
+
 ## Gizlilik ve sağlayıcı sınırı
 
 JobSearchPlan içinde CandidateProfile veya CandidateSearchProfile yer almaz.

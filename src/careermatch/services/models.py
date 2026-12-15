@@ -4,6 +4,7 @@ from typing import Annotated, Literal, Self
 from pydantic import Field
 
 from careermatch.contracts.base import ContractModel
+from careermatch.contracts.titles import RoleEvidence, SeniorityCompatibility, SeniorityEvidence
 from careermatch.contracts.validation import NonNegativeFloat
 from careermatch.matching.hybrid.models import (
     Components,
@@ -67,6 +68,9 @@ class PoolSummary(ContractModel):
     unknown: int = 0
     filter_rejected: int = 0
     filter_unverifiable: int = 0
+    seniority_excluded: int = 0
+    seniority_unknown: int = 0
+    seniority_conflicting: int = 0
     eligible: int = 0
     selected: int = 0
     omitted: int = 0
@@ -100,6 +104,9 @@ class RecommendationItem(ContractModel):
     reason_codes: tuple[str, ...]
     explanation: str
     evidence_limitation: str | None = None
+    role_evidence: RoleEvidence | None = None
+    seniority: SeniorityEvidence | None = None
+    seniority_compatibility: SeniorityCompatibility | None = None
 
 
 class RecommendationResult(SessionResult):

@@ -300,6 +300,15 @@ def preferences_page(flow: Workflow, source: str, language: str, t) -> None:
             format_func=t,
         )
         field(flow, t, "age", st.number_input, None, min_value=1, step=1, value=None)
+        field(
+            flow, t, "seniority_levels", st.multiselect, [],
+            options=(
+                "internship", "junior", "mid", "senior", "staff", "principal",
+                "lead", "manager", "director", "unknown",
+            ),
+            format_func=lambda value: t("seniority_" + value),
+            help=t("seniority_help"),
+        )
     st.subheader(t("settings"))
     default_k = RecommendationConfig.load().default_top_k
     count_column, language_column = st.columns(2)

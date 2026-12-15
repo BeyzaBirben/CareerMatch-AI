@@ -76,6 +76,39 @@ def diagnostics(flow: Workflow, t) -> None:
             st.text(" · ".join(result.warnings))
 
 
+def title_details(item: RecommendationItem, flow: Workflow, t) -> None:
+    role = item.role_evidence
+    display = role.display_name if role else None
+    if role and st.session_state.get("language") == "tr":
+        display = role.display_name_tr or display
+    st.text(f"{t('recognized_role')} · {display or t('unknown_value')}")
+    if role:
+        st.text(f"{t('role_status')} · {t('role_' + role.status)}")
+    role_code = next(
+        (code for code in item.reason_codes if code.startswith("ROLE_")), "ROLE_UNKNOWN"
+    )
+    st.text(f"{t('role_comparison')} · {t(role_code) if role_code in TEXT else role_code}")
+
+    seniority = item.seniority
+    if seniority is None:
+        return
+    level = t("seniority_" + (seniority.level or seniority.status))
+    st.text(f"{t('seniority_resolved')} · {level}")
+    title_levels = ", ".join(t("seniority_" + value) for value in seniority.title_levels)
+    st.text(f"{t('seniority_title')} · {title_levels or t('unknown_value')}")
+    provider_label = seniority.provider_label or t("unknown_value")
+    st.text(f"{t('seniority_provider')} · {provider_label}")
+    if seniority.employment_level:
+        st.text(f"{t('seniority_employment')} · {t('seniority_' + seniority.employment_level)}")
+    levels = flow.preferences.filters.seniority_levels if flow.preferences.filters else ()
+    selected = ", ".join(t("seniority_" + value) for value in levels)
+    st.text(f"{t('seniority_levels')} · {selected or t('seniority_unrestricted')}")
+    if item.seniority_compatibility:
+        st.text(
+            t("seniority_compatibility") + " · " + t("seniority_" + item.seniority_compatibility)
+        )
+
+
 def card(item: RecommendationItem, flow: Workflow, t) -> None:
     demo = item.source_state == "demo"
     with st.container(border=True):
@@ -133,7 +166,7 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
                 )
                 st.text(f"{t(key)} · {value_text}")
             st.text(f"{t('roles')} · {', '.join(flow.preferences.selected_roles)}")
-            st.caption(t("role_unreported"))
+            title_details(item, flow, t)
             st.text(f"{t('quality')} · {t(item.evidence.description_quality)}")
             for key in (
                 "matched_required",
@@ -198,6 +231,8 @@ def matches_page(flow: Workflow, source: str, t) -> None:
     if result.recommendations and not visible(flow, source, t):
         return
     p = result.pool
+    if result.status == "no_jobs_matching_filters" and p.seniority_excluded and not p.eligible:
+        st.info(t("seniority_empty"))
     summary(
         [
             (t("sim_active" if source != "live" else "fresh_active"), p.fresh_active),
@@ -214,6 +249,13 @@ def matches_page(flow: Workflow, source: str, t) -> None:
                 for k in ("compatible", "incompatible", "unknown", "omitted")
             )
         )
+        if p.seniority_unknown or p.seniority_conflicting or p.seniority_excluded:
+            st.text(
+                "   ·   ".join(
+                    f"{t(k)} {getattr(p, k)}"
+                    for k in ("seniority_unknown", "seniority_conflicting", "seniority_excluded")
+                )
+            )
     if p.omitted:
         st.warning(f"{t('truncated')} {t('omitted')} · {p.omitted}")
     if result.recommendations:

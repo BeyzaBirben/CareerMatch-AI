@@ -36,6 +36,7 @@ COLUMNS = (
     "evidence.description_quality",
     "recognized_role",
     "role_code",
+    "seniority_compatibility",
     "requirements.minimum_years",
     "requirements.experience_scope",
     "requirements.warnings",
@@ -116,6 +117,7 @@ def summary(report_id, details):
         f"Employment · {', '.join(p['employment_types'] or []) or 'unspecified'}"
         f" · Maximum age (days) · {p['max_age_days']}"
         f" · Requested · {p['top_k']}",
+        f"Seniority levels · {', '.join(p['seniority_levels'] or []) or 'unrestricted'}",
         "## Recommendations",
         f"Ranking · {d['ranking']} ({d['status']})",
         f"Stored · {pool.get('stored')} · Fresh · {pool.get('fresh_active')}"

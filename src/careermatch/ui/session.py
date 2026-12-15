@@ -58,6 +58,7 @@ class Workflow:
                 remote_only=v.get("remote", True),
                 employment_types=v.get("employment") or None,
                 max_age_days=v.get("age"),
+                seniority_levels=v.get("seniority_levels", ()),
                 providers=("jobicy",),
                 max_results=v.get("top_k", default_k),
             ),

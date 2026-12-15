@@ -1,0 +1,114 @@
+[
+  [
+    "Associate Front-End Engineer",
+    "frontend_developer",
+    "junior",
+    "normalized",
+    null
+  ],
+  [
+    "Cloud Infrastructure Engineer (Reliability Team)",
+    "cloud_engineer",
+    null,
+    "normalized",
+    null
+  ],
+  [
+    "Yazılım Mühendisi",
+    "software_engineer",
+    null,
+    "exact",
+    null
+  ],
+  [
+    "Kıdemli Veri Mühendisi",
+    "data_engineer",
+    "senior",
+    "normalized",
+    "Any"
+  ],
+  [
+    "Principal QA Engineer | Northstar Labs",
+    "qa_automation_engineer",
+    "principal",
+    "normalized",
+    "Senior"
+  ],
+  [
+    "DevOps Engineer — Remote",
+    "devops_engineer",
+    null,
+    "normalized",
+    "Mid-Level"
+  ],
+  [
+    "Senior Software Engineer — Engineering Manager",
+    null,
+    "senior",
+    "ambiguous",
+    "Senior"
+  ],
+  [
+    "Senior Software Engineering Recruiter",
+    null,
+    "senior",
+    "unknown",
+    null
+  ],
+  [
+    "Director of Platform Engineering",
+    null,
+    "director",
+    "unknown",
+    null
+  ],
+  [
+    "Flutter Engineer / iOS Engineer",
+    null,
+    null,
+    "ambiguous",
+    null
+  ],
+  [
+    "ML Engineer, Operations",
+    "machine_learning_engineer",
+    null,
+    "normalized",
+    null
+  ],
+  [
+    "Front End Developer",
+    "frontend_developer",
+    null,
+    "exact",
+    "Junior"
+  ],
+  [
+    "Stajyer Mobil Geliştirici",
+    "mobile_developer",
+    "internship",
+    "normalized",
+    "Internship"
+  ],
+  [
+    "Backended Engineer",
+    null,
+    null,
+    "unknown",
+    null
+  ],
+  [
+    "Lead Salesforce Consultant",
+    null,
+    "lead",
+    "unknown",
+    null
+  ],
+  [
+    "Mid-Level Android Engineer",
+    "android_developer",
+    "mid",
+    "normalized",
+    null
+  ]
+]
