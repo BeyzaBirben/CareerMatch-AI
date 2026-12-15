@@ -226,3 +226,95 @@ def test_absent_skill_tenure_is_not_absent_career_experience(job, interpreter, d
 )
 def test_uppercase_turkish_numbers_use_unicode_case_rules(job, interpreter, description, expected):
     assert interpreter.interpret(job(description)).minimum_years == expected
+
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "We hire at all levels. Our team includes new graduates and engineers with 20 years "
+        "of experience.",
+        "We hire at all levels, from new graduates to product leaders with 20 years of "
+        "experience.",
+        "We hire at all levels and our team includes both new graduates and product leaders "
+        "with 20 years of experience.",
+        "You will join a team that includes new graduates and product leaders with 20 years "
+        "of experience.",
+        "Work alongside product leaders with 20 years of experience.",
+        "Our founders have 15 years of industry experience.",
+        "Our engineering team has a combined 40 years of experience.",
+        "We have been building software for 10 years.",
+        "Our clients have 10+ years of domain experience.",
+        "Our current employees average 8 years of experience.",
+        "With 12 years of experience in the market, our company serves global teams.",
+        "Founded by veterans with 20 years of experience.",
+        "Ekibimizde 20 yıllık deneyime sahip mühendisler bulunmaktadır.",
+        "Ekibimizde 20 yıl deneyimli mühendisler bulunmaktadır.",
+        "Kurucularımızın 15 yıllık sektör deneyimi vardır.",
+        "Şirketimiz 10 yıldır yazılım geliştirmektedir.",
+        "Müşterilerimiz 15 yıllık sektör deneyimine sahiptir.",
+    ],
+)
+def test_non_candidate_team_founder_company_experience_ignored(job, interpreter, description):
+    result = interpreter.interpret(job(description, title="Product Engineer (all levels)"))
+    assert result.minimum_years is None
+    assert result.experience == ()
+    assert result.experience_scope == "uncertain"
+    for years in (1.0, 2.0, 3.0):
+        assert match_experience(years, result)[0] is None
+
+
+@pytest.mark.parametrize(
+    ("description", "expected_years"),
+    [
+        ("Candidates must have at least three years of experience.", 3.0),
+        ("You should have five years of professional experience.", 5.0),
+        ("At least two years of experience working in an engineering team.", 2.0),
+        ("We are looking for a developer with three years of experience.", 3.0),
+        ("We are seeking an engineer with at least 4 years of experience.", 4.0),
+        ("En az üç yıl yazılım geliştirme deneyimi olan adaylar.", 3.0),
+        ("Adayların iki yıl ekip çalışması deneyimine sahip olması gerekir.", 2.0),
+    ],
+)
+def test_genuine_candidate_experience_including_team_context_preserved(
+    job, interpreter, description, expected_years
+):
+    result = interpreter.interpret(job(description))
+    assert (result.minimum_years, result.experience_scope) == (expected_years, "general")
+    assert len(result.experience) == 1
+    assert result.experience[0].kind == "mandatory"
+
+
+@pytest.mark.parametrize(
+    ("description", "expected_min", "expected_kind"),
+    [
+        (
+            "Our founders have 20 years of experience. Applicants must have at least two years "
+            "of software development experience.",
+            2.0,
+            "mandatory",
+        ),
+        (
+            "Our team includes experienced engineers, but no prior experience is required from "
+            "applicants.",
+            0.0,
+            "not_required",
+        ),
+        (
+            "Ekibimizde 15 yıllık deneyime sahip mühendisler vardır. Adaylardan en az iki yıl "
+            "deneyim beklenmektedir.",
+            2.0,
+            "mandatory",
+        ),
+    ],
+)
+def test_mixed_company_and_candidate_experience_statements(
+    job, interpreter, description, expected_min, expected_kind
+):
+    result = interpreter.interpret(job(description))
+    assert (result.minimum_years, result.experience_scope) == (expected_min, "general")
+    assert "CONTRADICTORY_EXPERIENCE" not in result.warnings
+    assert len(result.experience) == 1
+    assert result.experience[0].kind == expected_kind
+    if expected_min == 0.0:
+        assert match_experience(0.0, result)[0] == 1.0
+        assert match_experience(None, result)[0] is None

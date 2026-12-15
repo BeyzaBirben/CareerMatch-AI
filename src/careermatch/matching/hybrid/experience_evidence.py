@@ -43,7 +43,14 @@ DURATION = re.compile(
     re.IGNORECASE,
 )
 SENTENCE_BREAK = re.compile(r"[;\n]+|(?<=[.!?])\s+")
-EXPERIENCE_TERM = r"(?:experience|deneyim(?:i|de|li)?|tecrübe(?:si|li)?)"
+EXPERIENCE_TERM = (
+    r"(?:experience|deneyim(?:i|in|ine|ini|inde|e|de|li|iyle)?|"
+    r"tecrübe(?:si|sine|sini|sinde|ye|de|li|siyle)?)"
+)
+FOLDED_EXPERIENCE_TERM = (
+    r"(?:experience|deneyim(?:i|in|ine|ini|inde|e|de|li|iyle)?|"
+    r"tecrube(?:si|sine|sini|sinde|ye|de|li|siyle)?)"
+)
 EXPERIENCE = re.compile(rf"\b{EXPERIENCE_TERM}\b", re.IGNORECASE)
 DEVELOPMENT = re.compile(
     r"\b(?:(?:software|backend|back-end|frontend|front-end|full-stack|web|mobile|"
@@ -66,13 +73,80 @@ LOCAL_NEGATIVE = re.compile(
     r"\b(?:not (?:required|necessary)|şartı aranmaz|zorunlu değil(?:dir)?)\b",
     re.IGNORECASE,
 )
-NON_CANDIDATE = re.compile(
-    r"^\s*(?:[-*•]\s*)?(?:our (?:team|company|founder)\b|we (?:are|have|bring)\b|"
-    r"ekibimiz\b|şirketimiz\b|kurucumuz\b)|"
-    r"\b(?:training (?:is )?provided|paid training|annual leave|"
-    r"eğitim programı|yıllık izin|aylık sözleşme|of paid leave)\b",
+CONTRAST_SPLIT = re.compile(
+    r"(?:,\s*|\s+)(?:but|however|whereas|yet|ancak|fakat|ama|buna karşın)\s+"
+    r"(?!(?:not (?:required|necessary)|zorunlu değil|gerekli değil)\b)",
     re.IGNORECASE,
 )
+FOLDED_NUMBER = (
+    r"(?:\d{1,2}(?:[.,]\d{1,2})?|"
+    + "|".join(
+        sorted(
+            {word.replace("\u0130", "i").casefold().replace("\u0131", "i") for word in NUMBERS},
+            key=len,
+            reverse=True,
+        )
+    )
+    + ")"
+)
+NON_QUAL_BENEFITS = re.compile(
+    r"\b(?:training (?:is )?provided|paid training|annual leave|eğitim programı|"
+    r"yıllık izin|aylık sözleşme|of paid leave)\b",
+    re.IGNORECASE,
+)
+TR_CANDIDATE_FRAME = re.compile(
+    r"\b(?:aday(?:lar)?(?:in|dan|da|a)?|başvuran(?:lar)?(?:in|dan)?|"
+    r"ariyoruz|beklenmektedir|gerekir|gerekmektedir|şarti aranmaz)\b"
+)
+NON_CANDIDATE_EN = re.compile(
+    rf"\b(?:hire|hiring|recruiting)\s+(?:at|across)\s+all\s+(?:experience\s+)?levels\b|"
+    rf"\bfrom\s+(?:new|recent)\s+graduates?\s+to\b|"
+    rf"\b(?:our|the|this)\s+(?:[\w-]+\s+){{0,2}}(?:team|teams|company|organization|firm|"
+    rf"startup|founders?|co-?founders?|leadership|leaders?|executives?|employees?|staff|"
+    rf"engineers?|developers?|colleagues?|peers?|mentors?|clients?|customers?|partners?)"
+    rf"\s+(?:has|have|had|includes?|comprises?|consists?|brings?|boasts?|averages?|"
+    rf"holds?|spans?|ranges?|serves?|are|is(?!\s+(?:looking|seeking|hiring|recruiting)\b))\b|"
+    rf"\b(?:work(?:ing)?\s+(?:alongside|with)|collaborat(?:e|ing)\s+with|learn(?:ing)?\s+from|"
+    rf"mentor(?:ed|ing)\s+by|led\s+by|founded\s+by|backed\s+by)\s+(?:[\w-]+\s+){{0,4}}"
+    rf"(?:team|engineers?|developers?|leaders?|veterans?|specialists?|experts?|"
+    rf"professionals?|founders?)\b|"
+    rf"\bjoin(?:ing)?\s+(?:a|an|our)\s+(?:[\w-]+\s+){{0,2}}team\s+(?:that|which|with)\b|"
+    rf"\bcombined\s+{FOLDED_NUMBER}\+?\s*(?:years?|yil|sene)\b|"
+    rf"\bwe\s+(?:have|bring)\s+(?:been\s+\w+ing\b|(?:over\s+|more\s+than\s+)?{FOLDED_NUMBER}"
+    rf"\+?\s*(?:years?|months?)\b)|"
+    rf"\bwith\s+(?:over\s+|more\s+than\s+)?{FOLDED_NUMBER}\+?\s*(?:years?|months?)\s+"
+    rf"(?:of\s+)?{FOLDED_EXPERIENCE_TERM}\s+in\s+(?:the\s+)?(?:market|industry)\b|"
+    rf"^\s*(?:[-*•]\s*)?we\s+are\s+(?!(?:looking\s+for|seeking|hiring|searching\s+for|"
+    rf"recruiting)\b)",
+    re.IGNORECASE,
+)
+NON_CANDIDATE_TR = re.compile(
+    r"\b(?:ekibimizde|takimimizda|şirketimizde|firmamizda|kurumumuzda|"
+    r"kurucularimiz(?:in|da)?|kurucumuz(?:un|da)?|çalişanlarimiz(?:in|da)?|"
+    r"müşterilerimiz(?:in|de)?|ortaklarimiz(?:in|da)?)\b|"
+    r"\b(?:ekibimiz|takimimiz|şirketimiz|firmamiz|kurumumuz)\b"
+    r"(?:[\w\s,çğıöşüÇĞIİÖŞÜ]{0,60}?)\b(?:bulunmaktadir|vardir|içermektedir|oluşmaktadir|"
+    r"sahiptir|geliştirmektedir|çalişmaktadir|hizmet\s+vermektedir|yildir|senedir|aydir)\b",
+)
+
+
+def _subclauses(passage: str, offset: int) -> Iterator[tuple[int, int]]:
+    cursor = 0
+    for split in CONTRAST_SPLIT.finditer(passage):
+        if cursor < split.start():
+            yield offset + cursor, offset + split.start()
+        cursor = split.end()
+    if cursor < len(passage):
+        yield offset + cursor, offset + len(passage)
+
+
+def _is_non_candidate_clause(clause: str) -> bool:
+    if NON_QUAL_BENEFITS.search(clause):
+        return True
+    folded = _fold(clause)
+    if NON_CANDIDATE_EN.search(folded):
+        return True
+    return bool(not TR_CANDIDATE_FRAME.search(folded) and NON_CANDIDATE_TR.search(folded))
 EXPERIENCE_ALTERNATIVE = re.compile(
     r"\b(?:or (?:an? )?equivalent|or (?:an? )?(?:certification|degree|qualification)|"
     r"veya eşdeğer|ya da eşdeğer|veya sertifika|ya da sertifika)\b",
@@ -228,75 +302,83 @@ def _experience_samples(
     headings: Mapping[str, str],
 ) -> Iterator[ExperienceEvidence]:
     mention_starts = [mention.evidence.start for mention in mentions]
-    for start, end, section in _sections(text, headings):
-        passage = text[start:end]
-        durations = list(DURATION.finditer(passage))
-        absent = NOT_REQUIRED.search(passage)
-        if section in ("background", "learning", "non_requirement") or NON_CANDIDATE.search(
-            passage
-        ):
+    for sec_start, sec_end, section in _sections(text, headings):
+        if section in ("background", "learning", "non_requirement"):
             continue
-        if absent and (not durations or absent.end() < durations[0].start()):
-            first, last = start + absent.start(), start + absent.end()
-            marks = list(
-                mentions[bisect_left(mention_starts, start) : bisect_left(mention_starts, end)]
-            )
-            skills = _targets(text, marks, start, end, first, last)
-            qualified = bool(skills or re.match(r"\s+(?:with|using)\s+\w", text[last:end], re.I))
-            yield ExperienceEvidence(
-                scope="specific" if qualified else "general",
-                kind="not_required",
-                minimum_years=0.0,
-                skills=skills,
-                source="description",
-                location=(first, last),
-            )
-        if not durations:
-            continue
-        for duration, (low, high) in zip(
-            durations, _window_bounds(passage, durations), strict=True
-        ):
-            left, right = start + low, start + high
-            fragment = text[left:right]
-            first, last = start + duration.start(), start + duration.end()
-            window_start = bisect_left(mention_starts, left)
-            window_end = bisect_left(mention_starts, right, lo=window_start)
-            marks = [
-                mark for mark in mentions[window_start:window_end] if mark.evidence.end <= right
-            ]
-            skills = _targets(text, marks, left, right, first, last)
-            work_duration = TENURE_VERB.match(text[last:right])
-            includes_tenure = bool(skills and re.match(r"^\s*including\b", fragment, re.I))
-            general_field = DEVELOPMENT.search(fragment)
-            if not (
-                EXPERIENCE.search(fragment) or general_field or work_duration or includes_tenure
-            ):
+        for start, end in _subclauses(text[sec_start:sec_end], sec_start):
+            passage = text[start:end]
+            if _is_non_candidate_clause(passage):
                 continue
-            scope: ExperienceScope = "general"
-            if skills or (not general_field and UNKNOWN_TARGET.search(text[last:right])):
-                scope = "specific"
-            elif work_duration and not general_field:
-                scope = "uncertain"
-            months = duration["unit"].casefold().startswith(("month", "ay"))
-            divisor = 12 if months else 1
-            minimum = _number(duration["between_low"] or duration["low"]) / divisor
-            high_value = duration["between_high"] or duration["high"]
-            maximum = _number(high_value) / divisor if high_value else None
-            inverted = maximum is not None and maximum < minimum
-            upper_only = UPPER_BOUND.search(text[left:first]) is not None
-            kind = _kind(fragment, section, inverted or upper_only or scope == "uncertain")
-            if upper_only:
-                minimum, maximum = None, minimum
-            yield ExperienceEvidence(
-                scope=scope,
-                kind=kind,
-                minimum_years=None if inverted else minimum,
-                maximum_years=None if inverted else maximum,
-                unit="months" if months else "years",
-                skills=skills,
-                source="description",
-                location=(first, last),
-            )
+            durations = list(DURATION.finditer(passage))
+            absent = NOT_REQUIRED.search(passage)
+            if absent and (not durations or absent.end() < durations[0].start()):
+                first, last = start + absent.start(), start + absent.end()
+                marks = list(
+                    mentions[bisect_left(mention_starts, start) : bisect_left(mention_starts, end)]
+                )
+                skills = _targets(text, marks, start, end, first, last)
+                qualified = bool(
+                    skills or re.match(r"\s+(?:with|using)\s+\w", text[last:end], re.I)
+                )
+                yield ExperienceEvidence(
+                    scope="specific" if qualified else "general",
+                    kind="not_required",
+                    minimum_years=0.0,
+                    skills=skills,
+                    source="description",
+                    location=(first, last),
+                )
+            if not durations:
+                continue
+            for duration, (low, high) in zip(
+                durations, _window_bounds(passage, durations), strict=True
+            ):
+                left, right = start + low, start + high
+                fragment = text[left:right]
+                first, last = start + duration.start(), start + duration.end()
+                window_start = bisect_left(mention_starts, left)
+                window_end = bisect_left(mention_starts, right, lo=window_start)
+                marks = [
+                    mark
+                    for mark in mentions[window_start:window_end]
+                    if mark.evidence.end <= right
+                ]
+                skills = _targets(text, marks, left, right, first, last)
+                work_duration = TENURE_VERB.match(text[last:right])
+                includes_tenure = bool(skills and re.match(r"^\s*including\b", fragment, re.I))
+                general_field = DEVELOPMENT.search(fragment)
+                if not (
+                    EXPERIENCE.search(fragment)
+                    or general_field
+                    or work_duration
+                    or includes_tenure
+                ):
+                    continue
+                scope: ExperienceScope = "general"
+                if skills or (not general_field and UNKNOWN_TARGET.search(text[last:right])):
+                    scope = "specific"
+                elif work_duration and not general_field:
+                    scope = "uncertain"
+                months = duration["unit"].casefold().startswith(("month", "ay"))
+                divisor = 12 if months else 1
+                minimum = _number(duration["between_low"] or duration["low"]) / divisor
+                high_value = duration["between_high"] or duration["high"]
+                maximum = _number(high_value) / divisor if high_value else None
+                inverted = maximum is not None and maximum < minimum
+                upper_only = UPPER_BOUND.search(text[left:first]) is not None
+                kind = _kind(fragment, section, inverted or upper_only or scope == "uncertain")
+                if upper_only:
+                    minimum, maximum = None, minimum
+                yield ExperienceEvidence(
+                    scope=scope,
+                    kind=kind,
+                    minimum_years=None if inverted else minimum,
+                    maximum_years=None if inverted else maximum,
+                    unit="months" if months else "years",
+                    skills=skills,
+                    source="description",
+                    location=(first, last),
+                )
 
 
 def interpret_experience(

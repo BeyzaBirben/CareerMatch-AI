@@ -416,3 +416,55 @@ def test_taxonomy_and_catalog_real_objects_produce_distinct_keys():
         ),
     )
     assert k1 != k2
+
+
+def test_version_bump_invalidates_obsolete_twenty_year_cache_entry():
+    from careermatch.matching.hybrid.requirements import RequirementInterpreter
+    from careermatch.skills import SkillExtractor
+
+    interpreter = RequirementInterpreter(SkillExtractor())
+    assert interpreter.version == "bilingual-2"
+    cache = JobInterpretationCache()
+    job = make_job(
+        external_id="162100",
+        title="Product Engineer (all levels)",
+        description=(
+            "We hire at all levels, from new graduates to product leaders with 20 years "
+            "of experience."
+        ),
+        years_required=None,
+    )
+    old_key = job_cache_key(
+        job,
+        make_interpreter_id(interpreter_version="bilingual-1"),
+        provider_seniority="Any",
+    )
+    cache.get_or_compute(
+        old_key,
+        source=job.source,
+        source_state=job.source_state,
+        description_quality=job.description_quality,
+        compute=lambda: make_values(20.0),
+    )
+    new_key = job_cache_key(
+        job,
+        make_interpreter_id(interpreter_version=interpreter.version),
+        provider_seniority="Any",
+    )
+    assert old_key != new_key
+    fresh_metrics = InterpretationCacheMetrics()
+    fresh = cache.get_or_compute(
+        new_key,
+        source=job.source,
+        source_state=job.source_state,
+        description_quality=job.description_quality,
+        compute=lambda: (
+            interpreter.interpret(job),
+            make_values()[1],
+            make_values()[2],
+        ),
+        metrics=fresh_metrics,
+    )
+    assert fresh_metrics.hits == 0 and fresh_metrics.misses == 1
+    assert fresh.requirements.minimum_years is None
+    assert fresh.requirements.interpretation_version == "bilingual-2"
