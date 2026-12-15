@@ -184,8 +184,39 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
         a, b = st.columns(2)
         a.metric(t("score"), number(item.relative_score, t))
         b.metric(t("weight"), number(item.quality.available_weight, t))
+        if item.ordering_policy != "legacy":
+            legacy_rank_text = (
+                str(item.legacy_rank) if item.legacy_rank is not None else t("unknown_value")
+            )
+            st.caption(
+                f"{t('ordering_score_label')} · {number(item.ordering_score, t)}   |   "
+                f"{t('legacy_rank_label')} · {legacy_rank_text}"
+            )
         if item.evidence.ranking_basis == "retrieval_only":
             st.warning(t("retrieval_only"))
+        if item.qualification_evidence is not None:
+            st.text(
+                f"{t('qualification_tier')} · "
+                f"{t('qualification_tier_' + item.qualification_evidence.tier)}"
+            )
+            if (
+                item.qualification_evidence.tier == "text_and_role_only"
+                and item.evidence_limitation
+            ):
+                st.caption(item.evidence_limitation)
+            if "EXPERIENCE_SHORTFALL" in item.qualification_evidence.negative_signals:
+                st.caption(t("experience_shortfall_label"))
+            if "MANDATORY_SKILLS_UNSUPPORTED" in item.qualification_evidence.unsupported_signals:
+                st.caption(t("required_skills_unsupported_label"))
+            if item.components.experience is None and any(
+                signal in item.qualification_evidence.unassessable_signals
+                for signal in (
+                    "NO_GENERAL_EXPERIENCE_REQUIREMENT",
+                    "TECHNOLOGY_TENURE_UNASSESSABLE",
+                    "MISSING_CANDIDATE_EXPERIENCE",
+                )
+            ):
+                st.caption(t("experience_unassessable_label"))
         st.text(t(item.evidence.requirement_evidence))
         st.caption(t("weight_note"))
         geo = t(item.geography.status) if item.geography else t("unknown_value")
@@ -239,6 +270,14 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
                 st.text(f"{t('alternatives')} · {', '.join(item.skills.satisfied_alternatives)}")
             st.caption(f"{t('explanation')} · {flow.options.language.upper()}")
             st.text(item.explanation)
+            if item.ordering_reasons:
+                st.text(
+                    f"{t('ordering_policy')} · {t('ordering_policy_' + item.ordering_policy)} "
+                    f"({item.ordering_policy_version})"
+                )
+                st.caption(
+                    f"{t('ordering_reasons_label')} · {' · '.join(item.ordering_reasons)}"
+                )
             st.caption(t("codes"))
             st.text(" · ".join(item.reason_codes))
         url = original_url(item.url)
@@ -320,6 +359,11 @@ def matches_page(flow: Workflow, source: str, t) -> None:
         st.warning(f"{t('truncated')} {t('omitted')} · {p.omitted}")
     if result.recommendations:
         st.caption(t("relative_note"))
+        if result.recommendations[0].ordering_policy != "legacy":
+            st.caption(
+                f"{t('ordering_policy')} · "
+                f"{t('ordering_policy_' + result.recommendations[0].ordering_policy)}"
+            )
     for item in result.recommendations:
         card(item, flow, t)
     diagnostics(flow, t)

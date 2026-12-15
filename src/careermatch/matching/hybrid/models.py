@@ -11,7 +11,7 @@ from careermatch.contracts.validation import (
     PositiveInt,
     UnitScore,
 )
-from careermatch.matching.hybrid.config import Weights
+from careermatch.matching.hybrid.config import OrderingPolicy, Weights
 from careermatch.schemas import CanonicalJob, DescriptionQuality, RankedJob
 
 Category = Literal["required", "preferred", "unclassified", "not_required", "uncertain", "learning"]
@@ -190,6 +190,25 @@ class Quality(ContractModel):
     role_preference_known: bool
 
 
+QualificationTier = Literal[
+    "structured_qualification_evidence",
+    "limited_qualification_evidence",
+    "text_and_role_only",
+    "retrieval_only",
+    "unscorable",
+]
+
+
+class QualificationEvidence(ContractModel):
+    tier: QualificationTier
+    has_assessable_qualification: bool
+    positive_signals: tuple[MachineCode, ...]
+    negative_signals: tuple[MachineCode, ...]
+    unsupported_signals: tuple[MachineCode, ...] = ()
+    unassessable_signals: tuple[MachineCode, ...]
+    unassessable_components: tuple[str, ...]
+
+
 class HybridMatch(ContractModel):
     method: Literal["hybrid_rrf_v1"] = "hybrid_rrf_v1"
     job: CanonicalJob
@@ -204,6 +223,13 @@ class HybridMatch(ContractModel):
     components: Components
     quality: Quality
     evidence_assessment: EvidenceAssessment
+    qualification_evidence: QualificationEvidence | None = None
+    ordering_policy: OrderingPolicy = "legacy"
+    ordering_policy_version: str = "legacy_v1"
+    ordering_policy_parameters: dict[str, float] = Field(default_factory=dict)
+    ordering_score: UnitScore | None = None
+    legacy_rank: PositiveInt | None = None
+    ordering_reasons: tuple[MachineCode, ...] = ()
     reason_codes: tuple[MachineCode, ...]
     explanation: str = Field(max_length=1400)
 

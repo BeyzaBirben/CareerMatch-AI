@@ -49,3 +49,7 @@ CareerMatch supports candidate exploration. It does not submit applications, ver
 ## Read requirement and experience evidence
 
 Open **Match details** / **Eşleşme ayrıntıları** to inspect mandatory and preferred groups, unresolved mentions and experience evidence. A group such as Python / Java accepts either skill. An explicit zero, a preferred duration and missing evidence are separate observations. The application compares a known candidate duration with an explicit general minimum. Technology-specific tenure remains unavailable when the candidate supplies only total experience. [Requirement and experience examples](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## Read qualification evidence level and ordering policy
+
+Each match card displays its qualification evidence level alongside **Relative ranking score** / **Göreli sıralama puanı** and **Available component weight** / **Kullanılabilir bileşen ağırlığı**, separating missing evidence from explicit experience shortfalls or unsupported mandatory skills. **Job preferences** / **İş tercihleri** keeps `Legacy (default)` selected; experimental ordering policies show a separate ordering score and legacy rank without altering the underlying hybrid score. [Evidence-aware ranking validation](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

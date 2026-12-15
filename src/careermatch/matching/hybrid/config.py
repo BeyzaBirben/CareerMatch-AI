@@ -6,6 +6,8 @@ from pydantic import Field, model_validator
 from careermatch.contracts.base import ContractModel
 from careermatch.contracts.validation import UnitScore
 
+OrderingPolicy = Literal["legacy", "coverage_adjusted", "evidence_aware", "evidence_grouped"]
+
 
 class Weights(ContractModel):
     retrieval: UnitScore = 0.50
@@ -36,6 +38,7 @@ class HybridRankingConfig(ContractModel):
     max_returned: Annotated[int, Field(strict=True, ge=1, le=5000)] = 100
     language: Literal["en", "tr"] = "en"
     missing_policy: Literal["available", "neutral_half", "observed_weight"] = "available"
+    ordering_policy: OrderingPolicy = "legacy"
 
     @model_validator(mode="after")
     def check_groups(self) -> Self:

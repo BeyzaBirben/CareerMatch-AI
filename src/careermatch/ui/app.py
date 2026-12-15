@@ -324,6 +324,16 @@ def preferences_page(flow: Workflow, source: str, language: str, t) -> None:
             options=["en", "tr"],
             format_func=lambda v: "English" if v == "en" else "Türkçe",
         )
+    field(
+        flow,
+        t,
+        "ordering_policy",
+        st.selectbox,
+        "legacy",
+        options=("legacy", "evidence_aware", "coverage_adjusted", "evidence_grouped"),
+        format_func=lambda value: t("ordering_policy_" + value),
+        help=t("ordering_policy_help"),
+    )
     st.caption(t("lang_hint"))
     if source == "live":
         st.caption(t("local_note"))

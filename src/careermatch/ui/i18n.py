@@ -523,6 +523,62 @@ TEXT = {
     "positive_observed": ("Positive requirement evidence", "Olumlu gereksinim kanıtı"),
     "insufficient_positive_evidence": ("Insufficient positive evidence", "Olumlu kanıt yetersiz"),
     "not_assessable": ("Requirements not assessable", "Şartlar değerlendirilemedi"),
+    "ordering_policy": ("Ordering policy", "Sıralama politikası"),
+    "ordering_policy_legacy": ("Legacy (default)", "Legacy (varsayılan)"),
+    "ordering_policy_evidence_aware": (
+        "Evidence-aware shrinkage (experimental)",
+        "Kanıt duyarlı düzeltme (deneysel)",
+    ),
+    "ordering_policy_coverage_adjusted": (
+        "Coverage-adjusted (experimental)",
+        "Kapsam uyarlı (deneysel)",
+    ),
+    "ordering_policy_evidence_grouped": (
+        "Evidence-grouped (experimental)",
+        "Kanıt gruplu (deneysel)",
+    ),
+    "ordering_policy_help": (
+        "Legacy preserves the production ordering. Experimental policies adjust or group "
+        "ordering when qualification evidence is incomplete without changing the hybrid score.",
+        "Legacy üretim sıralamasını korur. Deneysel politikalar, hibrit puanı değiştirmeden "
+        "eksik yeterlilik kanıtı durumunda sıralamayı düzenler veya gruplar.",
+    ),
+    "ordering_score_label": ("Ordering score", "Sıralama politikası puanı"),
+    "legacy_rank_label": ("Legacy rank", "Legacy sırası"),
+    "ordering_reasons_label": ("Ordering policy reasons", "Sıralama politikası nedenleri"),
+    "qualification_tier": ("Qualification evidence level", "Yeterlilik kanıtı düzeyi"),
+    "qualification_tier_structured_qualification_evidence": (
+        "Structured qualification evidence available",
+        "Yapılandırılmış yeterlilik kanıtı mevcut",
+    ),
+    "qualification_tier_limited_qualification_evidence": (
+        "Limited qualification evidence",
+        "Sınırlı yeterlilik kanıtı",
+    ),
+    "qualification_tier_text_and_role_only": (
+        "Text and role relevance only",
+        "Yalnızca metin ve rol uyumu",
+    ),
+    "qualification_tier_retrieval_only": (
+        "Textual retrieval evidence only",
+        "Yalnızca metinsel getirim kanıtı",
+    ),
+    "qualification_tier_unscorable": (
+        "Unscorable recommendation",
+        "Puanlanamayan öneri",
+    ),
+    "experience_shortfall_label": (
+        "Explicit experience shortfall below stated minimum.",
+        "Bildirilen deneyim belirtilen asgari sürenin altında.",
+    ),
+    "experience_unassessable_label": (
+        "Experience requirement not assessable.",
+        "Deneyim şartı değerlendirilemedi.",
+    ),
+    "required_skills_unsupported_label": (
+        "Required skills without supporting candidate evidence.",
+        "Aday profilinde destekleyici kanıt bulunmayan zorunlu beceriler var.",
+    ),
     "lexical": ("TF-IDF lexical relevance", "TF-IDF sözcüksel benzerliği"),
     "semantic": ("E5 semantic similarity", "E5 semantik benzerliği"),
     "retrieval": ("Retrieval fusion", "Getirim birleşimi"),

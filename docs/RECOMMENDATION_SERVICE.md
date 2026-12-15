@@ -136,3 +136,7 @@ Pass a named profile through `ModelResources`. Both experimental names select .4
 ## İlan deneyimi ve alternatif gruplar
 
 Öneri nesnesi gereksinim gruplarını ve yorumlanan deneyim kanıtını taşır. Eşleşme ayrıntıları, beceri açığı ve tanılama arşivi aynı öneri kanıtından beslenir. Alternatif grupta bir becerinin desteklenmesi grubun karşılanması için yeterlidir. Genelden ayrı teknoloji süresi, adayın toplam deneyimiyle karşılaştırılmaz. [Örnekler ve sınırlar](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## İsteğe bağlı sıralama politikası seçimi
+
+`RecommendationOptions.ordering_policy` varsayılan olarak `legacy` değerini taşır ve isteğe bağlı olarak `evidence_aware`, `coverage_adjusted` veya `evidence_grouped` politikalarını seçebilir. Sıralama politikası aday beceri çıkarımını, profil profilini ve mevcut `relative_score` hesabını değiştirmez; yalnızca sıralama puanını, sırayı ve `QualificationEvidence` açıklamasını üretir. [Politika karşılaştırması ve duman testi](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

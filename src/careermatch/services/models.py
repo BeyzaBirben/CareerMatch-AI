@@ -6,10 +6,12 @@ from pydantic import Field
 from careermatch.contracts.base import ContractModel
 from careermatch.contracts.titles import RoleEvidence, SeniorityCompatibility, SeniorityEvidence
 from careermatch.contracts.validation import NonNegativeFloat
+from careermatch.matching.hybrid.config import OrderingPolicy
 from careermatch.matching.hybrid.models import (
     Components,
     EvidenceAssessment,
     JobRequirements,
+    QualificationEvidence,
     Quality,
     RetrievalComponent,
     SkillMatch,
@@ -40,6 +42,7 @@ class RecommendationOptions(ContractModel):
     language: Language = "en"
     top_k: ResultLimit | None = None
     years_experience: NonNegativeFloat | None = Field(default=None, exclude=True, repr=False)
+    ordering_policy: OrderingPolicy = "legacy"
 
 
 class SessionResult(ContractModel):
@@ -101,6 +104,13 @@ class RecommendationItem(ContractModel):
     skills: SkillMatch
     requirements: JobRequirements
     evidence: EvidenceAssessment
+    qualification_evidence: QualificationEvidence | None = None
+    ordering_policy: OrderingPolicy = "legacy"
+    ordering_policy_version: str = "legacy_v1"
+    ordering_policy_parameters: dict[str, float] = Field(default_factory=dict)
+    ordering_score: float | None = None
+    legacy_rank: int | None = None
+    ordering_reasons: tuple[str, ...] = ()
     reason_codes: tuple[str, ...]
     explanation: str
     evidence_limitation: str | None = None

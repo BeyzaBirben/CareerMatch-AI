@@ -65,3 +65,7 @@ For a browser check, use the approved local E5 assets with isolated synthetic di
 ## Requirement and experience fields
 
 Schema 1.0 includes additive `requirements.interpretation_version`, `requirements.experience` and `requirements.technology_tenure_assessable` fields. Experience items include scope, kind, normalized year bounds, original unit, canonical skill names and source. Existing minimum and comparison keys remain available. Requirement offsets, source excerpts and raw resume text stay outside the archive. Downloading uses the stored recommendation evidence. [Extraction and export policy](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)
+
+## Ordering policy and qualification evidence fields
+
+Schema 1.0 includes additive `ordering_policy` keys in `manifest.json`, `preferences.json` and `diagnostics.json`, plus `seconds.ordering_policy`. Each recommendation row and `recommendations.csv` preserve `relative_score` unchanged while adding `ordering_policy`, `ordering_policy_version`, `ordering_policy_parameters`, `ordering_score`, `legacy_rank`, `ordering_reasons` and `qualification_evidence`. Downloading triggers no additional ranking, interpretation or model inference. [Evidence-aware ranking and export verification](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)

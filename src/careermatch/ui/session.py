@@ -68,6 +68,7 @@ class Workflow:
             years_experience=v.get("years"),
             mode="live_if_due" if demo or v.get("refresh") else "local",
             language=prefs.query_language,
+            ordering_policy=v.get("ordering_policy", "legacy"),
         )
         if (prefs, options) != (self.preferences, self.options):
             self.invalidate()

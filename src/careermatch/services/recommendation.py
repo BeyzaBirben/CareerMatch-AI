@@ -6,6 +6,7 @@ from time import perf_counter
 
 from careermatch.matching.embeddings.exceptions import EmbeddingError
 from careermatch.matching.exceptions import MatchingError
+from careermatch.matching.hybrid.evidence_policy import enrich_qualification_seniority
 from careermatch.matching.hybrid.models import HybridMatch
 from careermatch.planning import QueryPlanner, SearchPreferences
 from careermatch.providers import JobDiscoveryService, ProviderRegistry, load_board_catalog
@@ -74,6 +75,21 @@ MESSAGES = {
 def present(match: HybridMatch, entry: Entry, language: Language) -> RecommendationItem:
     job = entry.stored.listing.job
     freshness = entry.stored.freshness
+    qualification = enrich_qualification_seniority(match.qualification_evidence, entry.seniority)
+    if match.evidence_assessment.ranking_basis == "retrieval_only":
+        limitation = (
+            "Metin benzerliği adayın ilan şartlarını karşıladığını göstermez."
+            if language == "tr"
+            else "Text relevance does not establish qualification compatibility."
+        )
+    elif qualification is not None and qualification.tier == "text_and_role_only":
+        limitation = (
+            "Metin ve rol uyumu adayın ilan şartlarını karşıladığını göstermez."
+            if language == "tr"
+            else "Text and role relevance does not establish qualification compatibility."
+        )
+    else:
+        limitation = None
     return RecommendationItem(
         rank=match.rank,
         identity=job.identity,
@@ -100,17 +116,16 @@ def present(match: HybridMatch, entry: Entry, language: Language) -> Recommendat
         skills=match.skills,
         requirements=match.requirements,
         evidence=match.evidence_assessment,
+        qualification_evidence=qualification,
+        ordering_policy=match.ordering_policy,
+        ordering_policy_version=match.ordering_policy_version,
+        ordering_policy_parameters=match.ordering_policy_parameters,
+        ordering_score=match.ordering_score,
+        legacy_rank=match.legacy_rank,
+        ordering_reasons=match.ordering_reasons,
         reason_codes=match.reason_codes,
         explanation=match.explanation,
-        evidence_limitation=(
-            (
-                "Metin benzerliği adayın ilan şartlarını karşıladığını göstermez."
-                if language == "tr"
-                else "Text relevance does not establish qualification compatibility."
-            )
-            if match.evidence_assessment.ranking_basis == "retrieval_only"
-            else None
-        ),
+        evidence_limitation=limitation,
     )
 
 
@@ -263,6 +278,7 @@ class RecommendationService:
                 prepared,
                 requested,
                 language,
+                options.ordering_policy,
                 counts,
                 times,
                 cache,
@@ -283,7 +299,19 @@ class RecommendationService:
         except Exception:
             return finish("internal_error")
 
-    def _rank(self, profile, prepared, requested, language, counts, times, cache, ids, warnings):
+    def _rank(
+        self,
+        profile,
+        prepared,
+        requested,
+        language,
+        ordering_policy,
+        counts,
+        times,
+        cache,
+        ids,
+        warnings,
+    ):
         filters = prepared.filters
         pool = read_pool(self.repo, filters, self.config.pool_budget, times)
         summary = pool.summary
@@ -321,6 +349,7 @@ class RecommendationService:
                     preferences=approved,
                     as_of=self.repo.now(),
                     timings=times,
+                    ordering_policy=ordering_policy,
                 )
                 times["hybrid_rank"] = perf_counter() - start
             except StorageError:

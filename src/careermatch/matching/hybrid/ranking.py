@@ -10,8 +10,9 @@ from careermatch.matching.embeddings import (
     rank_semantic_job_index,
 )
 from careermatch.matching.embeddings.ranking import SemanticJobIndex
-from careermatch.matching.hybrid.config import HybridRankingConfig
+from careermatch.matching.hybrid.config import HybridRankingConfig, OrderingPolicy
 from careermatch.matching.hybrid.evidence import CandidateEvidence, prepare_evidence
+from careermatch.matching.hybrid.evidence_policy import assess_qualification_evidence, order_entries
 from careermatch.matching.hybrid.explanations import SKILL_CODES, explain
 from careermatch.matching.hybrid.fusion import fuse
 from careermatch.matching.hybrid.models import (
@@ -214,25 +215,22 @@ class HybridRanker:
         preferences: SearchPreferences | CandidateSearchProfile | None = None,
         as_of: datetime | None = None,
         timings: dict | None = None,
+        ordering_policy: OrderingPolicy | None = None,
+        ordering_parameters: dict[str, float] | None = None,
     ) -> tuple[HybridMatch, ...]:
         if type(top_k) is not int or not 1 <= top_k <= self.config.max_returned:
             raise ValueError("Invalid hybrid result limit.")
         times = timings if timings is not None else {}
+        selected_policy = (
+            self.config.ordering_policy if ordering_policy is None else ordering_policy
+        )
         evidence, rows = self.assess(candidate, index, preferences, as_of=as_of, timings=times)
         start = perf_counter()
         scored = [(row, *combine(row.components, self.config)) for row in rows]
         times["hybrid_score"] = perf_counter() - start
         start = perf_counter()
-        scored.sort(key=lambda r: (r[1] is None, -(r[1] or 0.0), r[0].item.job.identity))
-        times["sorting"] = perf_counter() - start
-        start = perf_counter()
-        results = []
-        limit = (
-            min(top_k, preferences.filters.max_results)
-            if preferences and preferences.filters
-            else top_k
-        )
-        for rank, (row, score, coverage, effective) in enumerate(scored[:limit], 1):
+        assessed_entries = []
+        for row, score, coverage, effective in scored:
             assessment = EvidenceAssessment.assess(
                 row.item.job.description_quality,
                 row.skills,
@@ -250,6 +248,34 @@ class HybridRanker:
                 candidate_years_known=evidence.years is not None,
                 job_years_known=row.item.requirements.minimum_years is not None,
                 role_preference_known=bool(evidence.roles),
+            )
+            qualification = assess_qualification_evidence(
+                row.skills, row.item.requirements, row.components, quality
+            )
+            assessed_entries.append(
+                (
+                    (row, score, coverage, effective, assessment, quality, qualification),
+                    row.item.job.identity,
+                    score,
+                    coverage,
+                    assessment,
+                    qualification,
+                )
+            )
+        policy_start = perf_counter()
+        ordered = order_entries(assessed_entries, selected_policy, ordering_parameters)
+        times["ordering_policy"] = perf_counter() - policy_start
+        times["sorting"] = perf_counter() - start
+        start = perf_counter()
+        results = []
+        limit = (
+            min(top_k, preferences.filters.max_results)
+            if preferences and preferences.filters
+            else top_k
+        )
+        for rank, ordered_item in enumerate(ordered[:limit], 1):
+            row, score, coverage, effective, assessment, quality, qualification = (
+                ordered_item.payload
             )
             codes = list(row.codes)
             if assessment.ranking_basis == "retrieval_only":
@@ -286,6 +312,13 @@ class HybridRanker:
                     components=row.components,
                     quality=quality,
                     evidence_assessment=assessment,
+                    qualification_evidence=qualification,
+                    ordering_policy=ordered_item.policy,
+                    ordering_policy_version=ordered_item.version,
+                    ordering_policy_parameters=ordered_item.parameters,
+                    ordering_score=ordered_item.ordering_score,
+                    legacy_rank=ordered_item.legacy_rank,
+                    ordering_reasons=ordered_item.reasons,
                     reason_codes=codes,
                     explanation=explanation,
                 )
