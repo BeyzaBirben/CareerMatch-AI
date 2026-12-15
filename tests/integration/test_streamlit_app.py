@@ -1,16 +1,18 @@
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from careermatch.services import RecommendationService
+from careermatch.providers.jobicy.models import StatusEntry
+from careermatch.services import ModelResources, RecommendationService
 from careermatch.storage.database import Database, StorageConfig
 from careermatch.storage.repository import JobRepository
 from careermatch.ui.app import PAGES
 from careermatch.ui.i18n import translator
 from careermatch.ui.resources import current_snapshot, ranking_service
 from careermatch.ui.results import gaps, number, original_url
+from scripts.benchmark_storage import SyntheticBackend, listing
 from scripts.recommendation_demo import resume
 
 APP = Path(__file__).resolve().parents[2] / "app.py"
@@ -513,3 +515,45 @@ def test_seniority_preference_invalidates_results_and_is_session_local():
     assert "seniority_levels" not in left.session_state.flow.edits
     assert left.session_state.flow.preferences is None
     assert right.session_state.flow.preferences.filters.seniority_levels == ()
+
+@pytest.mark.parametrize("language", ["en", "tr"])
+def test_match_details_show_resolved_and_unassessable_evidence(language, tmp_path, monkeypatch):
+    import careermatch.ui.results as views
+
+    now = datetime(2026, 12, 10, tzinfo=UTC)
+    repo = JobRepository(
+        Database(StorageConfig(path=tmp_path / "requirements.sqlite3", mode="demo")),
+        now=lambda: now,
+    )
+    service = RecommendationService(
+        repo, resources=ModelResources(repo, demo_backend=SyntheticBackend())
+    )
+    service.initialize_storage()
+    monkeypatch.setattr(views, "ranking_service", lambda source: service)
+    description = (
+        "Requirements:\n- Python or JavaScript.\n"
+        "Minimum 3 years of professional experience.\n"
+        "Two years working with React.\n"
+        "Tercihen 4 yıl deneyim."
+    )
+    repo.upsert([listing(71, now, description)])
+    repo.observe([StatusEntry(id=71, status="active", checked_at=now)])
+    try:
+        at = app()
+        prepare(at)
+        at.selectbox(key="language").set_value(language).run()
+        flow = at.session_state.flow
+        flow.options = flow.options.model_copy(update={"mode": "local", "years_experience": 2.0})
+        t = translator(language)
+        click(at, t("generate"))
+        rows = [node.value for node in at.text]
+        assert any(t("requirement_experience_preferred") in row and "4" in row for row in rows)
+        assert any(t("requirement_experience_specific") in row and "React" in row for row in rows)
+        assert any(t("matched_required") in row and "Python / JavaScript" in row for row in rows)
+        assert any(t("minimum") in row and "3" in row for row in rows)
+        assert t("requirement_tenure_unknown") in [node.value for node in at.caption]
+        page(at, "gaps")
+        chart = "".join(node.value for node in at.get("html") if 'class="cm-bars"' in node.value)
+        assert "Python / JavaScript</span><strong>1 / 1" in chart
+    finally:
+        service.close()

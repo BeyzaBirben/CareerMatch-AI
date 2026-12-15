@@ -35,12 +35,29 @@ class Requirement(ContractModel):
     locations: tuple[tuple[NonNegativeInt, PositiveInt], ...] = ()
 
 
+ExperienceScope = Literal["general", "specific", "uncertain"]
+ExperienceKind = Literal["mandatory", "preferred", "not_required", "uncertain"]
+
+
+class ExperienceEvidence(ContractModel):
+    scope: ExperienceScope
+    kind: ExperienceKind
+    minimum_years: NonNegativeFloat | None = None
+    maximum_years: NonNegativeFloat | None = None
+    unit: Literal["years", "months"] | None = None
+    skills: tuple[str, ...] = ()
+    source: Literal["structured", "description"]
+    location: tuple[NonNegativeInt, PositiveInt] | None = None
+
+
 class JobRequirements(ContractModel):
     units: tuple[Requirement, ...]
     unknown: tuple[str, ...]
     minimum_years: NonNegativeFloat | None
-    experience_scope: Literal["general", "specific", "uncertain"]
+    experience_scope: ExperienceScope
     warnings: tuple[MachineCode, ...]
+    experience: tuple[ExperienceEvidence, ...] = ()
+    interpretation_version: str | None = None
 
 
 class RetrievalComponent(ContractModel):

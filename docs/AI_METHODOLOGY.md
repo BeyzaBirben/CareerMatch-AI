@@ -46,3 +46,7 @@ Let A contain the available components. Coverage is the sum of their configured 
 **Worked example.** A fictional job has retrieval 0.90, skill match 0.80, unknown experience and exact role match 1.00. Coverage is 0.90. The legacy score is (0.50 × 0.90 + 0.35 × 0.80 + 0.05 × 1.00) / 0.90 = **0.866667**. The production scoring function returned 0.8666666666666667 and coverage 0.90 for these inputs. This is a relative matching score. A hiring probability would require separate outcomes and calibration. [Scoring implementation](../src/careermatch/matching/hybrid/scoring.py)
 
 Weighted RRF had the highest exploratory NDCG@5, while legacy led the three explainable hybrids. The experimental profiles' advantage on development data did not transfer. The application therefore retains legacy with its explicit evidence components. [Academic results](ACADEMIC_EVALUATION_SUMMARY.md) · [Model decision](FINAL_MODEL_DECISION.md)
+
+## Güncel Legacy ilan kanıtı
+
+17-F, başlık ve madde sınırlarını yerel koşullarla birleştirir. Aday gereksinimi, tercih, şirket teknolojisi ve belirsiz ifadeler ayrı yorumlanır. Genel sayısal deneyim, tercih edilen deneyim ve teknolojiye özgü süre farklı kanıt olarak taşınır. Tarihsel metrikler özgün kaynak sürümlerine aittir. [İki dilli sentetik karşılaştırma](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)

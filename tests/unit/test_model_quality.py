@@ -13,7 +13,7 @@ from careermatch.matching.hybrid.enhanced import (
     matching_text,
     title_info,
 )
-from careermatch.matching.hybrid.requirements import RequirementInterpreter
+from careermatch.matching.hybrid.requirements import ResearchRequirementInterpreter
 from careermatch.skills import SkillExtractor
 
 
@@ -76,7 +76,7 @@ def test_headers_offsets_alternatives_and_boundaries(enhanced):
     ]
     for u in req.units:
         assert tuple(text[a:b] for a, b in u.locations) == u.skills
-    old = RequirementInterpreter(SkillExtractor()).interpret(job(text))
+    old = ResearchRequirementInterpreter(SkillExtractor()).interpret(job(text))
     assert not any("Playwright" in u.skills for u in old.units)
     assert not interpreter.interpret(job("")).units
 

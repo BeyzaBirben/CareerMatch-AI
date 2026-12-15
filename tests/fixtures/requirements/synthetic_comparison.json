@@ -1,0 +1,549 @@
+[
+  {
+    "id": "en-station",
+    "lang": "en",
+    "title": "Backend Developer",
+    "description": "You will work with our station telemetry team.\nWhat you bring\n- Proficiency in Python and SQL.\n- At least 3 years of professional experience.\nBonus points\n- Familiarity with Docker.",
+    "groups": [
+      [
+        "required",
+        [
+          "Python"
+        ]
+      ],
+      [
+        "required",
+        [
+          "SQL"
+        ]
+      ],
+      [
+        "preferred",
+        [
+          "Docker"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        3,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-river",
+    "lang": "en",
+    "title": "Machine Learning Engineer",
+    "description": "We develop maps from river sensor readings.\nEssential skills:\n• PyTorch or TensorFlow.\n• 3+ years of software development experience.\nResponsibilities:\nMaintain Python-based field dashboards.",
+    "groups": [
+      [
+        "required",
+        [
+          "PyTorch",
+          "TensorFlow"
+        ]
+      ],
+      [
+        "unclassified",
+        [
+          "Python"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        3,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-book",
+    "lang": "en",
+    "title": "Frontend Developer",
+    "description": "Qualifications\n- Angular experience is preferred but not required.\n- React experience is not required.\n- Ideally two years of experience.\nOur technology stack\n- We use TypeScript on the booking site.",
+    "groups": [
+      [
+        "preferred",
+        [
+          "Angular"
+        ]
+      ],
+      [
+        "not_required",
+        [
+          "React"
+        ]
+      ],
+      [
+        "unclassified",
+        [
+          "TypeScript"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "preferred",
+        2,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-terminal",
+    "lang": "en",
+    "title": "Backend Developer",
+    "description": "Minimum qualifications\n- Python or Java.\n- Two years working with React.\n- Between two and four years of experience.\nWe process harbor timetables.",
+    "groups": [
+      [
+        "required",
+        [
+          "Python",
+          "Java"
+        ]
+      ],
+      [
+        "required",
+        [
+          "React"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "specific",
+        "mandatory",
+        2,
+        null,
+        "years",
+        [
+          "React"
+        ]
+      ],
+      [
+        "general",
+        "mandatory",
+        2,
+        4,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-plan",
+    "lang": "en",
+    "title": "Mobile Developer",
+    "description": "About us\nWe use Flutter to prototype museum guides.\nBenefits\nSix months of training available.\nThe team provides 30 days of annual leave.",
+    "groups": [
+      [
+        "unclassified",
+        [
+          "Flutter"
+        ]
+      ]
+    ],
+    "experience": []
+  },
+  {
+    "id": "en-school",
+    "lang": "en",
+    "title": "Mobile Developer",
+    "description": "Required qualifications:\n- At least one of Swift, Kotlin or Dart.\n- No prior experience required.\nWhat you need\n- Hands-on experience with Flutter.",
+    "groups": [
+      [
+        "required",
+        [
+          "Swift",
+          "Kotlin",
+          "Dart"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Flutter"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "not_required",
+        0,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-bench",
+    "lang": "en",
+    "title": "Data Engineer",
+    "description": "Bench technicians maintain the reporting gateway.\nAt least 2 years of experience preferred but not required.\nPython and SQL are required; Docker or Kubernetes is preferred.",
+    "groups": [
+      [
+        "required",
+        [
+          "Python"
+        ]
+      ],
+      [
+        "required",
+        [
+          "SQL"
+        ]
+      ],
+      [
+        "preferred",
+        [
+          "Docker",
+          "Kubernetes"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "preferred",
+        2,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "en-shift",
+    "lang": "en",
+    "title": "Backend Developer",
+    "description": "Required skills:\n- Python and (SQL or Redis).\nWe offer a 12-month employment contract.\nThe team has 10 engineers.",
+    "groups": [
+      [
+        "uncertain",
+        [
+          "Python",
+          "SQL",
+          "Redis"
+        ]
+      ]
+    ],
+    "experience": []
+  },
+  {
+    "id": "en-store",
+    "lang": "en",
+    "title": "Backend Developer",
+    "description": "Minimum qualifications:\n- Six months of relevant experience.\n- Proficiency in either PostgreSQL or MySQL.\n- A minimum of three years in backend development.",
+    "groups": [
+      [
+        "required",
+        [
+          "PostgreSQL",
+          "MySQL"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        0.5,
+        null,
+        "months",
+        []
+      ],
+      [
+        "general",
+        "mandatory",
+        3,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-arsiv",
+    "lang": "tr",
+    "title": "Veri Analisti",
+    "description": "Kamuya açık katalogların bakımını yapan ekibimize katılın.\nGenel nitelikler\n- SQL ve Pandas bilgisi.\n- En az iki yıl deneyim.\nArtı özellikler\n- Docker bilgisi.",
+    "groups": [
+      [
+        "required",
+        [
+          "SQL"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Pandas"
+        ]
+      ],
+      [
+        "preferred",
+        [
+          "Docker"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        2,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-saha",
+    "lang": "tr",
+    "title": "Veri Analisti",
+    "description": "Teknik gereksinimler:\n- Python ya da R.\n- 2–4 yıl deneyim.\nKullandığımız teknolojiler:\nKubernetes altyapımızda kullanılmaktadır.",
+    "groups": [
+      [
+        "required",
+        [
+          "Python",
+          "R"
+        ]
+      ],
+      [
+        "unclassified",
+        [
+          "Kubernetes"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        2,
+        4,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-kitap",
+    "lang": "tr",
+    "title": "Mobil Uygulama Geliştirici",
+    "description": "Aranan nitelikler:\n- Flutter ve Dart bilgisi.\n- Deneyim şartı aranmaz.\nTercihen:\n- SQLite.",
+    "groups": [
+      [
+        "required",
+        [
+          "Flutter"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Dart"
+        ]
+      ],
+      [
+        "preferred",
+        [
+          "SQLite"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "not_required",
+        0,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-harita",
+    "lang": "tr",
+    "title": "Backend Geliştirici",
+    "description": "Olmazsa olmazlar\n- AWS veya Azure deneyimi.\n- Python ile en az 2 yıl deneyim.\n- Minimum 3 yıl yazılım geliştirme deneyimi.\nSorumluluklar\n- Kafka üzerinden harita olaylarını yayınlayın.",
+    "groups": [
+      [
+        "required",
+        [
+          "AWS",
+          "Microsoft Azure"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Python"
+        ]
+      ],
+      [
+        "unclassified",
+        [
+          "Apache Kafka"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "specific",
+        "mandatory",
+        2,
+        null,
+        "years",
+        [
+          "Python"
+        ]
+      ],
+      [
+        "general",
+        "mandatory",
+        3,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-servis",
+    "lang": "tr",
+    "title": "Backend Geliştirici",
+    "description": "Zorunlu nitelikler\nŞu teknolojilerden en az biri: FastAPI, Django veya Flask.\nTerraform zorunlu değildir.\nTercihen 2 yıl deneyim.\nHakkımızda\nEkibimiz 2020 yılında kurulmuştur.",
+    "groups": [
+      [
+        "required",
+        [
+          "FastAPI",
+          "Django",
+          "Flask"
+        ]
+      ],
+      [
+        "not_required",
+        [
+          "Terraform"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "preferred",
+        2,
+        null,
+        "years",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-giris",
+    "lang": "tr",
+    "title": "Veri Analisti",
+    "description": "İş tanımı\nPandas ile eksik kayıtları incelediğimiz birimimize katılın.\nYan haklar\n6 aylık eğitim programı.\nHaftalık 40 saat çalışma.",
+    "groups": [
+      [
+        "unclassified",
+        [
+          "Pandas"
+        ]
+      ]
+    ],
+    "experience": []
+  },
+  {
+    "id": "tr-yon",
+    "lang": "tr",
+    "title": "Backend Geliştirici",
+    "description": "Gereksinimler:\n- Altı ay deneyim.\n- PostgreSQL ve Git bilgisi.\nTercih edilen nitelikler:\n- Terraform.",
+    "groups": [
+      [
+        "required",
+        [
+          "PostgreSQL"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Git"
+        ]
+      ],
+      [
+        "preferred",
+        [
+          "Terraform"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        0.5,
+        null,
+        "months",
+        []
+      ]
+    ]
+  },
+  {
+    "id": "tr-model",
+    "lang": "tr",
+    "title": "Makine Öğrenmesi Mühendisi",
+    "description": "Aranan nitelikler\n- Makine öğrenmesi ve Derin Öğrenme.\n- 3 yıl ve üzeri deneyim.\nSorumluluklar\nMakine öğrenmesi modelleri geliştireceksiniz.",
+    "groups": [
+      [
+        "required",
+        [
+          "Machine Learning"
+        ]
+      ],
+      [
+        "required",
+        [
+          "Deep Learning"
+        ]
+      ],
+      [
+        "unclassified",
+        [
+          "Machine Learning"
+        ]
+      ]
+    ],
+    "experience": [
+      [
+        "general",
+        "mandatory",
+        3,
+        null,
+        "years",
+        []
+      ]
+    ]
+  }
+]

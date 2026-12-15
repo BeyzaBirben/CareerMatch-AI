@@ -4,10 +4,11 @@ from html import escape
 import streamlit as st
 
 from careermatch.matching.embeddings.config import MODEL_NAME, MODEL_REVISION, MODEL_ROOT
+from careermatch.matching.hybrid.models import ExperienceEvidence
 from careermatch.services.models import RecommendationItem
 from careermatch.storage.maintenance import statistics
 from careermatch.storage.sync import SyncCoordinator
-from careermatch.ui.evidence import gaps, original_url
+from careermatch.ui.evidence import gaps, original_url, requirement_labels
 from careermatch.ui.i18n import TEXT
 from careermatch.ui.presentation import bars, summary
 from careermatch.ui.report import report_panel
@@ -109,6 +110,71 @@ def title_details(item: RecommendationItem, flow: Workflow, t) -> None:
         )
 
 
+def experience_duration(entry: ExperienceEvidence, t) -> str:
+    low, high = entry.minimum_years, entry.maximum_years
+    if low is None and high is None:
+        return t("unknown_value")
+    months = entry.unit == "months"
+    scale = 12 if months else 1
+    if low is not None:
+        low *= scale
+    if high is not None:
+        high *= scale
+    if low is None:
+        value = t("experience_up_to", value=f"{high:g}")
+    elif high is None or high == low:
+        value = f"{low:g}"
+    else:
+        value = f"{low:g}–{high:g}"
+    unit = "month" if months else "year"
+    singular = low == 1 and high in (None, 1) or low is None and high == 1
+    return f"{value} {t(unit + ('_one' if singular else '_many'))}"
+
+
+def experience_details(item: RecommendationItem, flow: Workflow, t) -> None:
+    requirements = item.requirements
+    general_minimum = (
+        requirements.minimum_years if requirements.experience_scope == "general" else None
+    )
+    for key, years in (("years", flow.options.years_experience), ("minimum", general_minimum)):
+        value = (
+            t("unknown_value")
+            if years is None
+            else f"{years:g} {t('year_one' if years == 1 else 'year_many')}"
+        )
+        st.text(f"{t(key)} · {value}")
+
+    specific = requirements.experience_scope == "specific"
+    for entry in requirements.experience:
+        specific |= entry.scope == "specific"
+        if (
+            entry.scope == "general"
+            and entry.kind == "mandatory"
+            and entry.minimum_years is not None
+            and entry.minimum_years == general_minimum
+            and entry.maximum_years is None
+            and entry.unit == "years"
+        ):
+            continue
+
+        fields = []
+        if entry.scope == "specific":
+            fields.append(t("requirement_experience_specific"))
+            if entry.skills:
+                fields.append(" / ".join(entry.skills))
+        fields += [
+            t("requirement_experience_" + entry.kind),
+            experience_duration(entry, t),
+        ]
+        st.text(" · ".join(fields))
+
+    if specific:
+        st.caption(t("requirement_tenure_unknown"))
+    for code in requirements.warnings:
+        if code in TEXT:
+            st.caption(t(code))
+
+
 def card(item: RecommendationItem, flow: Workflow, t) -> None:
     demo = item.source_state == "demo"
     with st.container(border=True):
@@ -155,16 +221,7 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
             st.caption(t("effective") + " · " + " / ".join(
                 f"{t(k)} {number(v, t)}" for k, v in effective.items()
             ))
-            for key, years in (
-                ("years", flow.options.years_experience),
-                ("minimum", item.requirements.minimum_years),
-            ):
-                value_text = (
-                    t("unknown_value")
-                    if years is None
-                    else f"{years:g} {t('year_one' if years == 1 else 'year_many')}"
-                )
-                st.text(f"{t(key)} · {value_text}")
+            experience_details(item, flow, t)
             st.text(f"{t('roles')} · {', '.join(flow.preferences.selected_roles)}")
             title_details(item, flow, t)
             st.text(f"{t('quality')} · {t(item.evidence.description_quality)}")
@@ -174,7 +231,10 @@ def card(item: RecommendationItem, flow: Workflow, t) -> None:
                 "matched_preferred",
                 "missing_preferred",
             ):
-                st.text(f"{t(key)} · {', '.join(getattr(item.skills, key)) or t('none_observed')}")
+                groups = ", ".join(sorted(requirement_labels(item, key)))
+                st.text(f"{t(key)} · {groups or t('none_observed')}")
+            if item.skills.uncertain:
+                st.text(f"{t('uncertain_skill_evidence')} · {', '.join(item.skills.uncertain)}")
             if item.skills.satisfied_alternatives:
                 st.text(f"{t('alternatives')} · {', '.join(item.skills.satisfied_alternatives)}")
             st.caption(f"{t('explanation')} · {flow.options.language.upper()}")

@@ -530,6 +530,37 @@ TEXT = {
     "experience": ("Experience", "Deneyim"),
     "role": ("Role", "Rol"),
     "minimum": ("Recognized minimum years", "Belirlenen asgari yıl"),
+    "requirement_experience_mandatory": (
+        "Mandatory experience", "Zorunlu deneyim",
+    ),
+    "requirement_experience_preferred": (
+        "Preferred experience", "Tercih edilen deneyim",
+    ),
+    "requirement_experience_not_required": (
+        "No experience required", "Deneyim şartı yok",
+    ),
+    "requirement_experience_uncertain": (
+        "Uncertain experience requirement", "Belirsiz deneyim şartı",
+    ),
+    "requirement_experience_specific": (
+        "Technology experience", "Teknolojiye özgü deneyim",
+    ),
+    "requirement_tenure_unknown": (
+        "Technology-specific experience could not be assessed from the candidate profile.",
+        "Aday profilinden teknolojiye özgü deneyim süresi değerlendirilemedi.",
+    ),
+    "uncertain_skill_evidence": ("Uncertain skill evidence", "Belirsiz beceri kanıtı"),
+    "experience_up_to": ("Up to {value}", "En fazla {value}"),
+    "month_one": ("month", "ay"),
+    "month_many": ("months", "ay"),
+    "CONTRADICTORY_EXPERIENCE": (
+        "Experience evidence in the listing is conflicting.",
+        "İlandaki deneyim kanıtları çelişkili.",
+    ),
+    "CONTRADICTORY_REQUIREMENTS": (
+        "Skill requirement evidence in the listing is conflicting.",
+        "İlandaki beceri gereksinimi kanıtları çelişkili.",
+    ),
     "quality": ("Description coverage", "Açıklama kapsamı"),
     "matched_required": ("Matched required skills", "Eşleşen zorunlu beceriler"),
     "matched_preferred": ("Matched preferred skills", "Eşleşen tercih edilen beceriler"),
