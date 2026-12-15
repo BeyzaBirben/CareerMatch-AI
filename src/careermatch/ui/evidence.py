@@ -4,6 +4,7 @@ from pydantic import TypeAdapter
 
 from careermatch.contracts.validation import ApplicationUrl
 from careermatch.services import RecommendationService
+from careermatch.services.models import RecommendationItem
 from careermatch.services.pool import Pool, read_pool
 from careermatch.ui.session import Workflow
 
@@ -26,6 +27,18 @@ def original_url(value: str) -> str | None:
     return None
 
 
+def requirement_labels(item: RecommendationItem, key: str) -> set[str]:
+    names = set(getattr(item.skills, key))
+    if key.startswith("matched_") and names and item.skills.satisfied_alternatives:
+        category = key.removeprefix("matched_")
+        return {
+            " / ".join(unit.skills)
+            for unit in item.requirements.units
+            if unit.category == category and names.intersection(unit.skills)
+        }
+    return names
+
+
 def gaps(items):
     counts = {
         key: Counter()
@@ -42,15 +55,7 @@ def gaps(items):
             continue
         assessed += 1
         for key, tally in counts.items():
-            names = set(getattr(item.skills, key))
-            if key.startswith("matched_") and names and item.skills.satisfied_alternatives:
-                category = key.removeprefix("matched_")
-                names = {
-                    " / ".join(unit.skills)
-                    for unit in item.requirements.units
-                    if unit.category == category and names.intersection(unit.skills)
-                }
-            tally.update(names)
+            tally.update(requirement_labels(item, key))
     return assessed, counts
 
 

@@ -2,7 +2,7 @@ import re
 from dataclasses import dataclass
 
 from careermatch.matching.hybrid.ranking import HybridRanker
-from careermatch.matching.hybrid.requirements import HEADINGS, RequirementInterpreter
+from careermatch.matching.hybrid.requirements import HEADINGS, ResearchRequirementInterpreter
 from careermatch.planning import PlanningError, RoleCatalog, load_role_catalog
 from careermatch.planning.title_evidence import role_observation
 from careermatch.skills import SkillExtractor, SkillTaxonomy, load_taxonomy
@@ -180,7 +180,7 @@ def experience(text, extractor):
     return found.pop() if len(found) == 1 else Experience()
 
 
-class EnhancedInterpreter(RequirementInterpreter):
+class EnhancedInterpreter(ResearchRequirementInterpreter):
     experience = staticmethod(experience)
     headings = HEADERS
     heading_pattern = re.compile(

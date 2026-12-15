@@ -238,6 +238,18 @@ def recommendation(item: RecommendationItem, ids):
                 "units": {"__all__": {"category", "skills", "source"}},
                 "minimum_years": True,
                 "experience_scope": True,
+                "interpretation_version": True,
+                "experience": {
+                    "__all__": {
+                        "scope",
+                        "kind",
+                        "minimum_years",
+                        "maximum_years",
+                        "unit",
+                        "skills",
+                        "source",
+                    }
+                },
                 "warnings": True,
             },
         ),
@@ -272,6 +284,10 @@ def recommendation(item: RecommendationItem, ids):
         ),
     )
     row["requirements"]["unknown_count"] = len(item.requirements.unknown)
+    technology_tenure = item.requirements.experience_scope == "specific" or any(
+        entry.scope == "specific" for entry in item.requirements.experience
+    )
+    row["requirements"]["technology_tenure_assessable"] = False if technology_tenure else None
     return row
 
 

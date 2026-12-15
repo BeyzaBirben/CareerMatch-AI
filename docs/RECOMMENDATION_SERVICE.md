@@ -132,3 +132,7 @@ Python 3.11.9 ile `python -m pytest -q` önceki 1.155 ve yeni 39 testin tamamın
 ## Task 15 model selection
 
 Pass a named profile through `ModelResources`. Both experimental names select .40/.40/.15/.05 by default. Results record the profile, the source of its weights and the configured vector. On a lexical artifact miss, initialization verifies and fits the approved training file in memory. See the [profile and lexical identity contract](FINAL_BACKEND_AI_VALIDATION.md).
+
+## İlan deneyimi ve alternatif gruplar
+
+Öneri nesnesi gereksinim gruplarını ve yorumlanan deneyim kanıtını taşır. Eşleşme ayrıntıları, beceri açığı ve tanılama arşivi aynı öneri kanıtından beslenir. Alternatif grupta bir becerinin desteklenmesi grubun karşılanması için yeterlidir. Genelden ayrı teknoloji süresi, adayın toplam deneyimiyle karşılaştırılmaz. [Örnekler ve sınırlar](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)

@@ -125,3 +125,7 @@ Deneysel `observed_weight` seçeneği yalnızca gözlenen bileşenlerin **özgü
 ## Task 15 experimental profile
 
 The service can explicitly select the enhanced interpreter and candidate retrieval representation. Legacy remains the default. See the [error examples and integration details](MODEL_QUALITY_IMPROVEMENTS.md) and the [development comparison](FINAL_MODEL_EVALUATION.md).
+
+## Güncel gereksinim yorumu
+
+Legacy 17-F yorumu zorunlu ve tercih edilen grupları aday kanıtıyla aynı grup puanı üzerinden karşılaştırır. Açık genel alt sınır önceki deneyim formülüne girer. Tercih, belirsizlik ve teknolojiye özgü süre tek başına genel deneyim puanı oluşturmaz. Kanıt değiştiğinde göreli puan ve sıra değişebilir. [Aynı sentetik havuzdaki karşılaştırma](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)

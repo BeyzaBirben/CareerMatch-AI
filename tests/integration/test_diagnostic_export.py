@@ -9,6 +9,7 @@ import pytest
 
 from careermatch.matching.hybrid import HybridRanker
 from careermatch.matching.hybrid.models import Requirement
+from careermatch.matching.hybrid.requirements import RequirementInterpreter
 from careermatch.providers.jobicy.models import StatusEntry
 from careermatch.services import CandidateService, ModelResources, RecommendationService
 from careermatch.storage.database import Database, StorageConfig
@@ -17,7 +18,7 @@ from careermatch.ui import archive, report
 from careermatch.ui.diagnostics import build_report, recommendation, skill_gaps
 from careermatch.ui.report import download
 from careermatch.ui.session import Workflow
-from scripts.benchmark_storage import SyntheticBackend
+from scripts.benchmark_storage import SyntheticBackend, listing
 from scripts.recommendation_demo import demo_discovery, resume
 
 pytestmark = pytest.mark.usefixtures("offline_provider_http")
@@ -158,6 +159,7 @@ def test_no_recomputation_or_candidate_data(service, monkeypatch, tmp_path):
     monkeypatch.setattr(CandidateService, "analyze_resume", forbidden)
     monkeypatch.setattr(service, "recommend", forbidden)
     monkeypatch.setattr(HybridRanker, "interpret_job_role", forbidden)
+    monkeypatch.setattr(RequirementInterpreter, "interpret", forbidden)
     monkeypatch.setattr(service, "_sync", forbidden)
     monkeypatch.setattr(service.resources, "ranker", forbidden)
     monkeypatch.setattr(type(service.resources._encoder), "encode_jobs", forbidden)
@@ -385,3 +387,43 @@ def test_warm_cache_and_retrieval_only(service):
     assert row["requirements"]["minimum_years"] is None
     assert row["components"]["skills"] is None
     assert row["quality"]["available_weight"] == 0.5
+
+
+def test_bilingual_requirement_snapshot_exports_structured_evidence(service):
+    description = (
+        "Requirements:\n- Python or JavaScript.\n"
+        "Minimum 3 years of professional experience.\n"
+        "Two years working with React.\n"
+        "Tercihen 4 yıl deneyim.\n"
+        "Internal synthetic excerpt EXCERPT_SENTINEL."
+    )
+    service.repo.upsert([listing(71, NOW, description)])
+    service.repo.observe([StatusEntry(id=71, status="active", checked_at=NOW)])
+    flow = candidate("tr", 2)
+    flow.options = flow.options.model_copy(update={"mode": "local"})
+    flow.result = service.recommend(flow.analysis.profile, flow.preferences, flow.options)
+    flow.generated = NOW
+    assert flow.result.status == "success"
+    files = unpack(download(flow, "test", service, "requirement-evidence")())
+    row = files["recommendations.json"][0]
+    evidence = row["requirements"]
+    assert evidence["interpretation_version"]
+    assert evidence["minimum_years"] == 3
+    assert evidence["technology_tenure_assessable"] is False
+    assert row["components"]["experience"] == pytest.approx(2 / 3)
+    assert {
+        (entry["scope"], entry["kind"], entry["minimum_years"]) for entry in evidence["experience"]
+    } == {
+        ("general", "mandatory", 3),
+        ("specific", "mandatory", 2),
+        ("general", "preferred", 4),
+    }
+    assert all(
+        set(entry)
+        == {"scope", "kind", "minimum_years", "maximum_years", "unit", "skills", "source"}
+        for entry in evidence["experience"]
+    )
+    assert not any("JavaScript" in group for group in row["skills"]["missing_required"])
+    per_job = files["skill_gaps.json"]["frequencies"]["matched_required"]
+    assert per_job == {"Python / JavaScript": {"numerator": 1, "denominator": 1}}
+    assert "EXCERPT_SENTINEL" not in json.dumps(files)

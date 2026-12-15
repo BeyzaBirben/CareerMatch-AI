@@ -6,7 +6,7 @@ from careermatch.matching.embeddings import SemanticEncoder
 from careermatch.matching.embeddings.validation import offline_inference
 from careermatch.matching.evaluation import load_evaluation_fixtures
 from careermatch.matching.hybrid import HybridRanker
-from careermatch.matching.hybrid.requirements import RequirementInterpreter
+from careermatch.matching.hybrid.requirements import ResearchRequirementInterpreter
 from careermatch.matching.tfidf_baseline import TfidfBaseline
 from careermatch.planning import PlanningError, SearchPreferences, load_role_catalog
 from careermatch.schemas import CandidateProfile, CanonicalJob
@@ -90,7 +90,7 @@ def reference():
     annotations = load(FIXTURES / "annotations.json")
     data = load(FIXTURES / "development.json")
     extractor = SkillExtractor()
-    interpreter = RequirementInterpreter(extractor)
+    interpreter = ResearchRequirementInterpreter(extractor)
     catalog = load_role_catalog(taxonomy=extractor.taxonomy)
     observed = {}
     for key in ("requirements", "experience"):
@@ -104,6 +104,7 @@ def reference():
     with offline_inference():
         baseline = TfidfBaseline().fit(load_evaluation_fixtures()[0])
         ranker = HybridRanker(baseline, SemanticEncoder())
+        ranker.interpreter = interpreter
         index = ranker.build_index([job(j["text"], j["title"], j["id"]) for j in data["jobs"]])
         observed["ranking"] = {}
         for case in data["candidates"]:

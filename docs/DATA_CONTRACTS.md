@@ -375,3 +375,7 @@ Commit: `feat: add Pydantic data contracts and validation`.
 PR: `Task 03: implement candidate, job and ranking schemas`.
 
 Bir sonraki bağımlı adım Görev 04 — CV parsing. Başlatılmadı. Commit, push ve merge yapılmadı.
+
+## Yapılandırılmış ilan deneyimi
+
+`JobRequirements.experience` kapsamı, koşul türünü, yıl cinsinden alt ve üst sınırları, kaynak birimini ve tanınan teknoloji adlarını taşır. `minimum_years` ve `experience_scope` mevcut puanlama sözleşmesidir. Kaynak açıklamada kullanılan metin aralığı iç kullanımda kalır. `interpretation_version=bilingual-1` yeni Legacy yorumunu tanımlar. [Kanıt ve sıfır deneyim politikası](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)

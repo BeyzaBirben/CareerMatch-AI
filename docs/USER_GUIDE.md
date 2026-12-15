@@ -45,3 +45,7 @@ For a failed analysis use the same section on **Resume analysis** / **CV analizi
 * An empty pool, unavailable provider, expired listing and inaccessible database have different remedies. Check System status, active filters, source permissions and freshness. The operator guide covers storage and model recovery. The isolated demo works without external job discovery.
 
 CareerMatch supports candidate exploration. It does not submit applications, verify credentials, predict hiring probability or certify an employer's availability. [Six-minute walkthrough](DEMO_GUIDE.md)
+
+## Read requirement and experience evidence
+
+Open **Match details** / **Eşleşme ayrıntıları** to inspect mandatory and preferred groups, unresolved mentions and experience evidence. A group such as Python / Java accepts either skill. An explicit zero, a preferred duration and missing evidence are separate observations. The application compares a known candidate duration with an explicit general minimum. Technology-specific tenure remains unavailable when the candidate supplies only total experience. [Requirement and experience examples](REAL_WORLD_REQUIREMENT_EXTRACTION_VALIDATION.md)

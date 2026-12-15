@@ -103,7 +103,7 @@ def test_category_coverage(ranker, job, candidate, required, preferred, score, c
 
 def test_groups_count_once_and_partition_uncertainty(ranker, candidate, job):
     person = evidence(ranker, candidate("I used Python. Maybe Docker. Learning Java."))
-    needs = ranker.interpreter.interpret(job("Requirements: Python or Java and Docker"))
+    needs = ranker.interpreter.interpret(job("Requirements: Python or Java; Docker is required"))
     result = match_skills(person, needs, ranker.config)
     assert result.score == pytest.approx(0.375) and result.satisfied_alternatives == (
         "Python / Java",
