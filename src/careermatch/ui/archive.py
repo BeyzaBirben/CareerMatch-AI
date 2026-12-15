@@ -96,6 +96,8 @@ def summary(report_id, details):
         for key, group in candidate["mentions"].items()
     )
     cache = d["cache"]
+    icache = d.get("interpretation_cache") or {}
+    sys_icache = system.get("interpretation_cache") or {}
     warnings = candidate["warning_codes"] + d["warning_codes"]
     if d["ranking"] == "failed":
         warnings.append(d["status"])
@@ -148,6 +150,10 @@ def summary(report_id, details):
         f"TF-IDF · {models['tfidf']} · Semantic · {models['semantic']}",
         f"Service seconds · {d['seconds']['recommendation_total']}"
         f" · Cache hits / misses · {cache['hits']} / {cache['misses']}",
+        f"Interpretation cache hits / misses / calls · {icache.get('hits')} / "
+        f"{icache.get('misses')} / {icache.get('interpreter_calls')}"
+        f" · Shared entries (read-time) · "
+        f"{sys_icache.get('entries')}/{sys_icache.get('max_entries')}",
         f"Sync · {sync.get('outcome')} · Transport attempts · {sync.get('attempts')}",
         f"Warnings · {', '.join(warnings) or 'none recorded'}",
         "None means unavailable or unspecified. Scores show relative order within this pool. "

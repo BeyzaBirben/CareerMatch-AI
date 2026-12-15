@@ -29,6 +29,7 @@ MODEL_KEYS = (
 TIMINGS = (
     "planning synchronization_due_check synchronization repository_read filter_and_select "
     "tfidf_initialization encoder_initialization lexical_index semantic_index job_interpretation "
+    "job_interpretation_cache_lookup job_interpretation_compute "
     "candidate_evidence candidate_encoding retrieval structured_matching hybrid_score "
     "ordering_policy sorting explanation_and_output hybrid_rank final_validation "
     "recommendation_total"
@@ -340,8 +341,10 @@ def diagnostics(flow, ids):
     times = result.seconds if result else {}
     counts = result.counts if result else {}
     cache = result.cache if result else None
+    interp = result.interpretation_cache if result else None
     sync = result.sync if result else None
     total = cache.hits + cache.misses if cache else 0
+    interp_total = interp.hits + interp.misses if interp else 0
     status = (
         result.status if result else "internal_error" if flow.request_failed else "not_executed"
     )
@@ -387,6 +390,27 @@ def diagnostics(flow, ids):
             )
         }
         | {"hit_rate": cache.hits / total if total else None},
+        "interpretation_cache": {
+            k: getattr(interp, k, None)
+            for k in (
+                "requested",
+                "hits",
+                "misses",
+                "interpreter_calls",
+                "insertions",
+                "evictions",
+                "invalidations",
+                "lookup_seconds",
+                "interpretation_seconds",
+                "cache_version",
+                "max_entries",
+                "max_bytes",
+            )
+        }
+        | {
+            "invalidation_reasons": list(interp.invalidation_reasons) if interp else [],
+            "hit_rate": interp.hits / interp_total if interp_total else None,
+        },
         "sync": {
             "outcome": sync.outcome,
             "attempts": sync.attempts,
@@ -439,6 +463,7 @@ def system_status(flow, service, ids):
         "tfidf_initialized": None,
         "encoder_initialized": None,
         "e5_initialized": None,
+        "interpretation_cache": None,
         "permissions": None,
         "storage": None,
     }
@@ -452,6 +477,18 @@ def system_status(flow, service, ids):
             encoder_initialized=encoder is not None,
             e5_initialized=encoder is not None and encoder.real_model,
         )
+    snap = resources.interpretation_cache.snapshot()
+    status["interpretation_cache"] = {
+        "scope": "process_local_shared_read_time",
+        "entries": snap.entries,
+        "max_entries": snap.max_entries,
+        "payload_bytes": snap.payload_bytes,
+        "max_bytes": snap.max_bytes,
+        "total_evictions": snap.total_evictions,
+        "total_invalidations": snap.total_invalidations,
+        "last_invalidation_reason": snap.last_invalidation_reason,
+        "cache_version": snap.cache_version,
+    }
     try:
         repo = service.repo
         with repo.db.connection() as conn:

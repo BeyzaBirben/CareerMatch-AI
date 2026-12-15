@@ -227,8 +227,20 @@ class EnhancedRanker(HybridRanker):
     interpreter_type = EnhancedInterpreter
     extractor_type = SkillExtractor
 
-    def __init__(self, tfidf_baseline, semantic_encoder, config=None):
-        super().__init__(tfidf_baseline, semantic_encoder, config)
+    def __init__(
+        self,
+        tfidf_baseline,
+        semantic_encoder,
+        config=None,
+        *,
+        interpretation_cache=None,
+    ):
+        super().__init__(
+            tfidf_baseline,
+            semantic_encoder,
+            config,
+            interpretation_cache=interpretation_cache,
+        )
         taxonomy, self.catalog = catalogs(self.version)
         self.extractor = self.extractor_type(taxonomy)
         self.interpreter = self.interpreter_type(self.extractor)

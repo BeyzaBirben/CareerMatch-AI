@@ -489,3 +489,36 @@ def test_ordering_policy_and_qualification_evidence_export_without_recomputation
         )
     assert len(csv_rows) == len(flow.result.recommendations)
     assert all(row["ordering_policy"] == "evidence_aware" for row in csv_rows)
+
+
+def test_interpretation_cache_diagnostics_and_zero_lookup_safety(service, monkeypatch):
+    not_exec = Workflow()
+    d_idle = build_report(not_exec, "test", service)[1]["diagnostics.json"]
+    assert d_idle["interpretation_cache"]["hit_rate"] is None
+    assert d_idle["interpretation_cache"]["hits"] is None
+
+    flow = run(service, "en", 2)
+    assert flow.result.interpretation_cache.misses == 3
+    warm_flow = run(service, "en", 2)
+    assert warm_flow.result.interpretation_cache.hits == 3
+    assert warm_flow.result.interpretation_cache.misses == 0
+    assert warm_flow.result.interpretation_cache.interpreter_calls == 0
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Report download must not trigger interpretation or ranking")
+
+    monkeypatch.setattr(service, "recommend", forbidden)
+    monkeypatch.setattr(RequirementInterpreter, "interpret", forbidden)
+    monkeypatch.setattr(type(service.resources._encoder), "encode_jobs", forbidden)
+
+    files = unpack(download(warm_flow, "test", service, "cache-export")())
+    diag = files["diagnostics.json"]
+    icache = diag["interpretation_cache"]
+    assert icache["hits"] == 3 and icache["misses"] == 0 and icache["hit_rate"] == 1.0
+    assert icache["interpreter_calls"] == 0
+    assert icache["cache_version"] == "job-interp-cache-v1"
+    sys_ic = files["system_status.json"]["interpretation_cache"]
+    assert sys_ic["scope"] == "process_local_shared_read_time"
+    assert sys_ic["entries"] >= 3 and sys_ic["payload_bytes"] > 0
+    assert "Interpretation cache hits / misses / calls" in files["summary.md"]
+    assert "PrivateOwner" not in json.dumps(files)

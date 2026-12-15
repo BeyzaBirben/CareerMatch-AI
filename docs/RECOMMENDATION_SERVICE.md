@@ -140,3 +140,7 @@ Pass a named profile through `ModelResources`. Both experimental names select .4
 ## İsteğe bağlı sıralama politikası seçimi
 
 `RecommendationOptions.ordering_policy` varsayılan olarak `legacy` değerini taşır ve isteğe bağlı olarak `evidence_aware`, `coverage_adjusted` veya `evidence_grouped` politikalarını seçebilir. Sıralama politikası aday beceri çıkarımını, profil profilini ve mevcut `relative_score` hesabını değiştirmez; yalnızca sıralama puanını, sırayı ve `QualificationEvidence` açıklamasını üretir. [Politika karşılaştırması ve duman testi](REAL_WORLD_EVIDENCE_AWARE_RANKING_VALIDATION.md)
+
+## Sınırlı ilan yorumlama önbelleği (Görev 17-H)
+
+`ModelResources`, süreç içi sınırlı LRU `JobInterpretationCache` (`1024` kayıt / `8 MiB` boyut sınırı) ile ilan başlık, açıklama ve yapılandırılmış gereksinim özetinden türetilen değişmez `JobRequirements`, `RoleEvidence` ve `SeniorityEvidence` çıktılarını güvenli biçimde paylaşır. İzin iptali (`permission_revoked`), kaynak sıfırlama (`reset()`) veya girdi değişikliği ilgili girdileri geçersiz kılar; aday verisi ve puanlar önbelleğe alınmaz. [İlan yorumlama önbelleği doğrulaması](REAL_WORLD_JOB_INTERPRETATION_CACHE_VALIDATION.md)

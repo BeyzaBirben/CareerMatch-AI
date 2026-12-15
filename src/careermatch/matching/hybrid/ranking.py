@@ -1,4 +1,4 @@
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from time import perf_counter
@@ -15,6 +15,12 @@ from careermatch.matching.hybrid.evidence import CandidateEvidence, prepare_evid
 from careermatch.matching.hybrid.evidence_policy import assess_qualification_evidence, order_entries
 from careermatch.matching.hybrid.explanations import SKILL_CODES, explain
 from careermatch.matching.hybrid.fusion import fuse
+from careermatch.matching.hybrid.interpretation_cache import (
+    InterpretationCacheMetrics,
+    JobInterpretationCache,
+    job_cache_key,
+    model_fingerprint,
+)
 from careermatch.matching.hybrid.models import (
     Components,
     EvidenceAssessment,
@@ -33,7 +39,7 @@ from careermatch.planning import (
     SearchPreferences,
     load_role_catalog,
 )
-from careermatch.planning.title_evidence import interpret_role
+from careermatch.planning.title_evidence import interpret_role, interpret_seniority
 from careermatch.schemas import CandidateProfile, CanonicalJob, SearchFilters
 from careermatch.skills import SkillExtractor
 
@@ -84,6 +90,8 @@ class HybridRanker:
         tfidf_baseline: TfidfBaseline,
         semantic_encoder: SemanticEncoder,
         config: HybridRankingConfig | None = None,
+        *,
+        interpretation_cache: JobInterpretationCache | None = None,
     ) -> None:
         if not isinstance(semantic_encoder, SemanticEncoder):
             raise ValueError("Hybrid ranking requires an available semantic encoder.")
@@ -93,6 +101,39 @@ class HybridRanker:
         self.extractor = SkillExtractor()
         self.interpreter = RequirementInterpreter(self.extractor)
         self.catalog = load_role_catalog(taxonomy=self.extractor.taxonomy)
+        self.interpretation_cache = interpretation_cache
+        self._identity_signature: tuple | None = None
+        self._identity_payload: dict[str, str] | None = None
+
+    def _interpreter_identity(self) -> dict[str, str]:
+        interpreter_version = getattr(
+            self.interpreter,
+            "version",
+            "bilingual-1"
+            if type(self.interpreter).__name__ == "RequirementInterpreter"
+            else getattr(self, "version", "legacy"),
+        )
+        signature = (
+            type(self),
+            getattr(self, "version", "legacy"),
+            type(self.interpreter),
+            interpreter_version,
+            type(self.extractor),
+            self.extractor.taxonomy,
+            self.catalog,
+        )
+        if self._identity_signature != signature or self._identity_payload is None:
+            self._identity_payload = {
+                "ranker_class": type(self).__name__,
+                "profile_version": str(getattr(self, "version", "legacy")),
+                "interpreter_class": type(self.interpreter).__name__,
+                "interpreter_version": str(interpreter_version),
+                "extractor_class": type(self.extractor).__name__,
+                "taxonomy_sha256": model_fingerprint(self.extractor.taxonomy),
+                "role_catalog_sha256": model_fingerprint(self.catalog),
+            }
+            self._identity_signature = signature
+        return self._identity_payload
 
     def role_for(self, title: str) -> str | None:
         return self.interpret_job_role(title).role_id
@@ -107,7 +148,12 @@ class HybridRanker:
         return candidate
 
     def build_index(
-        self, jobs: Sequence[CanonicalJob], *, timings: dict | None = None
+        self,
+        jobs: Sequence[CanonicalJob],
+        *,
+        timings: dict | None = None,
+        seniority_labels: Mapping[str, str | None] | None = None,
+        interpretation_metrics: InterpretationCacheMetrics | None = None,
     ) -> HybridIndex:
         if not isinstance(jobs, (list, tuple)) or len(jobs) > self.config.max_jobs:
             raise ValueError("Invalid hybrid job pool.")
@@ -119,17 +165,70 @@ class HybridRanker:
         semantic = build_semantic_job_index(self.encoder, lexical.jobs)
         times["semantic_index"] = perf_counter() - start
         start = perf_counter()
-        interpreted = {}
-        titles = {}
         prepared = []
-        for job in lexical.jobs:
-            key = (job.description, job.required_skills, job.preferred_skills, job.years_required)
-            if key not in interpreted:
-                interpreted[key] = self.interpreter.interpret(job)
-            if job.title not in titles:
-                titles[job.title] = self.interpret_job_role(job.title)
-            prepared.append(PreparedJob(job, interpreted[key], titles[job.title]))
-        times["job_interpretation"] = perf_counter() - start
+        if self.interpretation_cache is not None:
+            interpreter_id = self._interpreter_identity()
+            metrics = (
+                interpretation_metrics
+                if interpretation_metrics is not None
+                else InterpretationCacheMetrics(
+                    cache_version=self.interpretation_cache.cache_version,
+                    max_entries=self.interpretation_cache.max_entries,
+                    max_bytes=self.interpretation_cache.max_bytes,
+                )
+            )
+            for job in lexical.jobs:
+                provider_seniority = (
+                    seniority_labels.get(job.identity) if seniority_labels else None
+                )
+                key = job_cache_key(
+                    job,
+                    interpreter_id,
+                    provider_seniority=provider_seniority,
+                    cache_version=self.interpretation_cache.cache_version,
+                )
+                cached = self.interpretation_cache.get_or_compute(
+                    key,
+                    source=job.source,
+                    source_state=job.source_state,
+                    description_quality=job.description_quality,
+                    compute=lambda j=job, ps=provider_seniority: (
+                        self.interpreter.interpret(j),
+                        self.interpret_job_role(j.title),
+                        interpret_seniority(j.title, ps, j.employment_type),
+                    ),
+                    metrics=metrics,
+                )
+                prepared.append(PreparedJob(job, cached.requirements, cached.role_evidence))
+            times["job_interpretation_cache_lookup"] = metrics.lookup_seconds
+            times["job_interpretation_compute"] = metrics.interpretation_seconds
+            times["job_interpretation"] = perf_counter() - start
+        else:
+            interpreted = {}
+            titles = {}
+            for job in lexical.jobs:
+                key = (
+                    job.description,
+                    job.required_skills,
+                    job.preferred_skills,
+                    job.years_required,
+                )
+                if interpretation_metrics is not None:
+                    interpretation_metrics.requested += 1
+                    interpretation_metrics.misses += 1
+                if key not in interpreted:
+                    if interpretation_metrics is not None:
+                        interpretation_metrics.interpreter_calls += 1
+                    interpreted[key] = self.interpreter.interpret(job)
+                if job.title not in titles:
+                    titles[job.title] = self.interpret_job_role(job.title)
+                prepared.append(PreparedJob(job, interpreted[key], titles[job.title]))
+            elapsed = perf_counter() - start
+            if interpretation_metrics is not None:
+                interpretation_metrics.interpretation_seconds += elapsed
+            times["job_interpretation_cache_lookup"] = 0.0
+            times["job_interpretation_compute"] = elapsed
+            times["job_interpretation"] = elapsed
         return HybridIndex(lexical, semantic, tuple(prepared))
 
     def assess(
