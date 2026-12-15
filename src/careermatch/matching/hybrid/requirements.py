@@ -463,6 +463,8 @@ def _unknown_list_labels(text, start, end, mentions):
 
 
 class RequirementInterpreter(ResearchRequirementInterpreter):
+    version = "bilingual-2"
+
     def interpret(self, job: CanonicalJob) -> JobRequirements:
         units, unknown, warnings, supplied, explicit = self.structured_evidence(job)
         text = job.description
@@ -521,7 +523,7 @@ class RequirementInterpreter(ResearchRequirementInterpreter):
             experience_scope=scope,
             warnings=sorted(warnings),
             experience=experience,
-            interpretation_version="bilingual-1",
+            interpretation_version=self.version,
         )
 
     def _usable(self, mention, text, start, end, listed):

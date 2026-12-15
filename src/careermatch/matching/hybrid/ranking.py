@@ -109,7 +109,7 @@ class HybridRanker:
         interpreter_version = getattr(
             self.interpreter,
             "version",
-            "bilingual-1"
+            "bilingual-2"
             if type(self.interpreter).__name__ == "RequirementInterpreter"
             else getattr(self, "version", "legacy"),
         )
