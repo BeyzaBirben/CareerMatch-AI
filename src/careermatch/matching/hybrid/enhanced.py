@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from careermatch.matching.hybrid.ranking import HybridRanker
 from careermatch.matching.hybrid.requirements import HEADINGS, RequirementInterpreter
 from careermatch.planning import PlanningError, RoleCatalog, load_role_catalog
+from careermatch.planning.title_evidence import role_observation
 from careermatch.skills import SkillExtractor, SkillTaxonomy, load_taxonomy
 
 VERSION = "experimental-1.1.0"
@@ -237,6 +238,14 @@ class EnhancedRanker(HybridRanker):
 
     def role_for(self, title):
         return title_info(self.catalog, title)[0]
+
+    def interpret_job_role(self, title):
+        role_id = self.role_for(title)
+        return role_observation(
+            self.catalog, title, role_id, "normalized" if role_id else "unknown",
+            "experimental_title_rules",
+            "TITLE_EXPERIMENTAL_MATCH" if role_id else "TITLE_UNRECOGNIZED",
+        )
 
     def retrieval_input(self, candidate):
         return matching_text(candidate.clean_text)

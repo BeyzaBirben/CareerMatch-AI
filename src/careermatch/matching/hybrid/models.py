@@ -3,6 +3,7 @@ from typing import Annotated, Literal, Self
 from pydantic import Field, model_validator
 
 from careermatch.contracts.base import ContractModel
+from careermatch.contracts.titles import RoleEvidence
 from careermatch.contracts.validation import (
     MachineCode,
     NonNegativeFloat,
@@ -180,6 +181,7 @@ class HybridMatch(ContractModel):
     lexical_model_id: str
     semantic_model_id: str
     retrieval: RetrievalComponent
+    role_evidence: RoleEvidence | None = None
     requirements: JobRequirements
     skills: SkillMatch
     components: Components

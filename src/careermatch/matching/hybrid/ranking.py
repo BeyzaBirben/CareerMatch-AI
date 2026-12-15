@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from time import perf_counter
 
+from careermatch.contracts.titles import RoleEvidence
 from careermatch.matching.embeddings import (
     SemanticEncoder,
     build_semantic_job_index,
@@ -28,10 +29,10 @@ from careermatch.matching.ranking import JobIndex, build_job_index, rank_job_ind
 from careermatch.matching.tfidf_baseline import TfidfBaseline
 from careermatch.planning import (
     CandidateSearchProfile,
-    PlanningError,
     SearchPreferences,
     load_role_catalog,
 )
+from careermatch.planning.title_evidence import interpret_role
 from careermatch.schemas import CandidateProfile, CanonicalJob, SearchFilters
 from careermatch.skills import SkillExtractor
 
@@ -40,7 +41,7 @@ from careermatch.skills import SkillExtractor
 class PreparedJob:
     job: CanonicalJob
     requirements: JobRequirements
-    role: str | None
+    role_evidence: RoleEvidence
 
 
 @dataclass(frozen=True, repr=False)
@@ -93,10 +94,10 @@ class HybridRanker:
         self.catalog = load_role_catalog(taxonomy=self.extractor.taxonomy)
 
     def role_for(self, title: str) -> str | None:
-        try:
-            return self.catalog.resolve(title).id
-        except PlanningError:
-            return None
+        return self.interpret_job_role(title).role_id
+
+    def interpret_job_role(self, title: str) -> RoleEvidence:
+        return interpret_role(self.catalog, title)
 
     def evidence_input(self, candidate: CandidateProfile) -> CandidateProfile:
         return candidate
@@ -125,7 +126,7 @@ class HybridRanker:
             if key not in interpreted:
                 interpreted[key] = self.interpreter.interpret(job)
             if job.title not in titles:
-                titles[job.title] = self.role_for(job.title)
+                titles[job.title] = self.interpret_job_role(job.title)
             prepared.append(PreparedJob(job, interpreted[key], titles[job.title]))
         times["job_interpretation"] = perf_counter() - start
         return HybridIndex(lexical, semantic, tuple(prepared))
@@ -183,7 +184,7 @@ class HybridRanker:
             skills = match_skills(evidence, item.requirements, self.config)
             experience, exp_code = match_experience(evidence.years, item.requirements)
             role, role_code = match_role(
-                evidence.roles, item.role, self.catalog, self.config.related
+                evidence.roles, item.role_evidence.role_id, self.catalog, self.config.related
             )
             codes = [
                 "HYBRID_RANKING",
@@ -280,6 +281,7 @@ class HybridRanker:
                     semantic_model_id=self.encoder.model_id,
                     retrieval=row.retrieval,
                     requirements=row.item.requirements,
+                    role_evidence=row.item.role_evidence,
                     skills=row.skills,
                     components=row.components,
                     quality=quality,

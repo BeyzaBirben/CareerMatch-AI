@@ -41,6 +41,9 @@ POOL_FIELDS = {
     "unknown",
     "filter_rejected",
     "filter_unverifiable",
+    "seniority_excluded",
+    "seniority_unknown",
+    "seniority_conflicting",
     "eligible",
     "selected",
     "omitted",
@@ -150,6 +153,7 @@ def preferences(flow, source, geo):
         "years_experience": o.years_experience if o else None,
         "remote_only": filters.remote_only if filters else None,
         "employment_types": filters.employment_types if filters else None,
+        "seniority_levels": filters.seniority_levels if filters else None,
         "max_age_days": filters.max_age_days if filters else None,
         "top_k": o.top_k if o else None,
         "language": o.language if o else None,
@@ -166,7 +170,22 @@ def recommendation(item: RecommendationItem, ids):
     row.update(
         url=original_url(item.url),
         model_ids=ids,
-        recognized_role=None,
+        recognized_role=item.role_evidence.display_name if item.role_evidence else None,
+        role_evidence=item.role_evidence.model_dump(
+            mode="json",
+            include={
+                "original_title", "role_id", "display_name", "display_name_tr",
+                "status", "method", "reason_codes", "source",
+            },
+        ) if item.role_evidence else None,
+        seniority=item.seniority.model_dump(
+            mode="json",
+            include={
+                "provider_label", "title_levels", "title_level", "provider_level",
+                "employment_level", "level", "status", "source",
+            },
+        ) if item.seniority else None,
+        seniority_compatibility=item.seniority_compatibility,
         role_code=next((c for c in codes(item.reason_codes) if c.startswith("ROLE_")), None),
         reason_codes=codes(item.reason_codes),
         metadata=item.metadata.model_dump(

@@ -25,6 +25,7 @@ from careermatch.contracts.enums import (
     WorkMode,
 )
 from careermatch.contracts.identity import job_identity, stable_url_identifier
+from careermatch.contracts.titles import SeniorityChoice
 from careermatch.contracts.validation import (
     ApplicationUrl,
     DocumentText,
@@ -209,6 +210,12 @@ class SearchFilters(ContractModel):
     providers: ProviderList = None
     max_results: Annotated[int, Field(strict=True, ge=1, le=100)] = 10
     max_age_days: PositiveInt | None = None
+    seniority_levels: Annotated[tuple[SeniorityChoice, ...], Field(max_length=10)] = ()
+
+    @field_validator("seniority_levels")
+    @classmethod
+    def unique_seniority_levels(cls, value: tuple[SeniorityChoice, ...]):
+        return tuple(dict.fromkeys(value))
 
     @field_validator("work_modes", "employment_types")
     @classmethod

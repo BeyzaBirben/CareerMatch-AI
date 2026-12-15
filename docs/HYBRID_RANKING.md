@@ -2,6 +2,10 @@
 
 Task 09, adayın seçtiği tercihler ve mevcut CV kanıtıyla aynı aramadaki ilanları sıralar. Her sonuçta hem kullanılan bileşenler hem de değerlendirilemeyen alanlar görülebilir. Puan iş bulma olasılığı, işe alım kararı veya doğrulanmış yetkinlik yüzdesi olarak yorumlanamaz.
 
+## Güncel üretim rol kanıtı
+
+17-E üretimdeki rol karşılaştırmasına, katalogla doğrulanmış başlık yorumunu iletir. Rol bileşeni mevcut `match_role` ile hesaplandığı için tanınan yeni roller kullanılabilir ağırlığı, etkin ağırlıkları ve sıralamayı değiştirebilir. Kıdem filtresi servis havuzuna uygulanır. Kıdemden sayısal deneyim veya ek puan üretilmez. Aşağıdaki tarihsel Task 09 sonuçları önceki yorumlayıcıyla elde edildi. [Sentetik karşılaştırma](REAL_WORLD_ROLE_SENIORITY_VALIDATION.md)
+
 ## Kullanım
 
 Python 3.11 ve Task 07–08 bağımlılıklarıyla, onaylı E5 kurulumu yerelde hazır olduğunda aşağıdaki örnek çalışır. Örnekteki eğitim belgeleri ve ilanlar sentetiktir.

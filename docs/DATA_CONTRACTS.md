@@ -4,6 +4,10 @@ Tarih: **17 Kasım 2026**. Dal: `feature/data-contracts`.
 Python 3.11 ve Pydantic v2 kullanılır. Dataset indirme, CV parsing, beceri
 çıkarımı, model eğitimi, sıralama veya HTTP adaptörü bu görevin kapsamında değildir.
 
+## İlan unvanı ve kıdem kanıtı
+
+`SearchFilters.seniority_levels` isteğe bağlı bir dizi olup varsayılanı boştur. `HybridMatch.role_evidence` ve `RecommendationItem.role_evidence` kanonik rol kimliğini, görünen adları ve başlığa dayalı yorum durumunu taşır. `RecommendationItem.seniority` başlık, sağlayıcı etiketi ve yapılandırılmış staj kanıtını ayrı tutar. `known`, `unknown` ve `conflicting` sırasıyla çözümlenmiş, bilinmeyen ve çelişkili kıdemi ifade eder. Sayısal deneyim alt sınırı mevcut gereksinim sözleşmesindedir. [Alan politikaları](REAL_WORLD_ROLE_SENIORITY_VALIDATION.md)
+
 ## 1. Amaç ve import arayüzü
 
 Arayüz, sağlayıcılar, servisler, saklama ve değerlendirme aynı doğrulanmış

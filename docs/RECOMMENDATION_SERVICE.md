@@ -2,6 +2,10 @@
 
 `CandidateService` bir PDF veya DOCX dosyasını bellekte analiz eder. `RecommendationService` kullanıcının gözden geçirdiği tercihlerle izinli ilanları sıralar. Aday, tercihlerini aynı oturumda değiştirip belge yüklemeden tekrar öneri alabilir.
 
+## İlan kıdemi filtresi ve kanıt
+
+Güncel havuz, mevcut izin, ilan durumu ve coğrafya denetimlerinden sonra isteğe bağlı kıdem seçimini uygular. Bütçe seçimi kalan ilanlara uygulanır. Sonuç, kıdemde elenen, bilinmeyen ve çelişkili ilan sayılarını raporlar. Önerilerde rol kanıtı, kıdem kaynakları ve seçili filtreyle uyum ayrı alanlardır. Başlık ve sağlayıcı ile çalışma türü kaynakları farklı seviyeler bildirirse kıdem çelişkili olur. [Kıdem durumları ve filtre örnekleri](REAL_WORLD_ROLE_SENIORITY_VALIDATION.md)
+
 ## Streamlit entegrasyonu
 
 Task 14 arayüzü analiz ve öneri çağrılarını ayrı kullanıcı eylemleriyle başlatır. Servisler kaynak moduna göre paylaşılır. Her oturum kendi profilini, tercihlerini, son isteğin sayaçlarını ve sonucunu tutar. Sonuçları tekrar göstermek yalnızca yerel güncellik kontrolü yapar. Aşağıdaki Task 13 ölçümleri servis doğrulamasına aittir. [Task 14 tarayıcı ölçümleri ve ekranlar](STREAMLIT_UI.md)

@@ -7,7 +7,7 @@ Start the local server from the approved CPU environment with `python -m streaml
 | Overview | Genel bakış | Choose **Explore offline demo** to try real local E5 on fictional jobs. The sidebar also offers a test-encoder demo suitable for lightweight installation. |
 | Resume analysis | CV analizi | Upload a text-bearing PDF or DOCX and choose **Analyze resume** / **CV’yi analiz et**. Read the status and warnings before continuing. |
 | Skills & profile | Beceriler ve profil | Inspect detected skills by category and the evidence in the document. Accept the skills you want to use, explicitly confirm additional skills you can support and exclude misleading detections. |
-| Job preferences | İş tercihleri | Choose target roles, supply known general experience, set country or city, Remote only, employment type, listing age, result count and explanation language. Confirm the preferences. |
+| Job preferences | İş tercihleri | Choose target roles, supply known general experience, set country or city, Remote only, employment type, optional seniority levels, listing age, result count and explanation language. Confirm the preferences. |
 | Job matches | İş eşleşmeleri | Generate matches. Review the returned pool, cards, source state, available weight, component evidence and explanation. |
 | Skill gap analysis | Beceri açığı analizi | Compare matched required and preferred skills with requirements lacking candidate evidence. Only assessable jobs contribute to the corresponding counts. |
 | System status | Sistem durumu | Inspect the selected source, database state, stored listings and synchronization status. Demo synchronization is simulated. |
@@ -18,6 +18,12 @@ Start the local server from the approved CPU environment with `python -m streaml
 The effective upload limit is at most 5 MiB and may be lower under the operator's settings. Defaults include 30 PDF pages and 200,000 extracted characters. A password-protected file, unsupported type, malformed archive or oversized upload can be rejected. A scanned image may open as a PDF yet contain no extractable text. Supply a searchable PDF or a DOCX containing selectable text. The application has no OCR. Replace a failed upload with a valid document and analyze again. Prior results are invalidated when the candidate changes.
 
 A detection records what the parser found. A candidate confirmation records what the candidate chose to use. Exclude incidental technologies and check learning or ambiguous mentions. Leave unknown experience blank. An explicitly known zero can affect scoring differently.
+
+## Filter by seniority
+
+On **Job preferences** / **İş tercihleri**, leave seniority empty to see all otherwise eligible postings. Choose specific levels to limit the pool. Choose **Unknown seniority** / **Kıdemi bilinmiyor** to include postings with no resolved level. Postings with conflicting evidence are excluded whenever a seniority filter is active. If the filter returns no results, review the selection before confirming and generating matches again.
+
+Open **Match details** / **Eşleşme ayrıntıları** to see the recognized role, comparison with selected roles, title and provider seniority, conflicts and numeric experience. A categorical seniority label gives no numeric minimum. [Seniority evidence and examples](REAL_WORLD_ROLE_SENIORITY_VALIDATION.md)
 
 ## Read a result
 

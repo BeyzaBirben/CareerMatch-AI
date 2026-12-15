@@ -161,7 +161,11 @@ def test_clear_only_one_session():
         page(at, "resume")
         upload(at, text=f"{token} built services with Python and SQL.")
         click(at, "Analyze resume")
+    a.session_state.flow.edit("seniority_levels", ["staff"])
+    b.session_state.flow.edit("seniority_levels", ["junior"])
     click(a, "Clear candidate data")
+    assert "seniority_levels" not in a.session_state.flow.edits
+    assert b.session_state.flow.edits["seniority_levels"] == ["junior"]
     assert a.session_state.flow.upload is None and a.session_state.flow.analysis is None
     assert "Quartz" in b.session_state.flow.analysis.profile.clean_text
     assert "Saffron" not in b.session_state.flow.analysis.profile.clean_text
@@ -481,3 +485,31 @@ def test_lexical_failure_recovery_message(code):
     at.selectbox(key="language").set_value("tr").run()
     assert any(translator("tr")(code) == w.value for w in at.warning)
     assert not at.metric
+
+
+def test_seniority_preference_invalidates_results_and_is_session_local():
+    left = app()
+    prepare(left)
+    click(left, "Generate matches")
+    assert left.session_state.flow.result.recommendations
+    assert any("Recognized job role · Backend Developer" in node.value for node in left.text)
+    page(left, "preferences")
+    widget = next(w for w in left.multiselect if w.label == "Seniority levels")
+    widget.set_value(["senior"]).run()
+    assert left.session_state.flow.result is None
+    click(left, "Confirm preferences")
+    assert left.session_state.flow.preferences.filters.seniority_levels == ("senior",)
+    page(left, "matches")
+    click(left, "Generate matches")
+    assert left.session_state.flow.result.status == "no_jobs_matching_filters"
+    assert any("seniority selection" in node.value.lower() for node in left.info)
+
+    right = app()
+    prepare(right)
+    assert right.session_state.flow.preferences.filters.seniority_levels == ()
+    assert left.session_state.flow.preferences.filters.seniority_levels == ("senior",)
+    page(left, "resume")
+    upload(left, language="tr")
+    assert "seniority_levels" not in left.session_state.flow.edits
+    assert left.session_state.flow.preferences is None
+    assert right.session_state.flow.preferences.filters.seniority_levels == ()

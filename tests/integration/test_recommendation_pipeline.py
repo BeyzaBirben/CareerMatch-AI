@@ -541,3 +541,78 @@ def test_concurrent_profiles_share_only_compatible_job_vectors(setup, profile):
             assert left.counts["candidate_encodings"] == right.counts["candidate_encodings"] == 1
         finally:
             other.close()
+
+
+@pytest.fixture
+def seniority_pool(setup):
+    requests = []
+    with setup(budget=2, capture=requests) as (service, _):
+        rows = []
+        cases = (
+            ("Junior Backend Engineer", "Any", "Anywhere", "active"),
+            ("Senior Backend Developer", "Senior", "Anywhere", "active"),
+            ("Backend Engineer", "Any", "Anywhere", "active"),
+            ("Staff Backend Engineer", "Junior", "Anywhere", "active"),
+            ("Junior Backend Developer", "Entry-Level", "United States", "active"),
+            ("Junior Backend Engineer", "Junior", "Anywhere", "closed"),
+        )
+        for i, (title, label, geo, _) in enumerate(cases, 1):
+            row = listing(i, NOW, "Requirements: Python. At least 3 years of experience.")
+            job = row.job.model_copy(update={"title": title})
+            metadata = row.metadata.model_copy(update={"geography": geo, "seniority": label})
+            rows.append(row.model_copy(update={"job": job, "metadata": metadata}))
+        assert service.repo.upsert(rows)["inserted"] == len(cases)
+        service.repo.observe(
+            [
+                StatusEntry(id=i, status=case[3], checked_at=NOW)
+                for i, case in enumerate(cases, 1)
+            ]
+        )
+        yield service
+        assert requests == []
+
+
+@pytest.mark.parametrize(
+    "levels,eligible,returned,excluded",
+    [
+        ((), 4, None, 0),
+        (("junior",), 1, {"jobicy:1"}, 3),
+        (("senior",), 1, {"jobicy:2"}, 3),
+        (("unknown",), 1, {"jobicy:3"}, 3),
+        (("junior", "unknown"), 2, {"jobicy:1", "jobicy:3"}, 2),
+        (("staff",), 0, set(), 4),
+        (("director",), 0, set(), 4),
+    ],
+)
+def test_seniority_eligibility_before_pool_budget(
+    seniority_pool, profile, levels, eligible, returned, excluded
+):
+    filters = PREFS.filters.model_copy(update={"seniority_levels": levels})
+    prefs = PREFS.model_copy(update={"filters": filters})
+    result = seniority_pool.recommend(profile, prefs, {"top_k": 2, "years_experience": 2})
+    assert result.status == ("success" if eligible else "no_jobs_matching_filters")
+    assert result.plan.filters.seniority_levels == levels
+    assert result.pool.stored == 6 and result.pool.fresh_active == 5
+    assert result.pool.eligible == eligible
+    assert result.pool.seniority_excluded == excluded
+    assert result.pool.seniority_conflicting == 1
+    assert result.pool.seniority_unknown == 1
+    assert result.pool.selected == min(2, eligible)
+    assert result.sync.attempts == 0
+    items = result.recommendations
+    if returned is not None:
+        assert {item.identity for item in items} == returned
+    for item in items:
+        assert item.role_evidence.role_id == "backend_developer"
+        assert item.role_evidence.original_title == item.title
+        assert item.components.role == pytest.approx(1)
+        assert item.components.experience == pytest.approx(2 / 3)
+        assert item.requirements.minimum_years == 3
+        expected = (
+            "unrestricted"
+            if not levels
+            else "unknown_included"
+            if item.identity == "jobicy:3"
+            else "matched"
+        )
+        assert item.seniority_compatibility == expected
